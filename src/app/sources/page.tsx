@@ -72,7 +72,7 @@ export default function Sources() {
           <span>corpus coverage</span>
         </div>
       </div>
-      <section className="section dataset-section">
+      <section id="download-the-data" className="section dataset-section">
         <div>
           <Eyebrow>DATA & HISTORY</Eyebrow>
           <h2>Download the data</h2>
@@ -96,6 +96,16 @@ export default function Sources() {
               Current predictions JSON <ArrowDownToLine size={16} />
             </a>
           </div>
+          <p>
+            <strong>Suggested citation.</strong> Jason Willems,{" "}
+            <cite>
+              <Link prefetch={false} href="/sources/#download-the-data">
+                The Kurzweil Scorecard
+              </Link>
+            </cite>
+            , dataset v{release.id}. Outcomes reviewed through{" "}
+            <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
+          </p>
         </div>
         <div className="reference-note">
           <span className="micro-label">VERSIONED RESEARCH DOWNLOADS</span>
