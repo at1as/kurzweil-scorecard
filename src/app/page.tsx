@@ -6,6 +6,7 @@ import {
   AS_OF,
   AS_OF_LABEL,
   categories,
+  evidenceSources,
   predictions,
   originalIntake,
 } from "@/lib/data";
@@ -134,20 +135,23 @@ export default function Overview() {
     {
       id: "K009",
       title: "Wireless peripherals",
-      note: "Wireless keyboards and mice were in everyday use by 2009. Kurzweil called the technology right, even though wired peripherals didn’t vanish completely.",
-      target: "2009",
+      note: "Kurzweil expected short-range wireless links to reduce peripheral cabling by 2009. Apple introduced a Bluetooth keyboard and mouse in 2003. The Balanced reading counts the shift toward wireless input as on time, with wired displays and other cables still in use.",
+      sourceId: "O08",
+      sourceLabel: "Apple’s 2003 announcement",
     },
     {
       id: "K033",
       title: "Brain-scale supercomputing",
-      note: "Tianhe-2 crossed the 20-petaflop benchmark in 2013—four years behind schedule. That tests raw hardware throughput, not a working simulation of the human brain.",
-      target: "2009",
+      note: "Kurzweil forecast roughly 20 petaflops of computing throughput by 2009. TOP500 measured Tianhe-2 at 33.86 petaflops on LINPACK in June 2013, four years after the target.",
+      sourceId: "O20",
+      sourceLabel: "TOP500’s June 2013 results",
     },
     {
       id: "K080",
       title: "Robots in every home",
-      note: "Robot vacuums handle one narrow chore well. The prediction called for reliable household robots in nearly every home, handling a wide range of chores.",
-      target: "2019",
+      note: "Kurzweil expected reliable household robots to be widespread by 2019. The International Federation of Robotics reported more than 23.2 million personal and domestic service robots sold that year. Annual unit sales show a market for devices such as robot vacuums. The share of homes with robots that could handle a range of chores remains unestablished.",
+      sourceId: "N21",
+      sourceLabel: "World Robotics 2020 sales figures",
     },
   ];
 
@@ -248,22 +252,41 @@ export default function Overview() {
               disagreement, we show Literal, Balanced, and Charitable readings
               side by side.
             </p>
+            <p id="finding-k023">
+              The{" "}
+              <EvidenceLink predictionId="K023">
+                2029 Turing-test wager
+              </EvidenceLink>{" "}
+              was pending as of <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
+              The scorecard applies the wager’s rules for a text-only test with
+              human judges. <a href="https://longbets.org/1/">Read the agreement</a>.
+            </p>
+            <p>
+              The examples below use the Balanced reading as of{" "}
+              <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
+            </p>
           </div>
           <div className="editorial-examples">
             {examples.map((example) => {
               const p = predictions.find((p) => p.id === example.id)!;
+              const source = evidenceSources.find(
+                (s) => s.id === example.sourceId,
+              )!;
               return (
-                <article key={p.id}>
+                <article key={p.id} id={`finding-${p.id.toLowerCase()}`}>
                   <div className="example-meta">
                     <Badge verdict={verdict(p, AS_OF)} />
-                    <span>Target: {example.target}</span>
+                    <span>Target {p.deadline.year}</span>
                   </div>
                   <h3>
                     <EvidenceLink predictionId={p.id}>
                       {example.title}
                     </EvidenceLink>
                   </h3>
-                  <p>{example.note}</p>
+                  <p>
+                    {example.note}{" "}
+                    <a href={source.url}>{example.sourceLabel}</a>.
+                  </p>
                   <EvidenceLink className="text-link" predictionId={p.id}>
                     Read the evidence <ArrowRight size={14} />
                   </EvidenceLink>
