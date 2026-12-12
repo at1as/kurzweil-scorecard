@@ -1,12 +1,11 @@
 import { PageViews } from "@/components/page-views";
-import { AUTHOR_HOME, AUTHOR_BLOG, sitePath } from "@/lib/site-path";
-import { ArrowRight } from "lucide-react";
+import { AUTHOR_HOME, sitePath } from "@/lib/site-path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import "./globals.css";
 import { EvidenceProvider } from "@/components/evidence-panel";
-import { Navigation } from "@/components/navigation";
+import { AuthorBlogLink, Navigation } from "@/components/navigation";
 import { AS_OF_LABEL, datasetVersion, predictions } from "@/lib/data";
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -69,9 +68,7 @@ export default function RootLayout({
                 </p>
                 <span>I write about software, AI, and building products.</span>
               </div>
-              <a className="author-cta" href={AUTHOR_BLOG}>
-                Read my blog <ArrowRight size={15} aria-hidden="true" />
-              </a>
+              <AuthorBlogLink placement="footer" />
             </div>
             <div className="footer-bottom">
               Curated collection of {predictions.length} predictions · Source

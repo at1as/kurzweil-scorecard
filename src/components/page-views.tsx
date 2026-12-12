@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { AUTHOR_BLOG } from "@/lib/site-path";
 
 const TAG = "G-Q5N6H3PVG2";
 const ORIGIN = "https://www.jasonwillems.com";
@@ -12,15 +13,28 @@ type AnalyticsWindow = Window & {
   __publicAnalyticsLoaded?: boolean;
 };
 
+function isPublicScorecard() {
+  return (
+    process.env.NEXT_PUBLIC_SITE_BASE_PATH === BASE &&
+    window.location.origin === ORIGIN &&
+    window.location.pathname.startsWith(`${BASE}/`)
+  );
+}
+
+export function trackBlogClick(placement: "header" | "footer", label: string) {
+  if (!isPublicScorecard()) return;
+  const browser = window as AnalyticsWindow;
+  browser.gtag?.("event", "kurzweil_blog_click", {
+    link_placement: placement,
+    link_text: label,
+    link_url: AUTHOR_BLOG,
+  });
+}
+
 /** Initialize the public tag once. Enhanced Measurement handles subsequent navigation. */
 export function PageViews() {
   useEffect(() => {
-    if (
-      process.env.NEXT_PUBLIC_SITE_BASE_PATH !== BASE ||
-      window.location.origin !== ORIGIN ||
-      !window.location.pathname.startsWith(`${BASE}/`)
-    )
-      return;
+    if (!isPublicScorecard()) return;
     const browser = window as AnalyticsWindow;
     if (browser.__publicAnalyticsLoaded) return;
     browser.__publicAnalyticsLoaded = true;

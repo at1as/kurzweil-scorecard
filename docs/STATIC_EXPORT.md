@@ -112,6 +112,18 @@ also record clicks, searches, forms and scrolls according to the stream settings
 Query-only history changes can therefore count as views; this is not a path-only counter.
 Do not add a second SPA page-view effect without revisiting those settings.
 
+The custom event `kurzweil_blog_click` records activations of the two blog links.
+The header sends `link_placement=header` and `link_text=More from Jason`.
+The footer sends `link_placement=footer` and `link_text=Read my blog`.
+Both send `link_url=https://www.jasonwillems.com/blog/`. The author credit
+links to the homepage and is excluded. A click measures intent. The blog’s
+page view measures arrival.
+
+For a placement breakdown in GA4, register `link_placement` as an
+[event-scoped custom dimension](https://support.google.com/analytics/answer/14239696)
+under Admin → Data display → Custom definitions. Filter by the event name
+`kurzweil_blog_click` and compare event counts by that dimension.
+
 The tag uses Google’s native page URL and referrer handling so navigation is attributed
 to the correct page. Enhanced Measurement may include URL query parameters and search
 terms. Our component never reads calculator values, input fields or application state. Advertising
