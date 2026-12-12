@@ -1,41 +1,61 @@
 import fs from "node:fs";
+import config from "../data/config.json";
 import researchRaw from "../data/research/citation-supplement-2026-10-18.json";
 import { citationSupplementSchema } from "../src/lib/research-supplement";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import {
-  evidenceV03ReleaseSchema,
+  canonicalReleaseSchema,
+  RELEASE_VERSIONS,
   sourceSchema,
   reconciliationSchema,
 } from "../src/lib/evidence-model";
-export const EVIDENCE_DIR = "kurzweil_verification_v0_4_package";
-export const PREVIOUS_EVIDENCE_DIR = "kurzweil_verification_v0_3_package";
-export const evidenceFile = `${EVIDENCE_DIR}/predictions.canonical.v0.4.json`;
+const version = config.version;
+const packageDir = (v: string) =>
+  `kurzweil_verification_v${v.replace(".", "_")}_package`;
+const canonicalFile = `predictions.canonical.v${version}.json`;
+export const evidenceFile = path.join(packageDir(version), canonicalFile);
 export const sha = (file: string) =>
   createHash("sha256").update(fs.readFileSync(file)).digest("hex");
-function verifyManifestDir(dir: string, label: string) {
+function verifyPackage(v: string) {
+  const dir = packageDir(v);
   const manifest = JSON.parse(
     fs.readFileSync(path.join(dir, "MANIFEST.json"), "utf8"),
   );
-  for (const f of manifest.files)
+  if (manifest.release !== v) throw new Error(`v${v} manifest mismatch`);
+  const files = ["MANIFEST.json"];
+  for (const f of manifest.files) {
     if (
-      sha(`${dir}/${f.name}`) !== f.sha256 ||
-      fs.statSync(`${dir}/${f.name}`).size !== f.bytes
+      path.basename(f.name) !== f.name ||
+      sha(path.join(dir, f.name)) !== f.sha256 ||
+      fs.statSync(path.join(dir, f.name)).size !== f.bytes
     )
-      throw new Error(`Immutable ${label} release altered: ${f.name}`);
+      throw new Error(`Immutable v${v} release altered: ${f.name}`);
+    files.push(f.name);
+  }
+  return { dir, version: v, files };
 }
 export function loadEvidence() {
-  verifyManifestDir(PREVIOUS_EVIDENCE_DIR, "v0.3");
-  verifyManifestDir(EVIDENCE_DIR, "v0.4");
-  const read = (file: string) =>
-    JSON.parse(fs.readFileSync(path.join(EVIDENCE_DIR, file), "utf8"));
-  const release = evidenceV03ReleaseSchema.parse(
-    read("predictions.canonical.v0.4.json"),
-  );
-  const sources = sourceSchema.array().parse(read("sources.v0.4.json").sources);
+  const packages = RELEASE_VERSIONS.map(verifyPackage);
+  const active = packages.find((p) => p.version === version);
+  if (!active) throw new Error(`Unsupported release v${version}`);
+  const read = (file: string) => {
+    if (!active.files.includes(file))
+      throw new Error(`Missing from release manifest: ${file}`);
+    return JSON.parse(fs.readFileSync(path.join(active.dir, file), "utf8"));
+  };
+  const release = canonicalReleaseSchema.parse(read(canonicalFile));
+  if (
+    release.schema_version !== version ||
+    release.records_count !== release.records.length
+  )
+    throw new Error("Release version or record count mismatch");
+  const sources = sourceSchema
+    .array()
+    .parse(read(release.source_registry).sources);
   const mappings = reconciliationSchema
     .array()
-    .parse(read("legacy-reconciliation.v0.4.json").mapping);
+    .parse(read(release.legacy_map).mapping);
   const ids = new Set(release.records.map((r) => r.id)),
     sids = new Set(sources.map((s) => s.id));
   if (
@@ -58,6 +78,14 @@ export function loadEvidence() {
     );
     if (refs.some((id) => !sids.has(id)))
       throw new Error(`${r.id}: unknown evidence source`);
+    for (const view of Object.values(r.interpretations!)) {
+      if (
+        view.evidence_source_ids.some(
+          (id) => !r.evidence.some((e) => e.source_id === id),
+        )
+      )
+        throw new Error(`${r.id}: reading cites missing outcome evidence`);
+    }
     if (r.assessment.as_of !== release.as_of)
       throw new Error(`${r.id}: inconsistent review date`);
   }
@@ -70,7 +98,11 @@ export function loadEvidence() {
       ].some((id) => !sids.has(id))
     )
       throw new Error(`${m.legacy_id}: invalid reconciliation link`);
-    if (!m.outcome_disposition_complete || m.as_of !== release.as_of)
+    if (
+      !m.outcome_disposition_complete ||
+      m.as_of !== release.as_of ||
+      m.canonical_version !== version
+    )
       throw new Error(`${m.legacy_id}: incomplete outcome disposition`);
   }
   const supplement = citationSupplementSchema.parse(researchRaw);
@@ -99,6 +131,7 @@ export function loadEvidence() {
   }
   return {
     release,
+    packages,
     sources: [...sources, ...supplement.sources],
     mappings,
     supplement,

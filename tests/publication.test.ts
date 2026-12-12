@@ -1,3 +1,5 @@
+import metrics from "../public/data/metrics.json";
+import { defaultFilters, filterRecords } from "../src/lib/filters";
 import { describe, it, expect } from "vitest";
 import { AS_OF, predictions, categories } from "../src/lib/data";
 import {
@@ -70,8 +72,6 @@ describe("publication charts", () => {
         .map((p) => [p.id, p.target]),
     ).toEqual([
       ["K002", "2009"],
-      ["K005", "2009"],
-      ["K046", "2009"],
       ["K052", "2009"],
       ["K050", "2019"],
     ]);
@@ -108,11 +108,53 @@ describe("publication charts", () => {
       realized: 0,
     });
   });
+  it("distinguishes timely and eventual success in the two headline groups", () => {
+    for (const [reading, capability, adoption] of [
+      ["strict", [3, 7], [3, 3]],
+      ["reference", [11, 16], [4, 9]],
+      ["broader", [14, 19], [9, 21]],
+    ] as const) {
+      const rows = predictions.map((r) => selectReading(r, reading));
+      for (const [type, n, [onTime, realized]] of [
+        ["CAPABILITY", 22, capability],
+        ["ADOPTION", 34, adoption],
+      ] as const) {
+        const totals = summarize(
+          rows.filter((p) => p.claimType === type),
+          AS_OF,
+        );
+        expect(totals).toMatchObject({
+          eligible: n,
+          onTime,
+          realized,
+        });
+        expect(metrics.byClaimType[reading][type]).toEqual(totals);
+        const filters = {
+          ...defaultFilters,
+          reading,
+          type,
+          cohort: "eligible",
+        };
+        const onTimeRows = filterRecords(
+          predictions,
+          { ...filters, verdict: "CORRECT" },
+          AS_OF,
+        );
+        const realizedRows = filterRecords(
+          predictions,
+          { ...filters, view: "fulfilled" },
+          AS_OF,
+        );
+        expect(onTimeRows.map((p) => p.id)).toEqual(totals.onTimeIds);
+        expect(realizedRows.map((p) => p.id)).toEqual(totals.realizedIds);
+      }
+    }
+  });
   it("the published contrasts reconcile to their actual records", () => {
     const rows = categoryResults(predictions, names, AS_OF);
     for (const [name, due, onTime, realized] of [
-      ["Computing hardware", 15, 5, 10],
-      ["Biology & medicine", 5, 3, 4],
+      ["Computing hardware", 15, 3, 9],
+      ["Biology & medicine", 5, 1, 1],
       ["Networks & communications", 4, 2, 3],
       ["Robotics & transportation", 5, 1, 1],
     ] as const)
@@ -162,15 +204,15 @@ describe("target-year comparison", () => {
   it("preserves the large target-year groups and the distinction between late and missed", () => {
     const years = targetYearResults(categoryResults(predictions, names, AS_OF));
     expect(years.find((g) => g.year === 2009)?.counts).toEqual({
-      CORRECT: 14,
+      CORRECT: 13,
       LATE: 9,
-      PARTIAL: 10,
+      PARTIAL: 11,
       MISSED: 5,
     });
     expect(years.find((g) => g.year === 2019)?.counts).toEqual({
-      CORRECT: 6,
+      CORRECT: 3,
       LATE: 0,
-      PARTIAL: 6,
+      PARTIAL: 9,
       MISSED: 10,
     });
     expect(years.map((g) => [g.year, g.records.length])).toEqual([

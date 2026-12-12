@@ -133,10 +133,6 @@ fs.copyFileSync(
   path.join(root, config.intakeFile),
   path.join(root, "public/data/intake.csv"),
 );
-fs.writeFileSync(
-  path.join(root, "public/data/predictions.json"),
-  JSON.stringify({ asOf: config.asOf, predictions }, null, 2) + "\n",
-);
 console.log(
   `Imported ${input.length} leads; ${overrides.length} curated updates; ${predictions.length} total records. Original SHA-256 ${hash}`,
 );

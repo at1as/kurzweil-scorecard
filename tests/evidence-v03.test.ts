@@ -9,6 +9,8 @@ import {
   categories,
   evidenceSources,
   AS_OF,
+  release,
+  researchSupplement,
 } from "../src/lib/data";
 import {
   summarize,
@@ -31,20 +33,29 @@ import {
   serializeFilters,
 } from "../src/lib/filters";
 import { validateDataset } from "../src/lib/validation";
-import raw from "../kurzweil_verification_v0_4_package/predictions.canonical.v0.4.json";
+import raw from "../kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json";
+import previous from "../kurzweil_verification_v0_4_package/predictions.canonical.v0.4.json";
+import registry from "../kurzweil_verification_v0_5_package/sources.v0.5.json";
 import prior from "../kurzweil_verification_v0_2/predictions.canonical.v0.2.json";
-import metrics from "../kurzweil_verification_v0_4_package/metrics.v0.4.json";
+import metrics from "../kurzweil_verification_v0_5_package/metrics.v0.5.json";
 import manifestV03 from "../kurzweil_verification_v0_3_package/MANIFEST.json";
 import manifestV04 from "../kurzweil_verification_v0_4_package/MANIFEST.json";
+import manifestV05 from "../kurzweil_verification_v0_5_package/MANIFEST.json";
+import attribution from "../public/data/attribution-2026-12-12.json";
 const sorted = (a: string[]) => [...a].sort();
 const record = (id: string) => predictions.find((p) => p.id === id)!;
-describe("v0.4 release integration", () => {
+describe("v0.5 release integration", () => {
   it("imports exactly 81 lossless canonical objects after consolidating 3 duplicates", () => {
+    expect(release.id).toBe(raw.schema_version);
+    expect(raw.supersedes).toBe(previous.schema_version);
     expect(predictions.map((p) => p.release)).toEqual(raw.records);
     expect(predictions).toHaveLength(81);
     expect(allRecords).toHaveLength(169);
     expect(new Set(allRecords.map((p) => p.id)).size).toBe(169);
-    expect(evidenceSources).toHaveLength(103);
+    expect(evidenceSources).toEqual([
+      ...registry.sources,
+      ...researchSupplement.sources,
+    ]);
     expect(categories).toHaveLength(13);
     expect(
       validateDataset(
@@ -71,7 +82,7 @@ describe("v0.4 release integration", () => {
       "https://archive.org/details/ageofspiritualma00kurz",
     );
   });
-  it("preserves all earlier assessments, original fields, and v0.3/v0.4 package bytes", () => {
+  it("preserves original fields, assessments and versioned download bytes", () => {
     const historyAssessments = new Set(
       predictions.flatMap((p) =>
         (p.release!.revision_history ?? []).map((h) =>
@@ -95,21 +106,61 @@ describe("v0.4 release integration", () => {
         "2026-10-15",
       ]);
     }
-    for (const f of manifestV03.files) {
-      const file = `kurzweil_verification_v0_3_package/${f.name}`,
-        b = fs.readFileSync(file);
-      expect(createHash("sha256").update(b).digest("hex")).toBe(f.sha256);
+    for (const manifest of [manifestV03, manifestV04, manifestV05]) {
+      const folder = `kurzweil_verification_v${manifest.release.replace(".", "_")}_package`;
+      const destination = `public/data/releases/v${manifest.release}`;
       expect(
-        fs.readFileSync(`public/data/releases/v0.3/${f.name}`).equals(b),
+        fs
+          .readFileSync(`${destination}/MANIFEST.json`)
+          .equals(fs.readFileSync(`${folder}/MANIFEST.json`)),
       ).toBe(true);
+      for (const f of manifest.files) {
+        const bytes = fs.readFileSync(`${folder}/${f.name}`);
+        expect(createHash("sha256").update(bytes).digest("hex")).toBe(f.sha256);
+        expect(fs.readFileSync(`${destination}/${f.name}`).equals(bytes)).toBe(
+          true,
+        );
+      }
     }
-    for (const f of manifestV04.files) {
-      const file = `kurzweil_verification_v0_4_package/${f.name}`,
-        b = fs.readFileSync(file);
-      expect(createHash("sha256").update(b).digest("hex")).toBe(f.sha256);
-      expect(
-        fs.readFileSync(`public/data/releases/v0.4/${f.name}`).equals(b),
-      ).toBe(true);
+  });
+  it("retains the earlier judgment and explains each changed reading", () => {
+    const rows = parse(
+      fs.readFileSync("kurzweil_verification_v0_5_package/changes.v0.5.csv"),
+      { columns: true, bom: true },
+    ) as Record<string, string>[];
+    for (const old of previous.records) {
+      const current = record(old.id).release!;
+      expect(current.target.deadline_year).toBe(old.target.deadline_year);
+      for (const view of READINGS) {
+        const before = old.interpretations[view].verdict;
+        const after = current.interpretations![view].verdict;
+        if (before === after) continue;
+        const row = rows.find((c) => c.record_id === old.id);
+        expect(row?.[`v04_${view}`]).toBe(before);
+        expect(row?.[`v05_${view}`]).toBe(after);
+        expect(row?.reason).toBeTruthy();
+        expect(current.revision_history).toContainEqual(
+          expect.objectContaining({
+            from_version: "0.4",
+            previous_assessment: old.assessment,
+          }),
+        );
+      }
+    }
+  });
+  it("shares attribution separately from the assessed paraphrases", () => {
+    const download = JSON.parse(
+      fs.readFileSync("public/data/predictions.json", "utf8"),
+    );
+    expect(download.release).toBe(release.id);
+    expect(download.predictions).toHaveLength(predictions.length);
+    for (const p of download.predictions) {
+      const key = p.id as keyof typeof attribution.records;
+      expect(p.attribution).toEqual(attribution.records[key]);
+      if (p.release.publication.forecast_year === 1999)
+        expect(p.attribution).toBeDefined();
+      expect(p.wordingKind).toBe("EDITORIAL_PARAPHRASE");
+      expect(p.originalWording).toBeNull();
     }
   });
   for (const mode of READINGS)
@@ -197,6 +248,12 @@ describe("v0.4 release integration", () => {
     expect(driftYears(selectReading(record("K033"), "broader"), AS_OF)).toBe(3);
     expect(record("K002").assessment.firstAchievementYear).toBeNull();
     expect(record("K002").release?.timing?.documented_by_year).toBe(2008);
+    expect(record("K051").release?.timing).toMatchObject({
+      kind: "DOCUMENTED_BY",
+      documented_by_year: 2017,
+      first_full_achievement_year: null,
+    });
+    expect(driftYears(record("K051"), AS_OF)).toBeNull();
     for (const p of predictions.filter(
       (p) => p.release?.timing?.kind === "EDITORIAL_ERA_BOUND",
     )) {

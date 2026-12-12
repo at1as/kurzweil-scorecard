@@ -42,6 +42,11 @@ const date = z
       new Date(v).toISOString().slice(0, 10) === v,
     "Invalid calendar date",
   );
+// Bibliographic records sometimes have only a year or month. Keep that precision.
+const sourceDate = z.union([
+  date,
+  z.string().regex(/^\d{4}(-(?:0[1-9]|1[0-2]))?$/),
+]);
 const nullableText = z.string().min(1).nullable();
 const webUrl = z
   .string()
@@ -90,7 +95,9 @@ export const predictionSchema = z
         z.object({
           id: z.string(),
           title: z.string().min(1),
+          // The forecast year still drives the ledger's date and horizon filters.
           publicationYear: year.nullable(),
+          sourceDate: sourceDate.nullable().optional(),
           publicationYearVerified: z.boolean(),
           url: webUrl.nullable(),
           locator: nullableText,
@@ -111,7 +118,7 @@ export const predictionSchema = z
         id: z.string(),
         title: z.string().min(1),
         url: webUrl,
-        publishedAt: date.nullable(),
+        publishedAt: sourceDate.nullable(),
         accessedAt: date,
         stance: z.enum(["SUPPORTS", "CHALLENGES", "CONTEXT"]),
         note: z.string().min(1),

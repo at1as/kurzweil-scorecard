@@ -34,6 +34,69 @@ test("Story HTML stays compact without the full research payload", async ({
   expect(predictionsHtml).toContain("K001");
   expect(predictionsHtml).not.toContain("Loading the prediction ledger");
 });
+test("the complete sourced index and default story can be read without JavaScript", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL: "http://127.0.0.1:4101",
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${base}/`);
+    await expect(page.locator(".comparison-table tbody tr")).toHaveCount(3);
+    await expect(page.locator(".story-deck")).toContainText("Balanced");
+    await expect(
+      page.locator(".comparison-table tr.is-current .comparison-rate span"),
+    ).toHaveText(["11/22", "4/34"]);
+    for (const id of ["#capability-vs-adoption", "#state", "#by-field"]) {
+      await expect(
+        page.locator(id).getByRole("button", { name: "On time", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+    }
+    await expect(
+      page.locator("#state .snapshot-subline strong").first(),
+    ).toHaveText("28% on time");
+    await page.goto(`${base}/predictions/`);
+    await page.getByText("Read the full text index").click();
+    await expect(page.locator("#forecast-K001")).toBeVisible();
+    await expect(page.locator(".forecast-index article")).toHaveCount(81);
+    await expect(page.locator("#forecast-K065")).toContainText(
+      "a medium of choice",
+    );
+    await expect(page.locator("#forecast-K034")).toContainText("$4,000");
+    await expect(page.locator("#forecast-K034")).toContainText("1999 article");
+    await page.goto(`${base}/predictions/#forecast-K084`);
+    await expect(page.locator("#forecast-K084")).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
+
+test("timing links preserve the public path, reading and field anchor", async ({
+  page,
+}) => {
+  await page.goto(`${base}/?reading=strict&timing=realized#by-field`);
+  const fields = page.locator("#by-field");
+  const rates = page.locator(
+    ".comparison-table tr.is-current .comparison-rate strong",
+  );
+  await expect(rates).toHaveText(["32%", "9%"]);
+  await expect(
+    fields.getByRole("button", { name: "On time + late", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await fields.getByRole("button", { name: "On time", exact: true }).click();
+  await expect(page).toHaveURL(`${base}/?reading=strict#by-field`);
+  await page.reload();
+  await expect(rates).toHaveText(["14%", "9%"]);
+  await expect(
+    page
+      .locator("#state")
+      .getByRole("button", { name: "On time", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#state .summary-outcome")).toHaveCount(4);
+});
+
 test("author CTAs, navigation, filters, evidence and downloads work at the production path", async ({
   page,
 }) => {
@@ -142,9 +205,9 @@ test("author CTAs, navigation, filters, evidence and downloads work at the produ
   expect((await page.request.get(`${base}/predictions/K002/`)).status()).toBe(
     404,
   );
-  expect((await page.request.get(`${base}/predictions/AUD-001/`)).status()).toBe(
-    404,
-  );
+  expect(
+    (await page.request.get(`${base}/predictions/AUD-001/`)).status(),
+  ).toBe(404);
   expect(
     (await page.request.get(`${base}/evidence/K002/summary.json`)).status(),
   ).toBe(200);
@@ -195,6 +258,12 @@ test("social cards are in crawler HTML and the exported PNG is 1200 by 630", asy
     expect(html).toContain('name="author" content="Jason Willems"');
     expect(html).toContain('type="application/ld+json"');
     expect(html).toContain('"@type":"BreadcrumbList"');
+    if (path === "/sources/") {
+      expect(html).toContain('"@type":"Dataset"');
+      expect(html).toContain(
+        "/data/releases/v0.5/predictions.canonical.v0.5.json",
+      );
+    }
     if (path !== "/") {
       expect(html).toContain("· The Kurzweil Scorecard");
     }

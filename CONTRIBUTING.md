@@ -23,7 +23,7 @@ Citation-only additions go in dated supplements. New records or changed judgment
 
 ## Change the interface
 
-Keep detailed evidence accessible from the Story without losing the reader's place. Preserve keyboard focus, browser history, shareable URLs and the original research routes. Do not change scores to make the presentation cleaner.
+Keep detailed evidence accessible from the Story without losing the reader's place. Preserve keyboard focus, browser history, and shareable links that open the evidence drawer. The hosting repository provides redirects for legacy public record URLs. Do not change scores to make the presentation cleaner.
 
 Run `npm run check`. For behavior changes, build and run `npm run test:browser`. Changes to URLs or static hosting also need `npm run export:site` and `npm run test:export`. Include before/after screenshots when they help explain a visual change. Keep temporary outputs in `work/`.
 

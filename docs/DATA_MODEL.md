@@ -4,7 +4,7 @@
 
 | Field                                                | Meaning and rule                                                                                                                                                                                                  |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`                                                 | Stable uppercase alphanumeric/hyphen record identifier; also the permanent URL segment. Never reuse an excluded ID.                                                                                               |
+| `id`                                                 | Stable uppercase alphanumeric/hyphen identifier used by evidence links and local curated record pages. Never reuse an excluded ID.                                                                                               |
 | `familyId`                                           | Related forecast lineage, including materially revised deadlines. Nullable until researched.                                                                                                                      |
 | `parentStatementId`                                  | Original sentence/paragraph from which an atomic claim came. Preserve quantity/adoption constraints when splitting.                                                                                               |
 | `duplicateOf`                                        | Existing retained original record, or null. No duplicate chains. Duplicates cannot be canonical.                                                                                                                  |
@@ -13,11 +13,11 @@
 | `tags`                                               | Secondary subcategory/mechanism tags, with no repetitions. They never create extra statistical votes.                                                                                                             |
 | `claimType`                                          | `UNKNOWN`, `CAPABILITY`, `ADOPTION`, `PERFORMANCE_COST`, or `SOCIAL_INSTITUTIONAL`. Never infer an imported lead's type without review.                                                                           |
 | `importedClaim`                                      | Preserved lead/paraphrase; immutable for imported records.                                                                                                                                                        |
-| `originalWording`, `wordingKind`                     | Separately checked original text and `VERIFIED_QUOTE` or `VERIFIED_PARAPHRASE`; otherwise null plus `UNVERIFIED_PARAPHRASE`.                                                                                      |
+| `originalWording`, `wordingKind`                     | Curated descriptions use `EDITORIAL_PARAPHRASE` with null `originalWording`. Imported leads use `UNVERIFIED_PARAPHRASE`. The dated excerpt is a separate field.                                                                                      |
 | `normalizedClaim`                                    | Editorial, testable formulation; never substituted for original source text.                                                                                                                                      |
 | `successCriteria`                                    | Full capability, quantity, adoption, price, technology, and other conditions that define fulfillment.                                                                                                             |
 | `scope`                                              | Nullable population, geography, adoption stage, conditions, and units.                                                                                                                                            |
-| `sources[]`                                          | Attribution references with ID, title, publication year, year-verification flag, URL, locator, and wording-verification flag. Multiple references are supported.                                                  |
+| `sources[]`                                          | `publicationYear` retains the attributed forecast year for filters. `sourceDate` dates the cited work, which may be a reprint. Both are separate from the deadline.                                                  |
 | `deadline.originalText`                              | Original/legacy target wording retained verbatim.                                                                                                                                                                 |
 | `deadline.precision`                                 | `UNCONFIRMED`, `YEAR`, `INTERVAL`, or `EXACT_DATE`. Unconfirmed targets have no confirmed numerical date fields.                                                                                                  |
 | `deadline.year`, `startYear`, `exactDate`            | Confirmed endpoint, optional interval start, and exact calendar date. Interval endpoints must be justified in criteria/rationale; never assign a midpoint to a vague lead.                                        |
@@ -35,15 +35,17 @@
 
 All sources, criteria, and evidence must be populated by actual research. An apparently complete schema does not prove historical truth; validation enforces consistency, while human research establishes correctness.
 
-## Current evidence release v0.3
+## Current evidence release v0.5
+
+The dated source lookup joins to the 81 curated IDs. `attribution` includes a source, edition or work, locator, URL and optional verbatim fragment, context and corroborating reference. It appears in the public joined JSON and the drawer summaries. `publishedAt` preserves the catalog’s year, month or day precision. The selected reading supplies its own outcome source IDs. Supplementary evidence and shared context remain visible across readings.
 
 `src/lib/evidence-model.ts` validates both historical and current release objects. Every complete supplied canonical object is preserved in `Prediction.release`; the original fields are not replaced by the site's normalized browsing projection. `scripts/evidence-input.ts` checks manifests, references, identity and snapshot consistency. Previous assessments are retained exactly in `release.revision_history` and displayed through `research.history`.
 
 `EDITORIAL_ASSESSMENT_COMPLETE` grants a completed outcome state; attribution confidence is independent. `release.interpretations.reference|strict|broader` supplies mode-specific criteria, deadline year, deadline outcome, review outcome, verdict, conditions and eligibility. `selectReading` creates an explicit projection without mutating the canonical release. `selectedReading` labels it; filters, exported CSV and summary metrics use that same projection. `WRONG` maps to UI key `MISSED` only at display/scoring boundaries.
 
-Common-cohort comparison intersects the eligibility of every interpretation. The native counts are reference 68, strict/alternative 67, and broader 68. K036's deadline changes from reference 2025 to alternative 2026. The comparable intersection has 67. Conditional imported wording, legacy aliases, citations, tags and `non_scoring_comparators` are never extra canonical records.
+Common-cohort comparison intersects the eligibility of every reading. Literal, Balanced, and Charitable share the same 64 eligible records in v0.5. K036's deadline is December 31, 2026 across all three readings and falls after the cutoff. Conditional imported wording, legacy aliases, citations, tags and `non_scoring_comparators` are never extra canonical records.
 
-Legacy routes join their original field map with versioned reconciliation history. `conditional_outcome` is explicitly contingent on unresolved wording and excluded from author accuracy; component assessments retain multiple targets. Reference canonical versions remain independently browsable under stable K IDs.
+Original intake records join their original field map with versioned reconciliation history. Conditional outcomes stay outside the scored collection, and component assessments retain multiple targets. Public evidence links use stable record IDs such as `/predictions/?evidence=K001`. Standalone curated record pages are available in local previews.
 
 `release.timing` separates first event, documented-by bound, approximate editorial era and unestablished timing. Exact drift requires the supplied exact-event support; a known-by date stays a bound. K001's −3 to −1 range survives its deadline conflict, while K033's 2013 measured result gives +4 under the reference criterion. Alternative-reading projections do not reuse reference drift as their own exact date.
 
@@ -57,4 +59,4 @@ Existing candidates: add `{ "id": "AUD-001", "changes": { ... } }` to `data/cura
 
 New records: add a complete object to `data/curated/predictions.json`. Reuse the structure of a generated record, change its identity and content, and provide actual provenance. Set canonical status and review state only when the corresponding decisions are supported. Keep synthetic development fixtures under `tests/`, outside the import path.
 
-Run `npm run data:import && npm run check && npm run build`. Generated files, all stable pages, downloadable JSON, table filters, group comparisons, and summary statistics rebuild from the curated data without UI edits.
+Run `npm run data:import && npm run check && npm run build`. The generated data and local site rebuild from the curated data without UI edits.

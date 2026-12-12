@@ -21,7 +21,21 @@ describe("evidence panel summaries", () => {
         expect(view.eligible).toBe(
           eligibleRecords([selected], AS_OF).length > 0,
         );
-        expect(view.evidence).toEqual(p.evidence);
+        const assigned = new Set(
+          Object.values(p.release?.interpretations ?? {}).flatMap(
+            (v) => v.evidence_source_ids,
+          ),
+        );
+        const allowed =
+          p.release?.interpretations?.[reading].evidence_source_ids ?? [];
+        expect(view.evidence).toEqual(
+          p.evidence.filter(
+            (item) =>
+              !item.sourceId ||
+              !assigned.has(item.sourceId) ||
+              allowed.includes(item.sourceId),
+          ),
+        );
         for (const id of p.release?.interpretations?.[reading]
           .evidence_source_ids ?? []) {
           expect(view.evidence.some((source) => source.sourceId === id)).toBe(
@@ -31,6 +45,39 @@ describe("evidence panel summaries", () => {
       }
     }
     expect(JSON.stringify(allRecords)).toBe(original);
+  });
+  it("distinguishes forecast timing from citation dates without inventing days", () => {
+    const summary = (id: string) =>
+      evidenceSummary(
+        allRecords.find((p) => p.id === id)!,
+        AS_OF,
+      );
+    expect(summary("K009").forecastYear).toBe(1999);
+    expect(
+      summary("K009").sources.find((s) => s.id === "P01")?.sourceDate,
+    ).toBe("2010-10");
+    expect(
+      summary("K033").views.reference.evidence.find((s) => s.sourceId === "O20")
+        ?.publishedAt,
+    ).toBe("2013-06");
+    expect(summary("K065").attribution?.excerpt).toContain(
+      "a medium of choice",
+    );
+    expect(summary("AUD-001").attribution).toBeUndefined();
+  });
+  it("includes the payment counts and distinguishes reading-specific evidence from shared supplements", () => {
+    function ids(id: string, mode: (typeof READINGS)[number]) {
+      const record = allRecords.find((p) => p.id === id)!;
+      return evidenceSummary(record, AS_OF).views[mode].evidence.map(
+        (item) => item.sourceId,
+      );
+    }
+    for (const mode of READINGS) {
+      expect(ids("K059", mode)).toEqual(expect.arrayContaining(["E22", "E23"]));
+      expect(ids("K046", mode)).toContain("SUP001");
+    }
+    expect(ids("K048", "reference")).toContain("N71");
+    expect(ids("K048", "broader")).not.toContain("N71");
   });
   it("keeps K036 unified as pending across readings and original intake exclusions visible", () => {
     const brain = evidenceSummary(

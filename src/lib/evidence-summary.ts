@@ -1,3 +1,4 @@
+import { attributionFor } from "./attribution";
 import { claim, type Prediction } from "./model";
 import { READINGS, type Reading } from "./evidence-model";
 import {
@@ -9,6 +10,13 @@ import { eligibleRecords, verdict } from "./scoring";
 
 /** A compact, read-only view of the existing assessments; no new judgments. */
 export function evidenceSummary(p: Prediction, asOf: string) {
+  // Some citations belong to one reading. Keep shared context and supplemental
+  // research even when those IDs were never assigned to an individual reading.
+  const assigned = new Set(
+    Object.values(p.release?.interpretations ?? {}).flatMap(
+      (v) => v.evidence_source_ids,
+    ),
+  );
   const views = Object.fromEntries(
     READINGS.map((reading) => {
       const selected = selectReading(p, reading);
@@ -25,7 +33,12 @@ export function evidenceSummary(p: Prediction, asOf: string) {
           eligible: eligibleRecords([selected], asOf).length > 0,
           changedConditions:
             interpretation?.relaxed_or_changed_conditions ?? [],
-          evidence: p.evidence,
+          evidence: p.evidence.filter(
+            ({ sourceId }) =>
+              !sourceId ||
+              !assigned.has(sourceId) ||
+              interpretation?.evidence_source_ids.includes(sourceId),
+          ),
         },
       ];
     }),
@@ -48,13 +61,20 @@ export function evidenceSummary(p: Prediction, asOf: string) {
     claim: claim(p),
     category: p.category,
     asOf,
+    attribution: p.release ? attributionFor(p.id) : undefined,
+    forecastYear: p.release?.publication.forecast_year,
+    revisions: p.release?.revision_history?.map((h) => ({
+      version: h.from_version,
+      verdict: String(h.previous_assessment.verdict ?? "Earlier assessment"),
+      reason: h.change_reason,
+    })),
     originalWording: p.originalWording ?? p.importedClaim,
     wordingKind: p.wordingKind,
     sources: p.sources,
     hasInterpretations: Boolean(p.release?.interpretations),
     sourceCaveat: p.release?.source_verification
       .book_text_not_independently_collated
-      ? "The original book edition has not been independently checked. See the listed source on Sources for attribution limits."
+      ? "Edition details apply to the cited text. First-print pagination has not been verified."
       : p.wordingKind === "UNVERIFIED_PARAPHRASE"
         ? "This is an imported lead. Its wording and attribution have not been verified."
         : "Claims are shown as paraphrases unless identified as a verified quotation.",

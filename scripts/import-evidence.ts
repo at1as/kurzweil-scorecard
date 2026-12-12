@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { attributionFor, attributionInfo } from "../src/lib/attribution";
 import { applyCitationSupplement } from "../src/lib/research-supplement";
 import { isDeepStrictEqual } from "node:util";
 import { adaptEvidence } from "../src/lib/evidence";
@@ -6,21 +7,52 @@ import { validateDataset } from "../src/lib/validation";
 import { summarize } from "../src/lib/scoring";
 import { commonCohort, selectReading } from "../src/lib/interpretations";
 import { READINGS } from "../src/lib/evidence-model";
-import {
-  EVIDENCE_DIR,
-  PREVIOUS_EVIDENCE_DIR,
-  evidenceFile,
-  loadEvidence,
-  sha,
-} from "./evidence-input";
+import { evidenceFile, loadEvidence, sha } from "./evidence-input";
 import type { Prediction } from "../src/lib/model";
+export function publicPrediction(p: Prediction) {
+  const attribution = attributionFor(p.id);
+  return attribution ? { ...p, attribution } : p;
+}
+export function publicMetrics(
+  records: Prediction[],
+  asOf: string,
+  release: string,
+) {
+  const types = [...new Set(records.map((p) => p.claimType))].sort();
+  const perReading = <T>(project: (rows: Prediction[]) => T) =>
+    Object.fromEntries(
+      READINGS.map((mode) => [
+        mode,
+        project(records.map((p) => selectReading(p, mode))),
+      ]),
+    );
+  return {
+    asOf,
+    release,
+    scope:
+      "Selected forecasts only. Intake records and alternative comparisons are excluded.",
+    views: perReading((rows) => summarize(rows, asOf)),
+    commonCohort: perReading((rows) => summarize(commonCohort(rows), asOf)),
+    byClaimType: perReading((rows) =>
+      Object.fromEntries(
+        types.map((type) => [
+          type,
+          summarize(
+            rows.filter((p) => p.claimType === type),
+            asOf,
+          ),
+        ]),
+      ),
+    ),
+  };
+}
 export function importEvidence(
   intake: Prediction[],
   categories: string[],
   asOf: string,
   intakeHash: string,
 ) {
-  const { release, sources, mappings, supplement } = loadEvidence();
+  const { release, sources, mappings, supplement, packages } = loadEvidence();
   if (release.as_of !== asOf) throw new Error("Snapshot mismatch");
   if (
     mappings.length !== intake.length ||
@@ -49,13 +81,13 @@ export function importEvidence(
         isDeepStrictEqual(h.previous_assessment, p.assessment),
       ),
     );
-    if (!preserved)
-      throw new Error(`${p.id}: missing v0.2 assessment history`);
+    if (!preserved) throw new Error(`${p.id}: missing v0.2 assessment history`);
   }
+  const evidenceHash = sha(evidenceFile);
   const records = validateDataset(
     release.records.map((r) =>
       applyCitationSupplement(
-        adaptEvidence(r, sources, evidenceFile, sha(evidenceFile)),
+        adaptEvidence(r, sources, evidenceFile, evidenceHash),
         supplement,
       ),
     ),
@@ -71,15 +103,15 @@ export function importEvidence(
     JSON.stringify(
       {
         asOf,
-        release: "0.4",
+        release: release.schema_version,
         researchSupplement: {
           id: supplement.id,
           checkedAt: supplement.checked_at,
           outcomeCutoff: supplement.outcome_cutoff,
         },
-        scope:
-          "Selected source-matched forecast versions; not lifetime accuracy.",
-        predictions: records,
+        scope: "This selected collection does not measure lifetime accuracy.",
+        forecastAttribution: attributionInfo,
+        predictions: records.map(publicPrediction),
       },
       null,
       2,
@@ -88,29 +120,7 @@ export function importEvidence(
   fs.writeFileSync(
     "public/data/metrics.json",
     JSON.stringify(
-      {
-        asOf,
-        scope:
-          "Selected distinct forecast versions; conditional legacy outcomes and comparators excluded.",
-        views: Object.fromEntries(
-          READINGS.map((mode) => [
-            mode,
-            summarize(
-              records.map((p) => selectReading(p, mode)),
-              asOf,
-            ),
-          ]),
-        ),
-        commonCohort: Object.fromEntries(
-          READINGS.map((mode) => [
-            mode,
-            summarize(
-              commonCohort(records).map((p) => selectReading(p, mode)),
-              asOf,
-            ),
-          ]),
-        ),
-      },
+      publicMetrics(records, asOf, release.schema_version),
       null,
       2,
     ) + "\n",
@@ -120,14 +130,16 @@ export function importEvidence(
     "data/research/citation-supplement-2026-10-18.json",
     "public/data/research/citation-supplement-2026-10-18.json",
   );
-  fs.cpSync(PREVIOUS_EVIDENCE_DIR, "public/data/releases/v0.3", {
-    recursive: true,
-  });
-  fs.cpSync(EVIDENCE_DIR, "public/data/releases/v0.4", { recursive: true });
+  for (const pkg of packages) {
+    const destination = `public/data/releases/v${pkg.version}`;
+    fs.mkdirSync(destination, { recursive: true });
+    for (const file of pkg.files)
+      fs.copyFileSync(`${pkg.dir}/${file}`, `${destination}/${file}`);
+  }
   fs.cpSync("data/releases/v0.2", "public/data/releases/v0.2/site-snapshot", {
     recursive: true,
   });
   console.log(
-    `Evidence v0.4: ${records.length} canonical versions; ${mappings.length} original intake summaries retained; ${summarize(records, asOf).eligible} balanced-eligible.`,
+    `Evidence v${release.schema_version}: ${records.length} canonical versions; ${mappings.length} original intake summaries retained; ${summarize(records, asOf).eligible} balanced-eligible.`,
   );
 }

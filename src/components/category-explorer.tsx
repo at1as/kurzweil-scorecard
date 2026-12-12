@@ -1,10 +1,10 @@
 "use client";
 import { useStoryComparison } from "./story-comparison-context";
 import { CategoryChart } from "./category-chart";
-import { ReadingSegmented } from "./reading-segmented";
+import { StoryControls } from "./story-controls";
 
 export function CategoryExplorer() {
-  const { reading, update, rows } = useStoryComparison();
+  const { reading, timing, alternate, rows } = useStoryComparison();
   const due = rows.reduce((sum, row) => sum + row.due, 0);
   return (
     <section className="domain-explorer" aria-label="Outcomes by field">
@@ -15,13 +15,14 @@ export function CategoryExplorer() {
           </strong>{" "}
           with deadlines passed
         </p>
-        <ReadingSegmented
-          value={reading}
-          onChange={update}
-          ariaLabel="Interpretation"
-        />
+        <StoryControls />
       </div>
-      <CategoryChart rows={rows} reading={reading} />
+      <CategoryChart
+        rows={rows}
+        reading={reading}
+        timing={timing}
+        alternate={alternate}
+      />
     </section>
   );
 }

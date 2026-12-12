@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: "Ray Kurzweil Prediction Scorecard",
     template: "%s · Kurzweil Scorecard",
   },
-  description: `Where was Ray Kurzweil right? Compare ${predictions.length} predictions by field, see what arrived on time or late, and inspect the evidence behind each judgment.`,
+  description: `Was Ray Kurzweil wrong? Compare ${predictions.length} predictions by field, see what arrived on time or late, and inspect the evidence behind each judgment.`,
   robots: { index: true, follow: true },
 };
 export default function RootLayout({
@@ -74,8 +74,8 @@ export default function RootLayout({
               </a>
             </div>
             <div className="footer-bottom">
-              Curated collection of {predictions.length} predictions · Full
-              sources and revision history included
+              Curated collection of {predictions.length} predictions · Source
+              catalog and earlier assessments available
             </div>
           </footer>
         </EvidenceProvider>

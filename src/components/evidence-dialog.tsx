@@ -11,6 +11,7 @@ import {
 import { sitePath } from "@/lib/site-path";
 import { PUBLIC_READINGS } from "@/lib/publication";
 import { Badge, External } from "./ui";
+import { ForecastExcerpt } from "./forecast-excerpt";
 import { EvidenceLink } from "./evidence-link";
 const cache = new Map<string, EvidenceSummary>();
 const readings: readonly Reading[] = READINGS;
@@ -203,6 +204,7 @@ export function EvidencePanel({
               {current.id} <span> / </span> {current.category}
             </div>
             <h2 id="evidence-heading">{current.claim}</h2>
+            <ForecastExcerpt attribution={current.attribution} />
             {current.legacy ? (
               <div className="evidence-legacy">
                 <strong>Original intake · not scored</strong>
@@ -313,11 +315,19 @@ export function EvidencePanel({
               <p className="evidence-wording-label">
                 {current.wordingKind === "VERIFIED_QUOTE"
                   ? "Verified quotation"
-                  : "Paraphrase · not a verified quotation"}
+                  : "The headline is an editorial paraphrase."}
               </p>
-              <p className="evidence-original">{current.originalWording}</p>
+              {current.forecastYear && (
+                <p>Forecast year {current.forecastYear}</p>
+              )}
+              {current.originalWording !== current.claim && (
+                <p className="evidence-original">{current.originalWording}</p>
+              )}
               {current.sources.map((source) => (
-                <div className="evidence-attribution-source" key={source.id}>
+                <div
+                  className="evidence-attribution-source"
+                  key={`${source.id}-${source.locator}`}
+                >
                   {source.url ? (
                     <External href={source.url}>
                       {source.title.replace(/\*/g, "")}
@@ -327,14 +337,37 @@ export function EvidencePanel({
                   )}
                   <p>{source.locator}</p>
                   <small>
-                    {source.publicationYear ?? "Year unknown"}
-                    {!source.publicationYearVerified &&
-                      " · Attributed year; not independently confirmed"}
+                    {source.sourceDate
+                      ? `Source published ${source.sourceDate}`
+                      : current.legacy && source.publicationYear
+                        ? `Attributed year ${source.publicationYear}`
+                        : "Publication date unknown"}
                   </small>
                 </div>
               ))}
               <p className="evidence-caveat">{current.sourceCaveat}</p>
             </details>
+            {current.revisions?.length ? (
+              <details className="evidence-attribution">
+                <summary>Assessment history</summary>
+                {current.revisions.map((entry) => (
+                  <div
+                    className="evidence-attribution-source"
+                    key={entry.version}
+                  >
+                    <strong>
+                      v{entry.version} ·{" "}
+                      {entry.verdict === "CORRECT"
+                        ? "On time"
+                        : entry.verdict === "WRONG"
+                          ? "Missed"
+                          : entry.verdict.replaceAll("_", " ").toLowerCase()}
+                    </strong>
+                    <p>{entry.reason}</p>
+                  </div>
+                ))}
+              </details>
+            ) : null}
           </>
         ) : (
           <div className="evidence-load-state">

@@ -15,9 +15,9 @@ npm run export:preview
 
 Open **http://127.0.0.1:3100/sites/kurzweil/**. Use `PORT=3101 npm run export:preview` if needed. The prefix matters: a root-only preview can hide broken asset paths.
 
-`export:site` imports and validates the preserved research packages, builds all static routes, checks the output, and writes `work/public-build/export-manifest.json`. It does not copy files to another repository, run Git, or deploy. The output and intermediate files are ignored by Git. The ordinary `out/` root preview stays intact.
+`export:site` imports and validates the preserved research packages, builds the public static routes, checks the output, and writes `work/public-build/export-manifest.json`. It does not copy files to another repository, run Git, or deploy. The output and intermediate files are ignored by Git. The ordinary `out/` root preview stays intact.
 
-The manifest records the base path, research snapshot, and SHA-256 of each exported file. The validator checks the page/asset inventory, all curated and original record pages and evidence summaries, native URL prefixes, public-download hashes, and common credential/local-path patterns. It does not fetch citations or conduct new research. Build time never changes the research cutoff.
+The manifest records the base path, research snapshot, and SHA-256 of each exported file. The validator checks the page and asset inventory, requires a static evidence summary for every curated and original intake record, and rejects standalone record pages. It also checks native URL prefixes, public-download hashes, and common credential and local-path patterns. It does not fetch citations or conduct new research. Build time never changes the research cutoff.
 
 Test the actual subpath bundle:
 
@@ -145,14 +145,10 @@ backend or a live deployment.
 
 ## Search metadata and the parent sitemap
 
-`src/lib/site-meta.ts` supplies canonical URLs, descriptions and social metadata in
-the initial static HTML. Record descriptions include their ID and claim; supporting
-pages describe their own content. Search/filter/evidence query states share the base
-page canonical and are not separate sitemap entries.
+`src/lib/site-meta.ts` supplies canonical URLs, descriptions, and social metadata in the initial static HTML. Ledger search, filter, and evidence queries share the `/predictions/` canonical URL. The sitemap lists the Story, ledger, Methodology, and Sources. The host's `_data/static_sitemaps.json` excludes the `/categories/` compatibility redirect and error pages. The host runs `make check-seo` during deployment.
 
-The hosting repo discovers canonical directory-index HTML under this export on every
-Jekyll build. Its `_data/static_sitemaps.json` excludes `/categories/` (a compatibility
-redirect with the Story canonical), 404 and `_not-found`. All public curated and intake
-record pages remain distinct. Evidence JSON, research downloads and Next payloads are
-not sitemap pages. The host's `make check-seo` runs in deployment CI and verifies these
-rules against the actual copied metadata. Keep that registration when changing slugs.
+## Legacy prediction links
+
+The public ledger includes an HTML index of every curated forecast, its three judgments, the Balanced rationale and citations. Text links such as `/predictions/#forecast-K065` work without JavaScript. Interactive browsing uses the drawer. A curated link such as `/predictions/?evidence=K001` or an intake link such as `/predictions/?view=intake&evidence=AUD-001` loads the corresponding static summary. Local development and preview retain standalone pages for current curated IDs.
+
+Jekyll in [the hosting repository](https://github.com/at1as/at1as.github.io) generates compatibility redirects for old `/sites/kurzweil/predictions/<id>/` URLs. Their targets use the relevant drawer link, including the surviving ID for each consolidated prediction. The redirects carry `noindex` and are excluded from the sitemap.

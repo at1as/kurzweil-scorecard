@@ -5,9 +5,8 @@ import type { ScoredOutcome } from "./publication";
 /**
  * Strip heavy archival blobs (duplicated stringified JSON, full revision
  * history, non-scoring comparators, and raw CSV dumps) before passing records
- * to the interactive /predictions/ client table. All full research history
- * remains intact in /predictions/[id]/, /evidence/[id]/summary.json, and
- * downloadable JSON/CSV archives.
+ * to the interactive /predictions/ client table. Full assessments remain available in the versioned packages.
+ * The compact drawer summary includes relevant sources and revision notes.
  */
 export function toLedgerRecord(p: Prediction): Prediction {
   return {

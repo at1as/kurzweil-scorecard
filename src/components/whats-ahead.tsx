@@ -33,9 +33,9 @@ function BetRow({ bet }: { bet: UpcomingBet }) {
 }
 
 export function WhatsAhead({ bets }: { bets: UpcomingBet[] }) {
-  const featured = FEATURED_IDS.map((id) => bets.find((b) => b.id === id)!).filter(
-    Boolean,
-  );
+  const featured = FEATURED_IDS.map((id) =>
+    bets.find((b) => b.id === id)!,
+  ).filter(Boolean);
   const featuredSet = new Set(featured.map((b) => b.id));
   const rest = bets.filter((b) => !featuredSet.has(b.id));
 
@@ -49,10 +49,10 @@ export function WhatsAhead({ bets }: { bets: UpcomingBet[] }) {
         <Eyebrow>STILL OPEN · 2026–2045</Eyebrow>
         <h2 id="ahead-heading">What’s still ahead</h2>
         <p>
-          {bets.length} predictions haven’t reached their deadlines yet—including
-          Kurzweil’s most famous bets on human-level AI, longevity escape
-          velocity, clean energy, and the 2045 Singularity. Select any row to
-          check where things stand today.
+          {bets.length} predictions haven’t reached their deadlines
+          yet—including Kurzweil’s most famous bets on human-level AI, longevity
+          escape velocity, clean energy, and the 2045 Singularity. Select any
+          row to see the evidence at the review date.
         </p>
       </div>
       <ol className="ahead-list">

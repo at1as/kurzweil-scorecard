@@ -1,3 +1,5 @@
+import { attributionFor } from "@/lib/attribution";
+import { ForecastExcerpt } from "@/components/forecast-excerpt";
 import { pageMetadata } from "@/lib/site-meta";
 import Link from "next/link";
 import { InterpretationPanels } from "@/components/interpretation-panels";
@@ -91,7 +93,8 @@ export default async function PredictionPage({
           name: "Text confirmed in listed source",
           done:
             p.release.source_verification.state ===
-            "TEXT_CONFIRMED_IN_LISTED_SOURCE",
+              "TEXT_CONFIRMED_IN_LISTED_SOURCE" ||
+            p.release.source_verification.state === "PENGUIN_TEXT_CHECKED",
         },
         {
           name: "Original book edition independently collated",
@@ -201,17 +204,17 @@ export default async function PredictionPage({
                 </p>
               )}
             </div>
+            <ForecastExcerpt attribution={attributionFor(p.id)} />
             <div className="source-list">
               {p.sources.map((s) => (
-                <div className="source-reference" key={s.id}>
+                <div className="source-reference" key={`${s.id}-${s.locator}`}>
                   <FileText size={19} />
                   <div>
                     <strong>{s.title.replace(/\*/g, "")}</strong>
                     <p>
-                      {s.publicationYear ?? "Publication year unknown"} ·{" "}
-                      {s.publicationYearVerified
-                        ? "Publication year confirmed"
-                        : "Attribution / year unconfirmed"}
+                      {s.sourceDate
+                        ? `Source published ${s.sourceDate}`
+                        : "Publication date unknown"}
                       <br />
                       {s.locator ??
                         "Page, edition, or timestamp not yet established"}

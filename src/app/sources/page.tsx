@@ -1,3 +1,5 @@
+import deployment from "../../../config/public-site.json";
+import { attributionInfo, attributionStats } from "@/lib/attribution";
 import { pageMetadata } from "@/lib/site-meta";
 import { sitePath } from "@/lib/site-path";
 import type { Metadata } from "next";
@@ -6,6 +8,7 @@ import { ArrowDownToLine, BookOpen } from "lucide-react";
 import {
   coverage,
   evidenceCoverage,
+  remainingResearch,
   evidenceSources,
   AS_OF,
   AS_OF_LABEL,
@@ -23,6 +26,70 @@ export const metadata: Metadata = pageMetadata(
   "Sources, versioned data releases, coverage notes, and downloadable files behind the Kurzweil Scorecard.",
 );
 
+const current = `v${release.id}`;
+const canonical = `/data/releases/${current}/predictions.canonical.${current}.json`;
+const editions = "/data/attribution-2026-12-12.json";
+const site = `${deployment.origin}${deployment.basePath}`;
+const dataset = {
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": `${site}${canonical}`,
+  name: "The Kurzweil Scorecard",
+  version: release.id,
+  url: `${site}/sources/#download-the-data`,
+  mainEntityOfPage: { "@id": `${site}/sources/#webpage` },
+  description: `A selected collection of ${predictions.length} forecasts by Ray Kurzweil. Three editorial readings distinguish on-time, late, partial and missed outcomes through ${AS_OF_LABEL}.`,
+  creator: {
+    "@type": "Person",
+    name: "Jason Willems",
+    url: `${deployment.origin}/`,
+  },
+  dateModified: attributionInfo.checkedAt,
+  isAccessibleForFree: true,
+  distribution: {
+    "@type": "DataDownload",
+    encodingFormat: "application/json",
+    contentUrl: `${site}${canonical}`,
+  },
+};
+
+function ReleaseFiles({
+  version,
+  previous,
+}: {
+  version: string;
+  previous: string;
+}) {
+  return (
+    <ul className="download-list">
+      {[
+        [`predictions.canonical.${version}.json`, `Assessments · ${version}`],
+        [`changes.${version}.csv`, `Changes from ${previous} · CSV`],
+        [
+          `metrics.${version}.json`,
+          `Results by reading and field · ${version}`,
+        ],
+        [`sources.${version}.json`, `Source catalog · ${version}`],
+        [
+          `source-coverage.${version}.json`,
+          `Coverage and remaining work · ${version}`,
+        ],
+        [
+          `legacy-reconciliation.${version}.json`,
+          `Intake decisions · ${version}`,
+        ],
+        ["MANIFEST.json", `File checksums · ${version}`],
+      ].map(([file, label]) => (
+        <li key={file}>
+          <a href={sitePath(`/data/releases/${version}/${file}`)} download>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Sources() {
   const legacy = coverage.filter((s) => s.id.startsWith("LEGACY"));
   return (
@@ -31,28 +98,42 @@ export default function Sources() {
         path="/sources/"
         name="Sources"
         description="Sources, versioned data releases, coverage notes, and downloadable files behind the Kurzweil Scorecard."
-        dateModified={AS_OF}
+        dateModified={attributionInfo.checkedAt}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(dataset).replace(/</g, "\\u003c"),
+        }}
       />
       <div className="page-intro">
         <Eyebrow>THE RESEARCH</Eyebrow>
         <h1>Sources & record history</h1>
-        <p>Every cited source, what we checked, and the downloadable datasets.</p>
+        <p>
+          Trace a forecast to its source, check the outcome evidence or compare
+          the results across releases.
+        </p>
       </div>
       <Notice>
-        <strong>Dataset v{release.id} · {AS_OF_LABEL}.</strong> Covers{" "}
-        {predictions.length} reviewed predictions reconciled from{" "}
-        {originalIntake.length} initial intake leads.{" "}
+        <strong>Dataset {current}.</strong> Outcomes are assessed through{" "}
+        <time dateTime={AS_OF}>{AS_OF_LABEL}</time>. The{" "}
+        <a href={sitePath(editions)} download>
+          forecast excerpts and locators
+        </a>{" "}
+        were checked on{" "}
+        <time dateTime={attributionInfo.checkedAt}>
+          {attributionInfo.checkedAt}
+        </time>
+        .{" "}
         <strong>Citation supplement · {researchSupplement.checked_at}.</strong>{" "}
-        Verified primary section locators and added{" "}
-        {researchSupplement.sources.length} corroborating sources while keeping
-        the {researchSupplement.outcome_cutoff} outcome cutoff{" "}
+        The earlier{" "}
         <a
           href={sitePath("/data/research/citation-supplement-2026-10-18.json")}
           download
         >
-          (download supplement)
-        </a>
-        .
+          evidence supplement
+        </a>{" "}
+        adds {researchSupplement.sources.length} corroborating sources.
       </Notice>
       <div className="coverage-metrics">
         <div>
@@ -68,8 +149,8 @@ export default function Sources() {
           <span>linked sources</span>
         </div>
         <div>
-          <strong>Partial</strong>
-          <span>corpus coverage</span>
+          <strong>{attributionStats.excerpts}</strong>
+          <span>forecasts with excerpts</span>
         </div>
       </div>
       <section id="download-the-data" className="section dataset-section">
@@ -77,101 +158,89 @@ export default function Sources() {
           <Eyebrow>DATA & HISTORY</Eyebrow>
           <h2>Download the data</h2>
           <p>
-            Download the current dataset or inspect any earlier release with its
-            original dates, verdicts, and source notes intact.
+            The current JSON includes assessments, outcome evidence and source
+            notes. The intake CSV preserves all {originalIntake.length} original
+            leads, including duplicates and claims excluded from scoring.
           </p>
           <div className="hero-actions">
             <a
               className="button button-primary"
-              href={sitePath("/data/intake.csv")}
-              download
-            >
-              Original intake CSV <ArrowDownToLine size={16} />
-            </a>
-            <a
-              className="button"
               href={sitePath("/data/predictions.json")}
               download
             >
               Current predictions JSON <ArrowDownToLine size={16} />
             </a>
+            <a className="button" href={sitePath("/data/intake.csv")} download>
+              Original intake CSV <ArrowDownToLine size={16} />
+            </a>
           </div>
+          <ul className="download-list">
+            <li>
+              <a href={sitePath(editions)} download>
+                Forecast excerpts and source locators · JSON
+              </a>
+            </li>
+            <li>
+              <a href={sitePath("/data/metrics.json")} download>
+                Metrics and record IDs by reading and claim type · JSON
+              </a>
+            </li>
+          </ul>
           <p>
             <strong>Suggested citation.</strong> Jason Willems,{" "}
             <cite>
-              <Link prefetch={false} href="/sources/#download-the-data">
-                The Kurzweil Scorecard
-              </Link>
+              <a href={sitePath(canonical)}>
+                The Kurzweil Scorecard, dataset {current}
+              </a>
             </cite>
-            , dataset v{release.id}. Outcomes reviewed through{" "}
+            . Outcomes reviewed through{" "}
             <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
           </p>
         </div>
         <div className="reference-note">
           <span className="micro-label">VERSIONED RESEARCH DOWNLOADS</span>
-          <ul className="download-list">
-            {[
-              [
-                "predictions.canonical.v0.4.json",
-                "v0.4 authoritative assessments",
-              ],
-              [
-                "legacy-reconciliation.v0.4.json",
-                "All 88 reconciliation decisions (v0.4)",
-              ],
-              ["sources.v0.4.json", "Source catalog (v0.4)"],
-              ["source-coverage.v0.4.json", "Examined scope & remaining work"],
-              ["changes.v0.4.csv", "Assessment changes from v0.3"],
-              ["metrics.v0.4.json", "v0.4 summary metrics"],
-              ["MANIFEST.json", "v0.4 release checksums"],
-            ].map(([file, label]) => (
-              <li key={`v04-${file}`}>
-                <a href={sitePath(`/data/releases/v0.4/${file}`)} download>
-                  {label}
+          <ReleaseFiles version={current} previous="v0.4" />
+          <details className="editorial-disclosure">
+            <summary>Earlier releases · v0.1–v0.4</summary>
+            <ReleaseFiles version="v0.4" previous="v0.3" />
+            <ul className="download-list">
+              {[
+                [
+                  "predictions.canonical.v0.3.json",
+                  "v0.3 previous assessments",
+                ],
+                ["verification-dossiers.v0.3.md", "v0.3 evidence dossiers"],
+                [
+                  "legacy-conditional-outcomes.v0.3.csv",
+                  "Conditional legacy outcomes",
+                ],
+              ].map(([file, label]) => (
+                <li key={`v03-${file}`}>
+                  <a href={sitePath(`/data/releases/v0.3/${file}`)} download>
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={sitePath(
+                    "/data/releases/v0.2/predictions.canonical.v0.2.json",
+                  )}
+                  download
+                >
+                  v0.2 previous assessments
                 </a>
               </li>
-            ))}
-            {[
-              [
-                "predictions.canonical.v0.3.json",
-                "v0.3 previous assessments",
-              ],
-              ["verification-dossiers.v0.3.md", "v0.3 evidence dossiers"],
-              [
-                "legacy-conditional-outcomes.v0.3.csv",
-                "Conditional legacy outcomes",
-              ],
-            ].map(([file, label]) => (
-              <li key={`v03-${file}`}>
-                <a href={sitePath(`/data/releases/v0.3/${file}`)} download>
-                  {label}
+              <li>
+                <a
+                  href={sitePath("/data/releases/v0.1/predictions.json")}
+                  download
+                >
+                  v0.1 original site snapshot
                 </a>
               </li>
-            ))}
-            <li>
-              <a
-                href={sitePath(
-                  "/data/releases/v0.2/predictions.canonical.v0.2.json",
-                )}
-                download
-              >
-                v0.2 previous assessments
-              </a>
-            </li>
-            <li>
-              <a
-                href={sitePath("/data/releases/v0.1/predictions.json")}
-                download
-              >
-                v0.1 original site snapshot
-              </a>
-            </li>
-            <li>
-              <a href={sitePath("/data/metrics.json")} download>
-                Current summary metrics JSON
-              </a>
-            </li>
-          </ul>
+            </ul>
+          </details>
           <Link className="text-link" href="/methodology/">
             Read scope and methodology →
           </Link>
@@ -179,10 +248,14 @@ export default function Sources() {
       </section>
       <section className="section">
         <SectionHeading index="01" title="Research coverage">
-          This scorecard covers selected passages from Kurzweil’s books, essays,
-          and interviews. The main remaining gap is extracting all 147 forecasts
-          from the 2009 chapter of <em>The Age of Spiritual Machines</em>.
+          The collection covers selected passages from Kurzweil’s books, essays
+          and interviews. His retrospective helps locate forecasts. His own
+          scores do not count as independent evidence of the outcomes.
         </SectionHeading>
+        <details className="editorial-disclosure">
+          <summary>Which editions did we check?</summary>
+          <p>{attributionInfo.editionNotes}</p>
+        </details>
         <div className="source-coverage-list">
           {evidenceCoverage.map((s, i) => (
             <article className="coverage-card" key={s.id}>
@@ -198,9 +271,6 @@ export default function Sources() {
                 </div>
                 <p className="coverage-scope">{s.scope_checked}</p>
                 <p>
-                  <strong>Remaining:</strong> {s.remaining_work}
-                </p>
-                <p>
                   {s.source_ids.map((id) => (
                     <Link className="source-id-link" key={id} href={`#${id}`}>
                       {id}
@@ -211,6 +281,9 @@ export default function Sources() {
             </article>
           ))}
         </div>
+        <p className="footnote">
+          <strong>Work still open.</strong> {remainingResearch}
+        </p>
       </section>
       <section className="section">
         <SectionHeading index="02" title="Where the intake came from">
@@ -236,10 +309,10 @@ export default function Sources() {
       </section>
       <section className="section">
         <SectionHeading index="03" title="Source links">
-          Forecast attribution and outcome evidence are labeled separately. Page
-          locators use printed page numbers rather than PDF viewer indices.
+          Source notes distinguish the forecast from evidence of the outcome.
+          Printed page numbers can differ from the PDF viewer’s page count.
         </SectionHeading>
-        <div className="source-coverage-list">
+        <div className="source-coverage-list source-catalog">
           {evidenceSources.map((s) => (
             <article className="coverage-card" key={s.id} id={s.id}>
               <span className="coverage-index">{s.id}</span>
@@ -253,8 +326,10 @@ export default function Sources() {
                   </span>
                 </div>
                 <p className="coverage-scope">
-                  Published: {s.publication_date ?? "not recorded"} · Checked:{" "}
-                  {s.checked_as_of} ·{" "}
+                  {s.publication_date
+                    ? `Published ${s.publication_date}`
+                    : "Publication date unknown"}{" "}
+                  · Checked {s.checked_as_of} ·{" "}
                   {(s.access_method ?? s.access ?? "not recorded")
                     .replaceAll("_", " ")
                     .toLowerCase()}

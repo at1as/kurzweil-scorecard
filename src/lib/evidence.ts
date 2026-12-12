@@ -1,3 +1,4 @@
+import config from "../../data/config.json";
 import type { EvidenceRecord, EvidenceSource } from "./evidence-model";
 import { readingOf } from "./interpretations";
 import type { Prediction } from "./model";
@@ -50,6 +51,7 @@ export function adaptEvidence(
         id: s.id,
         title: s.title,
         publicationYear: r.publication.forecast_year,
+        sourceDate: s.publication_date,
         publicationYearVerified: false,
         url: s.url,
         locator: ref.locator,
@@ -79,9 +81,7 @@ export function adaptEvidence(
         id: `${s.id}-${i}`,
         title: s.title,
         url: s.url,
-        publishedAt: /^\d{4}-\d{2}-\d{2}$/.test(s.publication_date ?? "")
-          ? s.publication_date
-          : null,
+        publishedAt: s.publication_date,
         accessedAt: s.checked_as_of,
         stance: "CONTEXT",
         note,
@@ -128,7 +128,7 @@ export function adaptEvidence(
         })),
         {
           date: a.as_of,
-          note: `Evidence v${r.interpretations ? "0.4" : "0.2"}: ${a.review_state}; supplied verdict ${a.verdict}. ${a.rationale}`,
+          note: `Evidence v${r.interpretations ? config.version : "0.2"}: ${a.review_state}; supplied verdict ${a.verdict}. ${a.rationale}`,
         },
       ],
     },

@@ -13,31 +13,44 @@ test("overview distinguishes collection from scoring and links charts to records
     "Ray Kurzweil",
   );
   await expect(page.locator(".story-deck")).toContainText("81");
+  await expect(page.locator(".story-thesis")).toContainText(
+    "fewer than half met their deadlines",
+  );
   await expect(page.locator("#state")).toContainText("64");
-  await expect(page.locator(".outcome-summary")).toContainText("22");
-  await expect(page.locator(".outcome-summary")).toContainText("11");
+  await expect(
+    page.locator(".outcome-summary .summary-correct .summary-count strong"),
+  ).toHaveText("18");
+  await expect(
+    page.locator(".outcome-summary .summary-late .summary-count strong"),
+  ).toHaveText("11");
   await expect(page.locator(".scope-caption")).toContainText(
     "15 upcoming predictions (2026–2045) and 2 undated claims",
   );
   // Synced top tier switcher updates headline cards and Capability vs. Adoption split.
-  await expect(page.locator("#capability-vs-adoption")).toContainText("68%");
-  await expect(page.locator("#capability-vs-adoption")).toContainText("38%");
+  const chart = page.locator("#capability-vs-adoption");
+  const activeRates = chart.locator("tr.is-current .comparison-rate strong");
+  await expect(
+    chart.getByRole("button", { name: "On time", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(activeRates).toHaveText(["50%", "12%"]);
   await page
-    .locator(".tier-segmented")
+    .locator("#state .tier-segmented")
     .getByRole("button", { name: "Literal", exact: true })
     .click();
-  await expect(page.locator(".outcome-summary .summary-correct")).toContainText(
-    "6",
-  );
-  await expect(page.locator(".outcome-summary .summary-missed")).toContainText(
-    "31",
-  );
-  await expect(page.locator("#capability-vs-adoption")).toContainText("32%");
-  await expect(page.locator("#capability-vs-adoption")).toContainText("12%");
+  await expect(
+    page.locator(".outcome-summary .summary-correct .summary-count strong"),
+  ).toHaveText("7");
+  await expect(
+    page.locator(".outcome-summary .summary-missed .summary-count strong"),
+  ).toHaveText("22");
+  await expect(activeRates).toHaveText(["14%", "9%"]);
+  await chart.getByRole("button", { name: "On time + late" }).click();
+  await expect(activeRates).toHaveText(["32%", "9%"]);
   await page
-    .locator(".tier-segmented")
+    .locator("#state .tier-segmented")
     .getByRole("button", { name: "Balanced", exact: true })
     .click();
+  await expect(activeRates).toHaveText(["73%", "26%"]);
   await expect(page.locator(".category-rows > li")).toHaveCount(11);
   const hardware = page.locator(".category-result").filter({
     has: page.getByRole("button", {
@@ -45,12 +58,12 @@ test("overview distinguishes collection from scoring and links charts to records
       exact: true,
     }),
   });
-  await expect(hardware.locator(".category-realized")).toContainText("66.7%");
+  await expect(hardware.locator(".category-primary")).toContainText("60.0%");
   await expect(hardware.locator(".category-ratio small")).toContainText(
-    "33.3%",
+    "20.0%",
   );
   await expect(
-    page.locator(".category-result.no-due .category-rate"),
+    page.locator(".category-result.no-due .category-primary"),
   ).toHaveCount(0);
   // What's still ahead highlights 6 signature bets and expands to all 15.
   await expect(page.locator("#whats-ahead > .ahead-list > li")).toHaveCount(6);
@@ -66,9 +79,7 @@ test("overview distinguishes collection from scoring and links charts to records
   const expanded = page.locator(".category-expanded:visible");
   await expect(expanded.locator("tbody tr")).toHaveCount(11);
   await expect(expanded.locator(".outside-comparison")).toHaveCount(3);
-  await expanded
-    .getByRole("link", { name: "Open in all predictions" })
-    .click();
+  await expanded.getByRole("link", { name: "Open in all predictions" }).click();
   await expect(page).toHaveURL(/category=AI/);
   await expect(page.locator(".results-toolbar")).toContainText(
     "8 of 81 records",
@@ -78,6 +89,145 @@ test("overview distinguishes collection from scoring and links charts to records
   await expect(page.locator(".scorecard-table thead th")).toHaveCount(9);
   expect(errors).toEqual([]);
 });
+
+test("timing stays in sync across the comparison, outcomes and fields without changing the reading", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const chart = page.locator("#capability-vs-adoption");
+  const snapshot = page.locator("#state");
+  const fields = page.locator("#by-field");
+  const rates = chart.locator("tr.is-current .comparison-rate strong");
+  const headline = snapshot.locator(".snapshot-subline strong").first();
+  const cards = snapshot.locator(".summary-outcome .summary-count strong");
+  const hardware = fields.locator(".category-result").filter({
+    has: page.getByRole("button", {
+      name: "Computing hardware predictions",
+      exact: true,
+    }),
+  });
+  const onTime = "On time";
+  const withLate = "On time + late";
+  async function expectTiming(selected: string) {
+    for (const section of [chart, snapshot, fields]) {
+      for (const name of [onTime, withLate]) {
+        await expect(
+          section.getByRole("button", { name, exact: true }),
+        ).toHaveAttribute("aria-pressed", String(name === selected));
+      }
+    }
+    await expect(cards).toHaveCount(4);
+  }
+
+  await expectTiming(onTime);
+  await expect(rates).toHaveText(["50%", "12%"]);
+  await expect(headline).toHaveText("28% on time");
+  await expect(cards).toHaveText(["18", "11", "20", "15"]);
+  await expect(hardware.locator(".category-primary")).toContainText("20.0%");
+  await expect(hardware.locator(".category-ratio small")).toContainText(
+    "60.0%",
+  );
+
+  await fields.getByRole("button", { name: withLate, exact: true }).click();
+  await expect(page).toHaveURL("/?timing=realized");
+  await expectTiming(withLate);
+  await expect(rates).toHaveText(["73%", "26%"]);
+  await expect(headline).toHaveText("45% on time + late");
+  await expect(cards).toHaveText(["18", "11", "20", "15"]);
+  await expect(hardware.locator(".category-primary")).toContainText("60.0%");
+  await expect(hardware.locator(".category-ratio small")).toContainText(
+    "20.0%",
+  );
+
+  await chart.getByRole("button", { name: "Use Literal reading" }).click();
+  await expect(page).toHaveURL(
+    (url) =>
+      url.searchParams.get("reading") === "strict" &&
+      url.searchParams.get("timing") === "realized",
+  );
+  await page.reload();
+  await expectTiming(withLate);
+  await expect(rates).toHaveText(["32%", "9%"]);
+  await expect(cards).toHaveText(["7", "6", "29", "22"]);
+
+  await snapshot.getByRole("button", { name: onTime, exact: true }).click();
+  await expect(page).toHaveURL("/?reading=strict");
+  await expectTiming(onTime);
+  await expect(rates).toHaveText(["14%", "9%"]);
+  await expect(cards).toHaveText(["7", "6", "29", "22"]);
+
+  await chart.getByRole("button", { name: withLate, exact: true }).click();
+  await expectTiming(withLate);
+  await expect(rates).toHaveText(["32%", "9%"]);
+});
+
+test("timing controls, outcome counts and field rows fit narrow screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const label of ["On time", "On time + late"]) {
+    await page
+      .locator("#by-field")
+      .getByRole("button", { name: label, exact: true })
+      .click();
+    const clipped = await page
+      .locator(
+        ".timing-segmented, .story-controls button, .summary-count, .category-row-header, .category-ratio",
+      )
+      .evaluateAll((items) =>
+        items
+          .filter((item) => item.scrollWidth > item.clientWidth + 1)
+          .map((item) => item.textContent),
+      );
+    expect(clipped).toEqual([]);
+  }
+});
+
+test("comparison cells lead to their exact record sets and the active reading survives reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const chart = page.locator("#capability-vs-adoption");
+  await chart.getByRole("button", { name: "Use Literal reading" }).click();
+  await expect(page.locator(".story-deck")).toContainText("Literal");
+  await expect(
+    page
+      .getByRole("group", { name: "Interpretation reading" })
+      .getByRole("button", { name: "Literal", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(chart.locator("tr.is-current")).toHaveAttribute(
+    "data-reading",
+    "strict",
+  );
+  for (const label of ["On time", "On time + late"]) {
+    await chart.getByRole("button", { name: label, exact: true }).click();
+    for (const row of ["strict", "reference", "broader"]) {
+      const cells = chart.locator(`[data-reading="${row}"] a`);
+      await expect(cells).toHaveCount(2);
+      for (const cell of await cells.all()) {
+        const href = await cell.getAttribute("href");
+        const url = new URL(href!, page.url());
+        expect(url.searchParams.get("reading") ?? "reference").toBe(row);
+        const count = (
+          await cell.locator(".comparison-rate span").innerText()
+        ).split("/")[0];
+        const result = await page.context().newPage();
+        try {
+          await result.goto(url.toString());
+          await expect(result.locator(".results-toolbar")).toContainText(
+            new RegExp(`\\b${count} of 81 records`),
+          );
+        } finally {
+          await result.close();
+        }
+      }
+    }
+  }
+});
+
 test("search, combined filters, sort, pagination, and reload preserve URL state", async ({
   page,
 }) => {
@@ -483,22 +633,16 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
       .getByRole("button", { name: "Literal", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.goto("/predictions/K036/");
-  await page
-    .getByRole("button", { name: "Literal", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Literal", exact: true }).click();
   await expect(page.locator(".interpretations")).toContainText("2026");
   await expect(page.locator(".interpretations")).toContainText("NOT DUE");
   await page.goto("/predictions/K004/");
-  await page
-    .getByRole("button", { name: "Charitable", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Charitable", exact: true }).click();
   await expect(page.locator(".interpretations")).toContainText(
     "Changed conditions",
   );
   await page.goto("/predictions/K041/");
-  await page
-    .getByRole("button", { name: "Charitable", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Charitable", exact: true }).click();
   await expect(page.locator(".interpretations")).toContainText("Charitable");
   await expect(page.locator(".interpretations")).toContainText(
     "Non-scoring comparator",
@@ -527,12 +671,14 @@ test("canonical record URLs survive and legacy leads remain in JSON summaries wi
     );
   const reconciliation = await (
     await page.request.get(
-      "/data/releases/v0.4/legacy-reconciliation.v0.4.json",
+      "/data/releases/v0.5/legacy-reconciliation.v0.5.json",
     )
   ).json();
   for (const m of reconciliation.mapping) {
     expect(
-      (await page.request.get(`/evidence/${m.legacy_id}/summary.json`)).status(),
+      (
+        await page.request.get(`/evidence/${m.legacy_id}/summary.json`)
+      ).status(),
     ).toBe(200);
     expect(
       (await page.request.get(`/predictions/${m.legacy_id}/`)).status(),
@@ -540,8 +686,8 @@ test("canonical record URLs survive and legacy leads remain in JSON summaries wi
   }
   const metrics = await (await page.request.get("/data/metrics.json")).json();
   expect(metrics.views.reference.eligible).toBe(64);
-  expect(metrics.views.reference.onTime).toBe(22);
-  expect(metrics.views.reference.realized).toBe(33);
+  expect(metrics.views.reference.onTime).toBe(18);
+  expect(metrics.views.reference.realized).toBe(29);
   expect(metrics.views.strict.drifts).toEqual([{ id: "K033", years: 4 }]);
   expect(metrics.views.broader.drifts).toEqual([{ id: "K033", years: 3 }]);
 });
@@ -599,7 +745,8 @@ test("category interpretations use their eligible records and preserve reading o
     .getByRole("button", { name: "Charitable", exact: true })
     .click();
   await expect(chart.locator("a.forecast-dot")).toHaveCount(64);
-  await expect(chart.locator("a.forecast-dot.dot-correct")).toHaveCount(26);
+  await expect(page.locator("#state small[data-example]")).toHaveCount(4);
+  await expect(chart.locator("a.forecast-dot.dot-correct")).toHaveCount(27);
   await page.reload();
   await expect(
     page
@@ -679,7 +826,9 @@ test("field rows expand with keyboard access and previews reveal claims without 
   await page
     .locator(".category-result.is-expanded")
     .screenshot({ path: "work/screenshots/field-mobile-expanded.png" });
-  await expect(page.locator("#whats-ahead")).toContainText("Energy & environment");
+  await expect(page.locator("#whats-ahead")).toContainText(
+    "Energy & environment",
+  );
 });
 
 test("old category links preserve interpretation and discard the retired cohort setting", async ({
@@ -832,8 +981,12 @@ test("mobile evidence supports direct panel links, source disclosures, and recov
   await dialog
     .getByText("The original claim & source", { exact: true })
     .click();
-  await expect(dialog.locator(".evidence-attribution")).toContainText(
-    "printed p. 20",
+  await expect(dialog.locator(".evidence-excerpt")).toContainText(
+    "Cables are disappearing.",
+  );
+  await expect(dialog.locator(".evidence-excerpt")).toContainText("Chapter 9");
+  await expect(dialog.locator(".evidence-attribution").first()).toContainText(
+    "Source published 2010-10",
   );
   await dialog
     .locator(".evidence-drawer-content")

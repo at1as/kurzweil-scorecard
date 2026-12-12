@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sourceSchema } from "./evidence-model";
+import { RELEASE_VERSIONS, sourceSchema } from "./evidence-model";
 import type { Prediction } from "./model";
 const text = z.string().min(1);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -7,7 +7,7 @@ export const citationSupplementSchema = z
   .object({
     id: text,
     version: text,
-    base_release: z.enum(["0.3", "0.4"]),
+    base_release: z.enum(RELEASE_VERSIONS),
     checked_at: date,
     outcome_cutoff: date,
     scope: text,

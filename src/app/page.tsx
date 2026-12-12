@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/site-meta";
 import Link from "next/link";
 import { EvidenceLink } from "@/components/evidence-panel";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   AS_OF,
   AS_OF_LABEL,
@@ -38,7 +38,10 @@ import { ModeComparison } from "@/components/mode-comparison";
 import { JsonLd } from "@/components/json-ld";
 import { Eyebrow, Badge } from "@/components/ui";
 
-export const metadata = pageMetadata("/", "Where was Ray Kurzweil right?");
+const headline = "Was Ray Kurzweil wrong?";
+const balanced = summarize(predictions, AS_OF);
+const description = `Of ${balanced.eligible} Ray Kurzweil forecasts due by ${AS_OF_LABEL}, ${balanced.onTime} came true on time and ${balanced.realized - balanced.onTime} later under our Balanced reading. Compare the evidence across three readings.`;
+export const metadata = pageMetadata("/", headline, description);
 
 function splitForType(
   rows: ReturnType<typeof selectReading>[],
@@ -59,7 +62,7 @@ function splitForType(
 }
 
 export default function Overview() {
-  const stats = summarize(predictions, AS_OF);
+  const stats = balanced;
   const names = categories.map((c) => c.name);
   const views = Object.fromEntries(
     READINGS.map((r) => [r, categoryResults(predictions, names, AS_OF, r)]),
@@ -120,36 +123,25 @@ export default function Overview() {
     (p) => p.release?.assessment.at_deadline === "UNDATED",
   ).length;
 
-  const capRef = capabilitySplits.reference.capability;
-  const adoptRef = capabilitySplits.reference.adoption;
-  const capPct = Math.round((capRef.realized / capRef.due) * 100);
-  const adoptPct = Math.round((adoptRef.realized / adoptRef.due) * 100);
-
-  const domains = views.reference;
-  const get = (name: string) => domains.find((d) => d.name === name)!;
-  const medicine = get("Biology & medicine"),
-    networks = get("Networks & communications"),
-    robotics = get("Robotics & transportation");
-
   const examples = [
     {
       id: "K009",
       title: "Wireless peripherals",
-      note: "Kurzweil expected short-range wireless links to reduce peripheral cabling by 2009. Apple introduced a Bluetooth keyboard and mouse in 2003. The Balanced reading counts the shift toward wireless input as on time, with wired displays and other cables still in use.",
-      sourceId: "O08",
-      sourceLabel: "Apple’s 2003 announcement",
+      note: "Kurzweil expected wireless links to displace peripheral cables by 2009. That year, Apple began shipping every new iMac with a wireless keyboard and mouse. This shows a shift in one desktop line. Other peripherals still relied on cables.",
+      sourceId: "E09",
+      sourceLabel: "Apple’s 2009 iMac announcement",
     },
     {
       id: "K033",
       title: "Brain-scale supercomputing",
-      note: "Kurzweil forecast roughly 20 petaflops of computing throughput by 2009. TOP500 measured Tianhe-2 at 33.86 petaflops on LINPACK in June 2013, four years after the target.",
+      note: "Kurzweil expected a supercomputer to reach about 20 quadrillion calculations per second by 2009. We use sustained LINPACK performance as a proxy. Tianhe-2 reached 33.86 petaflops on that benchmark in June 2013.",
       sourceId: "O20",
       sourceLabel: "TOP500’s June 2013 results",
     },
     {
       id: "K080",
-      title: "Robots in every home",
-      note: "Kurzweil expected reliable household robots to be widespread by 2019. The International Federation of Robotics reported more than 23.2 million personal and domestic service robots sold that year. Annual unit sales show a market for devices such as robot vacuums. The share of homes with robots that could handle a range of chores remains unestablished.",
+      title: "Household robots",
+      note: "Kurzweil expected reliable household robots to be ubiquitous by 2019. More than 23.2 million personal and domestic robots sold that year, including toys. Annual sales leave open how many homes used robots for chores.",
       sourceId: "N21",
       sourceLabel: "World Robotics 2020 sales figures",
     },
@@ -159,39 +151,17 @@ export default function Overview() {
     <div className="container publication-page">
       <JsonLd
         path="/"
-        name="Where was Ray Kurzweil right?"
+        name={headline}
+        description={description}
         dateModified={AS_OF}
       />
-      <section className="story-hero">
-        <Eyebrow>THE KURZWEIL SCORECARD · {AS_OF_LABEL}</Eyebrow>
-        <h1>Where was Ray Kurzweil right?</h1>
-        <p className="story-deck">
-          Kurzweil put hard deadlines on wireless networks, wearable computers,
-          self-driving cars, and artificial intelligence. We checked{" "}
-          {stats.collected} of his dated predictions against what actually
-          happened.
-        </p>
-        <p className="story-thesis">
-          One clear pattern stands out: he’s far sharper at predicting what
-          technology will be able to do than whether people will actually adopt
-          it. Among the {stats.eligible} predictions past their deadlines,{" "}
-          {capPct}% of his technical capability calls came true—compared with
-          just {adoptPct}% of his adoption calls.
-        </p>
-        <div className="story-links">
-          <a className="text-link" href="#by-field">
-            See the breakdown <ArrowRight size={16} />
-          </a>
-          <Link
-            prefetch={false}
-            className="text-link muted"
-            href="/predictions/"
-          >
-            Browse all {stats.collected} predictions <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </section>
       <StoryComparisonProvider views={views}>
+        <CapabilityAdoption
+          splits={capabilitySplits}
+          summaries={summaries}
+          collected={stats.collected}
+          asOfLabel={AS_OF_LABEL}
+        />
         <StorySnapshot
           summaries={summaries}
           upcomingCount={upcomingBets.length}
@@ -202,10 +172,9 @@ export default function Overview() {
             <Eyebrow>THE DATA</Eyebrow>
             <h2>How the fields compare</h2>
             <p>
-              Under the Balanced reading, {networks.realized} of {networks.due}{" "}
-              network forecasts and {medicine.realized} of {medicine.due}{" "}
-              medical forecasts came true. Robotics and transport fared much
-              worse: {robotics.realized} of {robotics.due}.
+              Each square represents one forecast whose deadline has passed.
+              Compare the counts as well as the percentages. A single result can
+              move a small field substantially.
             </p>
           </div>
           <CategoryExplorer />
@@ -221,7 +190,6 @@ export default function Overview() {
             </div>
           </details>
         </section>
-        <CapabilityAdoption splits={capabilitySplits} />
         <TargetYearChart asOfLabel={AS_OF_LABEL} />
         <details
           id="more-breakdowns"
@@ -241,25 +209,20 @@ export default function Overview() {
           <div className="story-section-heading">
             <h2>What counts as a hit?</h2>
             <p>
-              We judge every claim against its original deadline and stated
-              scale. A working product can satisfy a capability forecast; a
-              prediction of widespread use also needs evidence that people
-              actually adopted it.
-            </p>
-            <p>
-              Preference, cost, and regulation can stall adoption even when a
-              technology works. Where wording leaves room for reasonable
-              disagreement, we show Literal, Balanced, and Charitable readings
-              side by side.
+              A working product can satisfy a forecast about capability. A
+              forecast about adoption needs evidence of how many people used it.
+              A wireless keyboard, for example, could go on sale years before
+              most buyers chose one.
             </p>
             <p id="finding-k023">
               The{" "}
               <EvidenceLink predictionId="K023">
                 2029 Turing-test wager
               </EvidenceLink>{" "}
-              was pending as of <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
-              The scorecard applies the wager’s rules for a text-only test with
-              human judges. <a href="https://longbets.org/1/">Read the agreement</a>.
+              was pending as of <time dateTime={AS_OF}>{AS_OF_LABEL}</time>. The
+              scorecard applies the wager’s rules for a text-only test with
+              human judges.{" "}
+              <a href="https://longbets.org/1/">Read the agreement</a>.
             </p>
             <p>
               The examples below use the Balanced reading as of{" "}
@@ -269,9 +232,9 @@ export default function Overview() {
           <div className="editorial-examples">
             {examples.map((example) => {
               const p = predictions.find((p) => p.id === example.id)!;
-              const source = evidenceSources.find(
+              const url = evidenceSources.find(
                 (s) => s.id === example.sourceId,
-              )!;
+              )!.url;
               return (
                 <article key={p.id} id={`finding-${p.id.toLowerCase()}`}>
                   <div className="example-meta">
@@ -284,8 +247,7 @@ export default function Overview() {
                     </EvidenceLink>
                   </h3>
                   <p>
-                    {example.note}{" "}
-                    <a href={source.url}>{example.sourceLabel}</a>.
+                    {example.note} <a href={url}>{example.sourceLabel}</a>.
                   </p>
                   <EvidenceLink className="text-link" predictionId={p.id}>
                     Read the evidence <ArrowRight size={14} />
@@ -303,17 +265,16 @@ export default function Overview() {
           <div>
             <h2>Check our work</h2>
             <p>
-              Every prediction links to its source passage, scoring criteria,
-              real-world evidence, and revision history. Open any entry to test
-              the reasoning for yourself.
+              Open any prediction to see our paraphrase, the scoring criteria
+              and the evidence. Where we could check the wording, a short
+              excerpt shows which words shaped the judgment.
             </p>
             <Link
               prefetch={false}
               className="button button-primary"
               href="/predictions/"
             >
-              Explore all {stats.collected} predictions{" "}
-              <ArrowRight size={17} />
+              Explore all {stats.collected} predictions <ArrowRight size={17} />
             </Link>
           </div>
           <div className="scope-notes">
@@ -322,15 +283,16 @@ export default function Overview() {
               These {stats.collected} records span {stats.eligible} past-due
               forecasts, {upcomingBets.length} upcoming bets, and {undated}{" "}
               undated claims, reviewed through {AS_OF_LABEL}. Duplicate
-              restatements count once; decade-by-decade progressions stay
-              separate.
+              restatements count once. Decade-by-decade progressions stay
+              separate. The collection covers only a selection of Kurzweil’s
+              forecasts.
             </p>
             <p>
               Read the full scoring rules and caveats in{" "}
               <Link prefetch={false} href="/methodology/">
                 Methodology
               </Link>
-              , or download every source, earlier release, and all{" "}
+              , or find the source catalog, earlier assessments and all{" "}
               {originalIntake.length} original intake records on{" "}
               <Link prefetch={false} href="/sources/">
                 Sources & downloads
