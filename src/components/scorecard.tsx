@@ -39,6 +39,8 @@ import { driftLabel, driftYears, verdict } from "@/lib/scoring";
 import {
   defaultFilters,
   exportCsv,
+  ledgerTiming,
+  verdictQualifier,
   filterRecords,
   parseFilters,
   publicationDecade,
@@ -200,12 +202,9 @@ export function Scorecard({
                 disputed={row.original.assessment.disputed}
               />
             )}
-            {row.original.release?.assessment.verdict_qualifier && (
+            {verdictQualifier(row.original) && (
               <small className="qualifier">
-                {row.original.release.assessment.verdict_qualifier.replaceAll(
-                  "_",
-                  " ",
-                )}
+                {verdictQualifier(row.original).replaceAll("_", " ")}
               </small>
             )}
             {row.original.release?.source_verification.state.startsWith(
@@ -243,7 +242,7 @@ export function Scorecard({
         sortUndefined: "last",
         cell: ({ row }) => (
           <span className="numeric">
-            {row.original.assessment.firstAchievementYear ?? "—"}
+            {row.getValue<number | undefined>("actual") ?? "—"}
           </span>
         ),
       },
@@ -254,7 +253,7 @@ export function Scorecard({
         sortUndefined: "last",
         cell: ({ row }) => (
           <span className="numeric">
-            {row.original.release?.timing?.label ||
+            {ledgerTiming(row.original, asOf).label ||
               driftLabel(driftYears(row.original, asOf))}
           </span>
         ),

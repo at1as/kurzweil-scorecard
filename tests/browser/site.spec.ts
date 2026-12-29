@@ -1147,3 +1147,20 @@ test("target-year visualization is readable and accessible on desktop and mobile
     .click();
   await chart.screenshot({ path: "work/screenshots/target-years-mobile.png" });
 });
+
+test("research columns show the selected hardware milestone", async ({
+  page,
+}) => {
+  await page.goto("/predictions/?q=K033&reading=broader");
+  await expect(page.locator(".results-toolbar")).toContainText(
+    "1 of 81 records",
+  );
+  await page.getByRole("button", { name: "Show research columns" }).click();
+  const row = page.locator(".scorecard-table tbody tr");
+  await expect(row).toHaveCount(1);
+  await expect(
+    row.getByRole("cell", { name: "2012", exact: true }),
+  ).toHaveCount(1);
+  await expect(row).toContainText("2012; +3 years");
+  await expect(row).not.toContainText("2013");
+});
