@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 import { parse } from "csv-parse/sync";
+import release from "../../kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json";
 
 test("overview distinguishes collection from scoring and links charts to records", async ({
   page,
@@ -66,9 +67,10 @@ test("overview distinguishes collection from scoring and links charts to records
     page.locator(".category-result.no-due .category-primary"),
   ).toHaveCount(0);
   // What's still ahead highlights 6 signature bets and expands to all 15.
-  await expect(page.locator("#whats-ahead > .ahead-list > li")).toHaveCount(6);
+  const upcoming = page.locator("#whats-ahead .ahead-row:visible");
+  await expect(upcoming).toHaveCount(6);
   await page.locator("#whats-ahead details summary").click();
-  await expect(page.locator("#whats-ahead .ahead-row")).toHaveCount(15);
+  await expect(upcoming).toHaveCount(15);
   await page
     .locator(".category-name")
     .filter({ hasText: "AI & software" })
@@ -204,22 +206,52 @@ test("comparison cells lead to their exact record sets and the active reading su
   );
   for (const label of ["On time", "On time + late"]) {
     await chart.getByRole("button", { name: label, exact: true }).click();
-    for (const row of ["strict", "reference", "broader"]) {
+    for (const row of ["strict", "reference", "broader"] as const) {
       const cells = chart.locator(`[data-reading="${row}"] a`);
       await expect(cells).toHaveCount(2);
-      for (const cell of await cells.all()) {
+      for (const [index, cell] of (await cells.all()).entries()) {
+        const type = index === 0 ? "CAPABILITY" : "ADOPTION";
+        const realized = label === "On time + late";
+        const expected = release.records
+          .filter((p) => {
+            const reading = p.interpretations[row];
+            return (
+              p.claim_type === type &&
+              reading.eligible_for_deadline_metrics &&
+              (reading.verdict === "CORRECT" ||
+                (realized && reading.verdict === "LATE"))
+            );
+          })
+          .map((p) => p.id)
+          .sort();
         const href = await cell.getAttribute("href");
         const url = new URL(href!, page.url());
         expect(url.searchParams.get("reading") ?? "reference").toBe(row);
+        expect(url.searchParams.get("type")).toBe(type);
+        expect(url.searchParams.get("cohort")).toBe("eligible");
+        expect(url.searchParams.get(realized ? "view" : "verdict")).toBe(
+          realized ? "fulfilled" : "CORRECT",
+        );
         const count = (
           await cell.locator(".comparison-rate span").innerText()
         ).split("/")[0];
         const result = await page.context().newPage();
         try {
           await result.goto(url.toString());
-          await expect(result.locator(".results-toolbar")).toContainText(
-            new RegExp(`\\b${count} of 81 records`),
+          expect(Number(count)).toBe(expected.length);
+          await expect(result.locator(".results-toolbar strong")).toHaveText(
+            count,
           );
+          const ids = result.locator(".scorecard-table tbody .row-id");
+          const actual = await ids.allTextContents();
+          if (expected.length > 15) {
+            await result
+              .getByRole("button", { name: "Next page", exact: true })
+              .click();
+            await expect(ids).toHaveCount(expected.length - 15);
+            actual.push(...(await ids.allTextContents()));
+          }
+          expect(actual.sort()).toEqual(expected);
         } finally {
           await result.close();
         }
@@ -239,6 +271,9 @@ test("search, combined filters, sort, pagination, and reload preserve URL state"
     "21 of 88 records",
   );
   await page.getByRole("button", { name: "Target year", exact: true }).click();
+  await expect(page).toHaveURL(/sort=target/);
+  const target = page.getByRole("columnheader", { name: "Target year" });
+  await expect(target).toHaveAttribute("aria-sort", "descending");
   await page.getByRole("button", { name: "Next page", exact: true }).click();
   await expect(page).toHaveURL(/page=2/);
   await expect(page.locator(".scorecard-table tbody tr")).toHaveCount(6);
@@ -252,9 +287,11 @@ test("search, combined filters, sort, pagination, and reload preserve URL state"
   await expect(search).toHaveValue("chess");
   await expect(page).toHaveURL(/q=chess/);
   await expect(page).not.toHaveURL(/page=2/);
-  const rows = await page.locator(".scorecard-table tbody tr").count();
-  expect(rows).toBeGreaterThan(0);
-  expect(rows).toBeLessThan(21);
+  await expect(target).toHaveAttribute("aria-sort", "descending");
+  await expect(page.locator(".scorecard-table tbody .row-id")).toHaveText([
+    "DEC-001",
+    "AUD-001",
+  ]);
   await page.getByRole("button", { name: /Filters/ }).click();
   await page
     .getByLabel("Verification states", { exact: true })
@@ -313,6 +350,27 @@ test("original intake leads inspect via drawer rather than duplicate HTML pages"
   expect((await page.request.get("/predictions/NOT-A-RECORD/")).status()).toBe(
     404,
   );
+});
+test("intake errors only offer recovery paths that are available", async ({
+  page,
+}) => {
+  await page.route("**/evidence/AUD-001/summary.json", (route) =>
+    route.abort(),
+  );
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new Error("Denied");
+    };
+  });
+  await page.goto("/predictions/?view=intake&evidence=AUD-001");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: "Try again" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Copy record link" }).click();
+  await expect(dialog.getByRole("status")).toContainText("address bar");
+  await expect(dialog).not.toContainText(/full record/i);
+  await expect(
+    dialog.getByRole("link", { name: "Open in original intake" }),
+  ).toHaveAttribute("href", "/predictions/?view=intake&q=AUD-001");
 });
 test("optional breakdowns default to prediction type after the target-year chart", async ({
   page,
@@ -474,8 +532,15 @@ test("curated evidence preserves source limits, interval timing, and related ver
   );
   await expect(page.locator(".timing-note")).toContainText("2013");
   await expect(
-    page.locator(".interpretations .outcome-comparison"),
-  ).toContainText("FULFILLED");
+    page.locator(".interpretations .outcome-comparison strong"),
+  ).toHaveText(["NOT FULFILLED", "FULFILLED"]);
+  await expect(
+    page.locator(".interpretation-panel .editorial-disclosure"),
+  ).toHaveCount(1);
+  await page.getByRole("button", { name: "Charitable", exact: true }).click();
+  await expect(
+    page.locator(".interpretation-panel .editorial-disclosure"),
+  ).toHaveCount(0);
   await page.goto("/predictions/K024/");
   await expect(page.locator(".timeline")).toContainText("2029");
   await expect(page.locator(".history-links")).toContainText("AUD-025");
@@ -567,6 +632,7 @@ test("desktop and mobile layouts stay in the viewport", async ({ page }) => {
     path: "work/screenshots/scorecard-desktop.png",
     fullPage: true,
   });
+  await expect(page.locator(".scorecard-table tbody tr")).toHaveCount(15);
   const maxRowHeight = await page
     .locator(".scorecard-table tbody tr")
     .evaluateAll((rows) =>
@@ -611,7 +677,10 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
   page,
 }) => {
   await page.goto("/predictions/?q=K036");
-  await expect(page.locator(".results-toolbar")).toContainText("1 of 81");
+  await expect(page.locator(".results-toolbar strong")).toHaveText("1");
+  await expect(page.locator(".scorecard-table tbody .row-id")).toHaveText(
+    "K036",
+  );
   await page
     .getByRole("group", { name: "Interpretation", exact: true })
     .getByRole("button", { name: "Literal", exact: true })
@@ -634,7 +703,11 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
   ).toHaveAttribute("aria-pressed", "true");
   await page.goto("/predictions/K036/");
   await page.getByRole("button", { name: "Literal", exact: true }).click();
-  await expect(page.locator(".interpretations")).toContainText("2026");
+  await expect(
+    page.getByRole("button", { name: "Literal", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".interpretation-panel h3")).toHaveText("Literal");
+  await expect(page.locator(".interpretation-panel")).toContainText("2026");
   await expect(page.locator(".interpretations")).toContainText("NOT DUE");
   await page.goto("/predictions/K004/");
   await page.getByRole("button", { name: "Charitable", exact: true }).click();
@@ -642,8 +715,15 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
     "Changed conditions",
   );
   await page.goto("/predictions/K041/");
-  await page.getByRole("button", { name: "Charitable", exact: true }).click();
-  await expect(page.locator(".interpretations")).toContainText("Charitable");
+  const badge = page.locator(".interpretation-panel .badge");
+  await expect(badge).toHaveText("Partial");
+  const charitable = page.getByRole("button", {
+    name: "Charitable",
+    exact: true,
+  });
+  await charitable.click();
+  await expect(charitable).toHaveAttribute("aria-pressed", "true");
+  await expect(badge).toHaveText("On time");
   await expect(page.locator(".interpretations")).toContainText(
     "Non-scoring comparator",
   );
@@ -901,6 +981,10 @@ test("story evidence stays in place and restores focus, expansion, scroll, and h
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "http://127.0.0.1:4100/predictions/K002/",
   );
+  await page.getByLabel("Evidence interpretation").selectOption("strict");
+  await expect(dialog.getByRole("status")).toBeEmpty();
+  await page.getByLabel("Evidence interpretation").selectOption("reference");
+  await expect(dialog.getByRole("status")).toBeEmpty();
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();

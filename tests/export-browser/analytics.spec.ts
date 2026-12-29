@@ -54,7 +54,7 @@ async function openPublicScorecard(page: Page, request: APIRequestContext) {
   return { commands, tagRequests };
 }
 
-test("analytics initializes once on the public origin and never receives input state", async ({
+test("public analytics initializes once without adding search or fragment text to explicit commands", async ({
   page,
   request,
 }) => {
@@ -86,6 +86,7 @@ test("analytics initializes once on the public origin and never receives input s
   const after = await commands();
   expect(after.filter((entry) => entry[0] === "config")).toHaveLength(1);
   expect(after.filter((entry) => entry[0] === "event")).toEqual([]);
+  expect(JSON.stringify(after)).not.toMatch(/private-search|private-fragment/);
   expect(tagRequests).toHaveLength(1);
   await page
     .getByRole("link", { name: "Methodology", exact: true })

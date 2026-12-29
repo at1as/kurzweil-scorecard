@@ -38,6 +38,11 @@ describe("data provenance", () => {
 describe("review integrity validation", () => {
   it("accepts a complete verified record", () =>
     expect(validate([fixture()])).toHaveLength(1));
+  it("requires an authoritative release for a completed editorial assessment", () => {
+    const p = fixture();
+    p.assessment.state = "EDITORIAL_ASSESSMENT_COMPLETE";
+    expect(() => validate([p])).toThrow(/authoritative release/);
+  });
   it("rejects duplicate IDs and duplicate canonical keys", () => {
     expect(() => validate([fixture(), fixture()])).toThrow(/duplicate record/);
     const b = fixture("TEST-2");

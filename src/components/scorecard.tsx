@@ -40,6 +40,7 @@ import {
   defaultFilters,
   exportCsv,
   ledgerTiming,
+  ledgerVerdict,
   verdictQualifier,
   filterRecords,
   parseFilters,
@@ -58,6 +59,15 @@ import {
 import { ReadingSegmented } from "./reading-segmented";
 import { Badge } from "./ui";
 
+const intakeLabels: Record<string, string> = {
+  CORRECT: LABELS.CORRECT,
+  LATE: LABELS.LATE,
+  PARTIAL: LABELS.PARTIAL,
+  MISSED: LABELS.MISSED,
+  PENDING: LABELS.PENDING,
+  LINKED: "Linked / split claim",
+  UNREVIEWED: "Unreviewed (all leads)",
+};
 const VIEW_LABELS = {
   all: "Reviewed predictions",
   intake: "Original intake",
@@ -97,7 +107,8 @@ export function Scorecard({
   }, [pathname]);
 
   const allRecords = useMemo(() => [...records, ...intake], [records, intake]);
-  const population = filters.view === "intake" ? intake : records;
+  const isIntake = filters.view === "intake";
+  const population = isIntake ? intake : records;
 
   function update(values: Partial<Filters>, resetPage = true) {
     const current = parseFilters(new URLSearchParams(window.location.search));
@@ -184,16 +195,13 @@ export function Scorecard({
       },
       {
         id: "verdict",
-        header: "Verdict",
-        accessorFn: (p) => verdict(p, asOf),
+        header: isIntake ? "Outcome" : "Verdict",
+        accessorFn: (p) => ledgerVerdict(p, asOf),
         cell: ({ row }) => (
           <div>
             {row.original.reconciliation ? (
               <span className="badge">
-                {row.original.reconciliation.conditional_outcome?.verdict?.replaceAll(
-                  "_",
-                  " ",
-                ) ?? "Linked / split claim"}
+                {intakeLabels[row.getValue<string>("verdict")]}
                 <small className="qualifier">Original intake record</small>
               </span>
             ) : (
@@ -259,7 +267,7 @@ export function Scorecard({
         ),
       },
     ],
-    [asOf],
+    [asOf, isIntake],
   );
   const effectivePage = Math.min(
     filters.page - 1,
@@ -393,7 +401,15 @@ export function Scorecard({
           <button
             key={view}
             aria-pressed={filters.view === view}
-            onClick={() => update({ view })}
+            onClick={() =>
+              update({
+                view,
+                verdict:
+                  view !== "intake" && filters.verdict === "LINKED"
+                    ? ""
+                    : filters.verdict,
+              })
+            }
           >
             {VIEW_LABELS[view]}
             {view === "all" && <span>{records.length}</span>}
@@ -438,8 +454,13 @@ export function Scorecard({
           {select("category", "Categories", opts(categoryNames))}
           {select(
             "verdict",
-            "Verdicts",
-            VERDICTS.map((value) => ({ value, label: LABELS[value] })),
+            isIntake ? "Conditional outcomes" : "Verdicts",
+            isIntake
+              ? Object.entries(intakeLabels).map(([value, label]) => ({
+                  value,
+                  label,
+                }))
+              : VERDICTS.map((value) => ({ value, label: LABELS[value] })),
           )}
           {select(
             "source",
@@ -526,9 +547,10 @@ export function Scorecard({
       </div>
       {filters.view === "intake" && (
         <p className="table-note">
-          These are the {intake.length} unreviewed intake leads we started from,
-          preserved as imported and kept out of the scores. Select any row to
-          see how it was reconciled.
+          These {intake.length} original leads remain unreviewed and outside the
+          scores. Outcomes assume the imported wording. The CSV keeps the
+          original unreviewed status. Select a row to see its sources and any
+          linked forecasts.
         </p>
       )}
       {filters.view === "future" && (

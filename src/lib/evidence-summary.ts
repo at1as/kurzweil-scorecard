@@ -1,3 +1,4 @@
+import { evidenceSources } from "./data";
 import { attributionFor } from "./attribution";
 import { claim, type Prediction } from "./model";
 import { READINGS, type Reading } from "./evidence-model";
@@ -82,6 +83,20 @@ export function evidenceSummary(p: Prediction, asOf: string) {
       ? {
           reason: p.reconciliation.reason,
           canonicalIds: p.reconciliation.canonical_ids,
+          conditionalSources:
+            p.reconciliation.conditional_outcome?.evidence_source_ids?.map(
+              (id) => {
+                const source = evidenceSources.find((s) => s.id === id);
+                if (!source)
+                  throw new Error(`${p.id} cites unknown source ${id}`);
+                return {
+                  id,
+                  title: source.title,
+                  url: source.url,
+                  checkedAsOf: source.checked_as_of,
+                };
+              },
+            ),
         }
       : null,
     views,

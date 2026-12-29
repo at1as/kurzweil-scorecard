@@ -4,7 +4,7 @@ The [live Scorecard](https://www.jasonwillems.com/kurzweil-scorecard/) runs on t
 
 ## Releases
 
-[The Pages workflow](../.github/workflows/pages.yml) checks pull requests to `main` and pushes to `main`. It installs dependencies from the lockfile, validates research and types, runs unit tests, builds the public bundle and runs the browser suite against the production subpath. Pull requests have read-only permissions.
+[The Pages workflow](../.github/workflows/pages.yml) checks pull requests to `main` and pushes to `main`. It installs dependencies from the lockfile, validates research and types, runs unit tests and checks both the root preview and production bundle in Chrome. Pull requests have read-only permissions.
 
 Every successful push to `main` deploys only `work/public-build/`. A failed check leaves the previous publication in place. To retry a transient failure, rerun the workflow on `main`. To roll back a change, merge a revert into `main`. Check [Actions](https://github.com/at1as/kurzweil-scorecard/actions/workflows/pages.yml) for the deployment result.
 

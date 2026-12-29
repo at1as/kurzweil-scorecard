@@ -58,13 +58,15 @@ http
       });
       res.end(data);
     } catch {
-      try {
-        res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
-        res.end(await fs.readFile(path.join(root, "404.html")));
-      } catch {
-        res.writeHead(404);
-        res.end("Not found");
-      }
+      const body = await fs
+        .readFile(path.join(root, "404.html"))
+        .catch(() => null);
+      res.writeHead(404, {
+        "Content-Type": body
+          ? "text/html; charset=utf-8"
+          : "text/plain; charset=utf-8",
+      });
+      res.end(body ?? "Not found");
     }
   })
   .listen(port, "127.0.0.1", () =>
