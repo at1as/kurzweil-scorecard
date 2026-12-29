@@ -57,6 +57,6 @@ These files remain for compatibility with the original intake pipeline. They are
 
 Existing candidates: add `{ "id": "AUD-001", "changes": { ... } }` to `data/curated/overrides.json`. A nested update replaces the entire nested object, so copy that object from `data/generated/predictions.json` before editing. The override schema rejects unknown fields and immutable provenance changes.
 
-New records: add a complete object to `data/curated/predictions.json`. Reuse the structure of a generated record, change its identity and content, and provide actual provenance. Set canonical status and review state only when the corresponding decisions are supported. Keep synthetic development fixtures under `tests/`, outside the import path.
+The importer expects exactly the 88 original leads, each mapped to its historical record. Do not append new leads to `data/curated/predictions.json`. Add new forecasts in a versioned research package and keep synthetic fixtures under `tests/`.
 
 Run `npm run data:import && npm run check && npm run build`. The generated data and local site rebuild from the curated data without UI edits.

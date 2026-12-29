@@ -31,6 +31,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run build
+      - run: npm run test:browser
       - run: npm run export:site
       - run: npm run test:export
       - uses: actions/upload-pages-artifact@v4

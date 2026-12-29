@@ -74,6 +74,7 @@ export function validateDataset(
     }
     require(![
       "ASSESSED",
+      "EDITORIAL_ASSESSMENT_COMPLETE",
       "SOURCE_CONFIRMED",
       "ATTRIBUTION_UNRESOLVED",
     ].includes(p.assessment.state) ||

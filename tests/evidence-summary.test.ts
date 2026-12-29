@@ -1,11 +1,40 @@
 import { describe, expect, it } from "vitest";
-import { allRecords, AS_OF } from "../src/lib/data";
+import {
+  allRecords,
+  AS_OF,
+  originalIntake,
+  evidenceSources,
+} from "../src/lib/data";
 import { evidenceSummary } from "../src/lib/evidence-summary";
 import { READINGS } from "../src/lib/evidence-model";
 import { selectReading } from "../src/lib/interpretations";
 import { eligibleRecords, verdict } from "../src/lib/scoring";
 
 describe("evidence panel summaries", () => {
+  it("resolves every conditional citation without assigning it to a scored reading", () => {
+    const cited = originalIntake.filter(
+      (p) => p.reconciliation?.conditional_outcome?.evidence_source_ids?.length,
+    );
+    expect(cited).toHaveLength(46);
+    for (const p of originalIntake) {
+      const summary = evidenceSummary(p, AS_OF);
+      const ids =
+        p.reconciliation!.conditional_outcome?.evidence_source_ids ?? [];
+      expect(summary.legacy?.conditionalSources ?? []).toEqual(
+        ids.map((id) => {
+          const source = evidenceSources.find((s) => s.id === id)!;
+          return {
+            id,
+            title: source.title,
+            url: source.url,
+            checkedAsOf: source.checked_as_of,
+          };
+        }),
+      );
+      expect(summary.views.reference.evidence).toEqual([]);
+      expect(summary.views.reference.eligible).toBe(false);
+    }
+  });
   it("retains all judgments, criteria, evidence, and source URLs without changing the records", () => {
     const original = JSON.stringify(allRecords);
     for (const p of allRecords) {

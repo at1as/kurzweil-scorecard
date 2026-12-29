@@ -20,6 +20,34 @@ import {
 import { toLedgerRecord } from "../src/lib/ledger-data";
 import { READINGS } from "../src/lib/evidence-model";
 describe("search, filters and shareable state", () => {
+  it("filters and sorts the intake by conditional outcomes without scoring it", () => {
+    const leads = originalIntake.map(toLedgerRecord);
+    const matches = (verdict: string) =>
+      filterRecords(
+        leads,
+        { ...defaultFilters, view: "intake", verdict },
+        dataCutoff,
+      );
+    const late = matches("LATE");
+    expect(late).toHaveLength(11);
+    expect(late.map((p) => p.id)).toContain("AUD-006");
+    for (const [outcome, count] of [
+      ["CORRECT", 4],
+      ["PARTIAL", 14],
+      ["MISSED", 5],
+      ["PENDING", 12],
+      ["LINKED", 42],
+    ] as const) {
+      const subset = matches(outcome);
+      expect(subset).toHaveLength(count);
+      for (const p of subset)
+        expect(sortValue(p, "verdict", dataCutoff)).toBe(outcome);
+    }
+    expect(matches("UNREVIEWED")).toHaveLength(88);
+    const csv = parse(exportCsv(late, dataCutoff), { columns: true });
+    expect(csv).toHaveLength(11);
+    for (const row of csv) expect(row).toMatchObject({ Verdict: "UNREVIEWED" });
+  });
   it("combines filters instead of treating them as alternatives", () => {
     const a = fixture("A"),
       b = fixture("B");

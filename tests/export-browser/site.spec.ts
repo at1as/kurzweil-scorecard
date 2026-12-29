@@ -28,11 +28,6 @@ test("Story HTML stays compact without the full research payload", async ({
   const response = await request.get(`${base}/`);
   expect(response.status()).toBe(200);
   expect((await response.body()).byteLength).toBeLessThan(500_000);
-  const predictionsHtml = await (
-    await request.get(`${base}/predictions/`)
-  ).text();
-  expect(predictionsHtml).toContain("K001");
-  expect(predictionsHtml).not.toContain("Loading the prediction ledger");
 });
 test("the complete sourced index and default story can be read without JavaScript", async ({
   browser,
@@ -58,6 +53,9 @@ test("the complete sourced index and default story can be read without JavaScrip
       page.locator("#state .snapshot-subline strong").first(),
     ).toHaveText("28% on time");
     await page.goto(`${base}/predictions/`);
+    const rows = page.locator(".scorecard-table tbody tr");
+    await expect(rows).toHaveCount(15);
+    await expect(rows.first().locator(".row-id")).toBeVisible();
     await page.getByText("Read the full text index").click();
     await expect(page.locator("#forecast-K001")).toBeVisible();
     await expect(page.locator(".forecast-index article")).toHaveCount(81);
@@ -71,6 +69,39 @@ test("the complete sourced index and default story can be read without JavaScrip
   } finally {
     await context.close();
   }
+});
+
+test("original intake filters follow conditional judgments and link the cited evidence", async ({
+  page,
+}) => {
+  await page.goto(`${base}/predictions/?view=intake&q=AUD-006`);
+  const ids = page.locator(".scorecard-table tbody .row-id");
+  await expect(ids).toHaveText("AUD-006");
+  await page
+    .getByLabel("Conditional outcomes", { exact: true })
+    .selectOption("LATE");
+  await expect(page).toHaveURL(/verdict=LATE/);
+  await page.reload();
+  await expect(ids).toHaveText("AUD-006");
+  await expect(page.locator(".scorecard-table tbody .badge")).toContainText(
+    "Late",
+  );
+  await ids.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Original intake · not scored");
+  await expect(
+    dialog.getByRole("heading", {
+      name: "Sources for the conditional outcome",
+    }),
+  ).toBeVisible();
+  await expect(dialog.locator(".evidence-source-list a")).toHaveCount(4);
+  await expect(dialog).not.toContainText("No outcome sources");
+  await page.keyboard.press("Escape");
+  await expect(ids).toHaveText("AUD-006");
+  await page
+    .getByLabel("Conditional outcomes", { exact: true })
+    .selectOption("MISSED");
+  await expect(ids).toHaveCount(0);
 });
 
 test("timing links preserve the public path, reading and field anchor", async ({

@@ -93,7 +93,6 @@ export function EvidencePanel({
   useEffect(() => {
     const controller = new AbortController();
     setFailed(false);
-    setCopyStatus("");
     content.current?.scrollTo({ top: 0, behavior: "instant" });
     dialog.current
       ?.querySelector<HTMLButtonElement>(".evidence-close")
@@ -122,16 +121,26 @@ export function EvidencePanel({
   }, [selection.id, attempt]);
   const current = record?.id === selection.id ? record : null;
   const view = current?.views[selection.reading];
+  const conditional = current?.legacy?.conditionalSources;
+  const sources = conditional?.length ? conditional : view?.evidence;
   const fullUrl = recordUrl(selection);
+  const hasFullRecord = !PUBLIC_EXPORT && !isLegacyId(selection.id);
+  const copyRequest = useRef(0);
+  useEffect(() => {
+    setCopyStatus("");
+    copyRequest.current++;
+  }, [fullUrl]);
   async function copyLink() {
+    const request = ++copyRequest.current;
     try {
       await navigator.clipboard.writeText(
         new URL(fullUrl, window.location.origin).href,
       );
-      setCopyStatus("Link copied");
+      if (request === copyRequest.current) setCopyStatus("Link copied");
     } catch {
+      if (request !== copyRequest.current) return;
       setCopyStatus(
-        PUBLIC_EXPORT
+        !hasFullRecord
           ? "Could not copy. Copy the URL from your address bar."
           : "Could not copy. Use the full record link below.",
       );
@@ -286,23 +295,41 @@ export function EvidencePanel({
               </>
             )}
             <section className="evidence-source-section">
-              <h3>Outcome sources</h3>
-              {view.evidence.length ? (
+              {conditional?.length ? (
+                <>
+                  <h3>Sources for the conditional outcome</h3>
+                  <p>
+                    These sources address the imported wording. This outcome
+                    does not count toward the score.
+                  </p>
+                </>
+              ) : (
+                <h3>Outcome sources</h3>
+              )}
+              {sources?.length ? (
                 <ul className="evidence-source-list">
-                  {view.evidence.map((source) => (
+                  {sources.map((source) => (
                     <li key={source.id}>
                       <External href={source.url}>
-                        {source.title.replace(/\*/g, "")}
+                        {source.title.replaceAll("*", "")}
                       </External>
-                      <span className="evidence-source-meta">
-                        {source.publishedAt ?? "Date not recorded"} ·{" "}
-                        {source.stance.toLowerCase()}
-                      </span>
-                      <details>
-                        <summary>What this source supports</summary>
-                        <p>{source.note}</p>
-                        <small>Source checked {source.accessedAt}</small>
-                      </details>
+                      {"checkedAsOf" in source ? (
+                        <span className="evidence-source-meta">
+                          Source checked {source.checkedAsOf}
+                        </span>
+                      ) : (
+                        <>
+                          <span className="evidence-source-meta">
+                            {source.publishedAt ?? "Date not recorded"} ·{" "}
+                            {source.stance.toLowerCase()}
+                          </span>
+                          <details>
+                            <summary>What this source supports</summary>
+                            <p>{source.note}</p>
+                            <small>Source checked {source.accessedAt}</small>
+                          </details>
+                        </>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -377,7 +404,7 @@ export function EvidencePanel({
             {failed && (
               <>
                 <p>
-                  {PUBLIC_EXPORT
+                  {!hasFullRecord
                     ? "You can try loading this summary again."
                     : "You can retry or open the full record."}
                 </p>
@@ -409,7 +436,7 @@ export function EvidencePanel({
           >
             Open in original intake <ArrowUpRight size={15} />
           </a>
-        ) : !PUBLIC_EXPORT ? (
+        ) : hasFullRecord ? (
           <a href={fullUrl} target="_blank" rel="noopener noreferrer">
             Full record & history <ArrowUpRight size={15} />
             <span className="sr-only"> (opens in a new tab)</span>

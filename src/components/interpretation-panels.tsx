@@ -68,19 +68,21 @@ export function InterpretationPanels({
           </div>
         </div>
         <p>{v.rationale}</p>
-        <details className="editorial-disclosure">
-          <summary>Deadline and follow-up notes</summary>
-          {v.at_deadline_rationale && (
-            <p>
-              <strong>At deadline:</strong> {v.at_deadline_rationale}
-            </p>
-          )}
-          {v.at_review_rationale && (
-            <p>
-              <strong>By review:</strong> {v.at_review_rationale}
-            </p>
-          )}
-        </details>
+        {(v.at_deadline_rationale || v.at_review_rationale) && (
+          <details className="editorial-disclosure">
+            <summary>Deadline and follow-up notes</summary>
+            {v.at_deadline_rationale && (
+              <p>
+                <strong>At deadline:</strong> {v.at_deadline_rationale}
+              </p>
+            )}
+            {v.at_review_rationale && (
+              <p>
+                <strong>By review:</strong> {v.at_review_rationale}
+              </p>
+            )}
+          </details>
+        )}
         {v.relaxed_or_changed_conditions.length > 0 && (
           <div className="notice">
             <div>

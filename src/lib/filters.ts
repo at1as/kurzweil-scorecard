@@ -155,6 +155,12 @@ export function futureCandidate(p: Prediction, asOf: string) {
   const years = p.deadline.originalText.match(/\d{4}/g)?.map(Number) ?? [];
   return years.length > 0 && Math.min(...years) > Number(asOf.slice(0, 4));
 }
+// Conditional outcomes describe the imported wording, never a scored verdict.
+export function ledgerVerdict(p: Prediction, asOf: string) {
+  if (!p.reconciliation) return verdict(p, asOf);
+  const outcome = p.reconciliation.conditional_outcome?.verdict;
+  return outcome === "WRONG" ? "MISSED" : (outcome ?? "LINKED");
+}
 export function filterRecords(
   records: Prediction[],
   filters: Filters,
@@ -185,7 +191,13 @@ export function filterRecords(
     if (filters.target && targetDecade(p) !== filters.target) return false;
     if (filters.verification && p.assessment.state !== filters.verification)
       return false;
-    if (filters.verdict && v !== filters.verdict) return false;
+    // Preserve existing links filtering the whole original intake by review status.
+    if (
+      filters.verdict &&
+      filters.verdict !== v &&
+      filters.verdict !== ledgerVerdict(p, asOf)
+    )
+      return false;
     if (filters.type && p.claimType !== filters.type) return false;
     if (filters.horizon && horizonGroup(p) !== filters.horizon) return false;
     if (filters.cohort === "common" && !common.has(p.id)) return false;
@@ -300,7 +312,7 @@ export function sortValue(
         (Number(p.deadline.originalText.match(/\d{4}/)?.[0]) || undefined)
       );
     case "verdict":
-      return verdict(p, asOf);
+      return ledgerVerdict(p, asOf);
     case "atDeadline":
       return deadlineOutcome(p);
     case "atReview":
