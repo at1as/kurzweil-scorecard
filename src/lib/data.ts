@@ -35,7 +35,6 @@ export const originalIntake: Prediction[] = (raw as Prediction[]).map((p) => {
 export const allRecords = [...predictions, ...originalIntake];
 export const release = {
   id: config.version,
-  scope: "This selected collection does not measure lifetime accuracy.",
   disclosure:
     "AI-assisted editorial assessments. We distinguish forecast wording from evidence of the outcome. The original print editions still need independent checks.",
 };

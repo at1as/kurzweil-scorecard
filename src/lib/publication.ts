@@ -1,6 +1,6 @@
 import type { Prediction, Verdict } from "./model";
 import type { Reading } from "./evidence-model";
-import { commonCohort, selectReading } from "./interpretations";
+import { selectReading } from "./interpretations";
 import { eligibleRecords, summarize, verdict } from "./scoring";
 import { claim } from "./model";
 
@@ -50,15 +50,11 @@ export function categoryResults(
   names: string[],
   asOf: string,
   reading: Reading = "reference",
-  common = false,
 ): CategoryResult[] {
   const all = records.map((p) => selectReading(p, reading));
-  const population = (common ? commonCohort(records) : records).map((p) =>
-    selectReading(p, reading),
-  );
   return names
     .map((name) => {
-      const rows = population.filter((p) => p.category === name);
+      const rows = all.filter((p) => p.category === name);
       const stats = summarize(rows, asOf);
       const eligible = eligibleRecords(rows, asOf);
       const ids = new Set(eligible.map((p) => p.id));
@@ -73,12 +69,12 @@ export function categoryResults(
       }
       return {
         name,
-        total: records.filter((p) => p.category === name).length,
+        total: rows.length,
         due: stats.eligible,
         onTime: stats.onTime,
         realized: stats.realized,
-        otherRecords: all
-          .filter((p) => p.category === name && !ids.has(p.id))
+        otherRecords: rows
+          .filter((p) => !ids.has(p.id))
           .map((p) => ({
             ...present(p),
             outsideComparison:

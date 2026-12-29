@@ -5,6 +5,7 @@ import { READINGS, type Reading } from "@/lib/evidence-model";
 import type { EvidenceSummary } from "@/lib/evidence-summary";
 import {
   isLegacyId,
+  PUBLIC_EXPORT,
   recordUrl,
   type Selection,
 } from "@/lib/evidence-navigation";
@@ -14,8 +15,6 @@ import { Badge, External } from "./ui";
 import { ForecastExcerpt } from "./forecast-excerpt";
 import { EvidenceLink } from "./evidence-link";
 const cache = new Map<string, EvidenceSummary>();
-const readings: readonly Reading[] = READINGS;
-const PUBLIC_EXPORT = process.env.NEXT_PUBLIC_SITE_EXPORT === "1";
 
 function outcomeLabel(outcome: string) {
   const labels: Record<string, string> = {
@@ -241,7 +240,7 @@ export function EvidencePanel({
                         value={selection.reading}
                         onChange={(e) => onReading(e.target.value as Reading)}
                       >
-                        {readings.map((r) => (
+                        {READINGS.map((r) => (
                           <option key={r} value={r}>
                             {PUBLIC_READINGS[r]}
                           </option>

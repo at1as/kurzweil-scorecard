@@ -153,12 +153,7 @@ export type SnapshotCounts = {
   realized: number;
 };
 
-export type TypeSplit = {
-  due: number;
-  counts: Record<ScoredOutcome, number>;
-  onTime: number;
-  realized: number;
-};
+export type TypeSplit = Pick<SnapshotCounts, "due" | "onTime" | "realized">;
 
 export type CapabilitySplitViews = Record<
   Reading,

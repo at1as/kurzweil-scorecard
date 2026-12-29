@@ -1,10 +1,4 @@
-import Link from "next/link";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  CircleHelp,
-  ExternalLink,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { LABELS, type Verdict } from "@/lib/model";
 export function Badge({
@@ -31,14 +25,10 @@ export function SectionHeading({
   index,
   title,
   children,
-  href,
-  linkLabel = "Explore records",
 }: {
   index?: string;
   title: string;
   children?: ReactNode;
-  href?: string;
-  linkLabel?: string;
 }) {
   return (
     <div className="section-heading">
@@ -47,38 +37,6 @@ export function SectionHeading({
         <h2>{title}</h2>
         {children && <p>{children}</p>}
       </div>
-      {href && (
-        <Link className="text-link" href={href}>
-          {linkLabel}
-          <ArrowUpRight size={16} />
-        </Link>
-      )}
-    </div>
-  );
-}
-export function EmptyChart({
-  title = "Evidence comes first.",
-  children,
-  compact = false,
-}: {
-  title?: string;
-  children: ReactNode;
-  compact?: boolean;
-}) {
-  return (
-    <div className={`empty-chart ${compact ? "compact" : ""}`}>
-      <div className="empty-chart-lines" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-      <CircleHelp size={22} />
-      <h3>{title}</h3>
-      <p>{children}</p>
-      <Link href="/methodology/" className="text-link">
-        How scoring works <ArrowRight size={15} />
-      </Link>
     </div>
   );
 }

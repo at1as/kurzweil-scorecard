@@ -5,17 +5,15 @@ import { PUBLIC_READINGS } from "@/lib/publication";
 export function ReadingSegmented({
   value,
   onChange,
-  label = "Reading",
   ariaLabel = "Interpretation",
 }: {
   value: Reading;
   onChange: (reading: Reading) => void;
-  label?: string;
   ariaLabel?: string;
 }) {
   return (
     <div className="snapshot-tier-bar">
-      <span className="snapshot-tier-label">{label}</span>
+      <span className="snapshot-tier-label">Reading</span>
       <div
         className="segmented tier-segmented"
         role="group"

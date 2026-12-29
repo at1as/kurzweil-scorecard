@@ -248,19 +248,6 @@ export const evidenceRecordSchema = z
   })
   .strict();
 export type EvidenceRecord = z.infer<typeof evidenceRecordSchema>;
-export const evidenceReleaseSchema = z
-  .object({
-    schema_version: text,
-    release_id: text,
-    as_of: date,
-    title: text,
-    review_disclosure: text,
-    scope: text,
-    legacy_input_sha256: z.string().regex(/^[a-f0-9]{64}$/),
-    sources_file: text,
-    records: z.array(evidenceRecordSchema),
-  })
-  .strict();
 export const sourceSchema = z
   .object({
     id: text,
@@ -343,16 +330,6 @@ export const reconciliationSchema = z
     requires_manual_route_decision: z.boolean(),
     original_prediction: text,
     original_target_text: z.string(),
-  })
-  .strict();
-export const coverageSchema = z
-  .object({
-    id: text,
-    source_or_corpus: text,
-    status: text,
-    source_ids: z.array(text),
-    scope_checked: text,
-    remaining_work: text,
   })
   .strict();
 
