@@ -58,7 +58,24 @@ test("the complete sourced index and default story can be read without JavaScrip
     await expect(rows.first().locator(".row-id")).toBeVisible();
     await page.getByText("Read the full text index").click();
     await expect(page.locator("#forecast-K001")).toBeVisible();
-    await expect(page.locator(".forecast-index article")).toHaveCount(81);
+    const articles = page.locator(".forecast-index article");
+    await expect(articles).toHaveCount(81);
+    const brokenLinks = await articles.evaluateAll(
+      (nodes, base) =>
+        nodes
+          .filter((article) => {
+            const id = article.id.replace(/^forecast-/, "");
+            return (
+              !article.querySelector(`a[href="#forecast-${id}"]`) ||
+              !article.querySelector(
+                `a[href="${base}/predictions/?evidence=${id}"]`,
+              )
+            );
+          })
+          .map((article) => article.id),
+      base,
+    );
+    expect(brokenLinks).toEqual([]);
     await expect(page.locator("#forecast-K065")).toContainText(
       "a medium of choice",
     );
@@ -76,13 +93,13 @@ test("original intake filters follow conditional judgments and link the cited ev
 }) => {
   await page.goto(`${base}/predictions/?view=intake&q=AUD-006`);
   const ids = page.locator(".scorecard-table tbody .row-id");
-  await expect(ids).toHaveText("AUD-006");
+  await expect(ids).toHaveText(["AUD-006"]);
   await page
     .getByLabel("Conditional outcomes", { exact: true })
     .selectOption("LATE");
   await expect(page).toHaveURL(/verdict=LATE/);
   await page.reload();
-  await expect(ids).toHaveText("AUD-006");
+  await expect(ids).toHaveText(["AUD-006"]);
   await expect(page.locator(".scorecard-table tbody .badge")).toContainText(
     "Late",
   );
@@ -97,7 +114,7 @@ test("original intake filters follow conditional judgments and link the cited ev
   await expect(dialog.locator(".evidence-source-list a")).toHaveCount(4);
   await expect(dialog).not.toContainText("No outcome sources");
   await page.keyboard.press("Escape");
-  await expect(ids).toHaveText("AUD-006");
+  await expect(ids).toHaveText(["AUD-006"]);
   await page
     .getByLabel("Conditional outcomes", { exact: true })
     .selectOption("MISSED");

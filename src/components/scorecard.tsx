@@ -379,7 +379,6 @@ export function Scorecard({
         <ReadingSegmented
           value={filters.reading}
           onChange={(reading) => update({ reading })}
-          ariaLabel="Interpretation"
         />
         <button
           className="text-button"

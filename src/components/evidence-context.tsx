@@ -1,12 +1,7 @@
 import Link from "next/link";
-import {
-  allRecords,
-  evidenceSources,
-  release,
-  researchSupplement,
-} from "@/lib/data";
+import { evidenceSources, release, researchSupplement } from "@/lib/data";
 import type { Prediction } from "@/lib/model";
-import { Notice, External } from "./ui";
+import { Notice } from "./ui";
 import { EvidenceLink } from "./evidence-panel";
 export function SourceProvenance({
   id,
@@ -41,47 +36,7 @@ export function SourceProvenance({
   );
 }
 export function EvidenceContext({ p }: { p: Prediction }) {
-  const m = p.reconciliation,
-    r = p.release;
-  if (m)
-    return (
-      <section className="reconciliation-panel">
-        <Notice>
-          <strong>Original intake · research history.</strong> This lead is
-          preserved as imported. It is not scored or redirected.{" "}
-          <strong>{m.action.replaceAll("_", " ")}</strong>
-          <p>{m.reason}</p>
-        </Notice>
-        <ConditionalOutcomes p={p} />
-        {m.canonical_ids.length > 0 && (
-          <div className="history-links">
-            <h2>Reconciled records & related versions</h2>
-            <p>
-              A link can identify a related version, split claim, or unresolved
-              attribution; it does not establish equivalence.
-            </p>
-            {m.canonical_ids.map((id) => (
-              <Link
-                className="related-row"
-                key={id}
-                href={`/predictions/${id}/`}
-              >
-                <span className="mono">{id}</span>
-                {allRecords.find((x) => x.id === id)?.release?.title ?? id}
-              </Link>
-            ))}
-          </div>
-        )}
-        <p className="footnote">
-          Disposition sources:{" "}
-          {m.source_ids.map((id) => (
-            <Link key={id} href={`/sources/#${id}`}>
-              {id}{" "}
-            </Link>
-          ))}
-        </p>
-      </section>
-    );
+  const r = p.release;
   if (!r) return null;
   return (
     <div className="release-context">
@@ -97,12 +52,6 @@ export function EvidenceContext({ p }: { p: Prediction }) {
             </strong>
           )}
         </p>
-        {r.assessment.review_state === "SOURCE_CONFIRMED" && (
-          <p>
-            Source confirmation is not completed outcome review. This record
-            remains UNREVIEWED.
-          </p>
-        )}
       </Notice>
       <dl className="detail-fields confidence-fields">
         <div>
@@ -146,59 +95,6 @@ export function LegacyRelations({ p }: { p: Prediction }) {
             {rel.relation.replaceAll("_", " ")}
           </EvidenceLink>
         </div>
-      ))}
-    </div>
-  );
-}
-
-function ConditionalOutcomes({ p }: { p: Prediction }) {
-  const c = p.reconciliation?.conditional_outcome;
-  if (!c) return null;
-  const conditional =
-    c.assessment_basis ===
-    "CONDITIONAL_ON_IMPORTED_WORDING_NOT_VERIFIED_ATTRIBUTION";
-  return (
-    <div className="panel conditional-outcomes">
-      <h2>
-        {conditional
-          ? "Attribution unresolved — outcome conditional on this wording"
-          : "Outcome dispositions on the corrected source-matched criteria"}
-      </h2>
-      <p>{c.assessed_claim}</p>
-      {c.verdict && (
-        <p>
-          <strong>Conditional verdict: {c.verdict.replaceAll("_", " ")}</strong>
-        </p>
-      )}
-      {c.at_deadline && (
-        <p>
-          At original deadline: {c.at_deadline.replaceAll("_", " ")} · By
-          review: {c.at_review?.replaceAll("_", " ")}
-        </p>
-      )}
-      <p>{c.rationale}</p>
-      {c.date_note && <p>{c.date_note}</p>}
-      {c.broader_reading && <p>{c.broader_reading}</p>}
-      {c.component_assessments.map((v, i) => (
-        <article className="interpretation-panel" key={i}>
-          <h3>{v.title ?? v.claim}</h3>
-          <p>Target: {v.deadline ?? "see linked record"}</p>
-          <p>
-            {v.verdict} · At deadline: {v.at_deadline.replaceAll("_", " ")} · By
-            review: {v.at_review.replaceAll("_", " ")}
-          </p>
-          <p>{v.qualifier}</p>
-          {v.id && <Link href={`/predictions/${v.id}/`}>{v.id} →</Link>}
-        </article>
-      ))}
-      <p className="footnote">
-        Excluded from aggregate author accuracy. Conditional wording and related
-        canonical versions are never counted twice.
-      </p>
-      {c.evidence_source_ids?.map((id) => (
-        <Link className="source-id-link" key={id} href={`/sources/#${id}`}>
-          {id}
-        </Link>
       ))}
     </div>
   );

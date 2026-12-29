@@ -122,44 +122,37 @@ export function CategoryChart({
       <ul className="category-rows">
         {visibleRows.map((row, index) => {
           const open = expanded === row.name;
-          const canOpen = row.total > 0;
           const panelId = `${prefix}-field-${index}`;
           const name = (
             <span>
               {row.name}
               <small>
-                {row.due
-                  ? `${row.due} assessed${row.due < 4 ? " · small sample" : ""}`
-                  : row.total
-                    ? `${row.total} collected · none due`
-                    : "No records yet"}
+                {`${row.due} assessed${row.due < 4 ? " · small sample" : ""}`}
               </small>
             </span>
           );
           return (
             <li
               key={row.name}
-              className={`category-result ${!row.due ? "no-due" : ""} ${open ? "is-expanded" : ""}`}
+              className={
+                open ? "category-result is-expanded" : "category-result"
+              }
             >
               <div className="category-row-header">
-                {canOpen ? (
-                  <button
-                    className="category-name"
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    aria-label={`${row.name} predictions`}
-                    onClick={() => {
-                      setExpanded(open ? null : row.name);
-                      setPreview(null);
-                    }}
-                  >
-                    <ChevronRight size={16} aria-hidden="true" />
-                    {name}
-                  </button>
-                ) : (
-                  <div className="category-name category-empty">{name}</div>
-                )}
+                <button
+                  className="category-name"
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  aria-label={`${row.name} predictions`}
+                  onClick={() => {
+                    setExpanded(open ? null : row.name);
+                    setPreview(null);
+                  }}
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                  {name}
+                </button>
                 <div className="forecast-dots">
                   {row.records.map((p) => {
                     const v = p.verdict as Outcome;
@@ -183,116 +176,103 @@ export function CategoryChart({
                       </EvidenceLink>
                     );
                   })}
-                  {!row.due && (
-                    <span className="empty-domain">
-                      {row.total ? "Waiting for deadlines" : "—"}
-                    </span>
-                  )}
                 </div>
                 <div className="category-ratio">
-                  {row.due ? (
-                    <>
-                      <span className="category-timing">
-                        {TIMING_LABELS[timing]}
-                      </span>
-                      <div className="category-primary">
-                        <span className="category-rate">
-                          {row[timing]} / {row.due}
-                        </span>
-                        <strong>
-                          {((row[timing] / row.due) * 100).toFixed(1)}%
-                        </strong>
-                      </div>
-                      <small>
-                        {TIMING_LABELS[alternate]}{" "}
-                        <span>
-                          {((row[alternate] / row.due) * 100).toFixed(1)}%
-                        </span>
-                      </small>
-                    </>
-                  ) : (
-                    <span>—</span>
-                  )}
+                  <span className="category-timing">
+                    {TIMING_LABELS[timing]}
+                  </span>
+                  <div className="category-primary">
+                    <span className="category-rate">
+                      {row[timing]} / {row.due}
+                    </span>
+                    <strong>
+                      {((row[timing] / row.due) * 100).toFixed(1)}%
+                    </strong>
+                  </div>
+                  <small>
+                    {TIMING_LABELS[alternate]}{" "}
+                    <span>
+                      {((row[alternate] / row.due) * 100).toFixed(1)}%
+                    </span>
+                  </small>
                 </div>
               </div>
-              {canOpen && (
-                <div id={panelId} className="category-expanded" hidden={!open}>
-                  <table className="field-predictions">
-                    <caption className="sr-only">
-                      {row.name} predictions — {reading} reading
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Prediction</th>
-                        <th scope="col">Target</th>
-                        <th scope="col">Judgment</th>
+              <div id={panelId} className="category-expanded" hidden={!open}>
+                <table className="field-predictions">
+                  <caption className="sr-only">
+                    {row.name} predictions — {reading} reading
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Prediction</th>
+                      <th scope="col">Target</th>
+                      <th scope="col">Judgment</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...row.records, ...row.otherRecords].map((p, i) => (
+                      <tr
+                        key={p.id}
+                        className={
+                          p.outsideComparison
+                            ? `outside-comparison ${i === row.records.length ? "first-outside" : ""}`
+                            : ""
+                        }
+                      >
+                        <td>
+                          <EvidenceLink predictionId={p.id} reading={reading}>
+                            <span className="field-record-id">{p.id}</span>
+                            {p.claim}
+                          </EvidenceLink>
+                        </td>
+                        <td>{p.target}</td>
+                        <td>
+                          {p.outsideComparison ? (
+                            <span className="unscored-label">
+                              {p.outsideComparison}
+                              <small>Not counted</small>
+                            </span>
+                          ) : (
+                            <span
+                              className={`field-outcome outcome-${p.verdict.toLowerCase()}`}
+                            >
+                              <i aria-hidden="true">
+                                {OUTCOME_MARKS[p.verdict as Outcome]}
+                              </i>
+                              {OUTCOME_LABELS[p.verdict as Outcome]}
+                            </span>
+                          )}
+                        </td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      {[...row.records, ...row.otherRecords].map((p, i) => (
-                        <tr
-                          key={p.id}
-                          className={
-                            p.outsideComparison
-                              ? `outside-comparison ${i === row.records.length ? "first-outside" : ""}`
-                              : ""
-                          }
-                        >
-                          <td>
-                            <EvidenceLink predictionId={p.id} reading={reading}>
-                              <span className="field-record-id">{p.id}</span>
-                              {p.claim}
-                            </EvidenceLink>
-                          </td>
-                          <td>{p.target}</td>
-                          <td>
-                            {p.outsideComparison ? (
-                              <span className="unscored-label">
-                                {p.outsideComparison}
-                                <small>Not counted</small>
-                              </span>
-                            ) : (
-                              <span
-                                className={`field-outcome outcome-${p.verdict.toLowerCase()}`}
-                              >
-                                <i aria-hidden="true">
-                                  {OUTCOME_MARKS[p.verdict as Outcome]}
-                                </i>
-                                {OUTCOME_LABELS[p.verdict as Outcome]}
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <div className="field-table-footer">
-                    <Link
-                      className="text-link"
-                      href={scorecardUrl({
-                        category: row.name,
-                        reading,
-                        ...(row.due ? { cohort: "eligible" } : {}),
-                      })}
-                    >
-                      Open in all predictions <ArrowUpRight size={14} />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setExpanded(null);
-                        document
-                          .querySelector<HTMLButtonElement>(
-                            `button[aria-controls="${panelId}"]`,
-                          )
-                          ?.focus();
-                      }}
-                    >
-                      Collapse field ↑
-                    </button>
-                  </div>
+                    ))}
+                  </tbody>
+                </table>
+                <div className="field-table-footer">
+                  <Link
+                    className="text-link"
+                    href={scorecardUrl({
+                      category: row.name,
+                      reading,
+                      cohort: "eligible",
+                    })}
+                  >
+                    Open in all predictions <ArrowUpRight size={14} />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExpanded(null);
+                      document
+                        .querySelector<HTMLButtonElement>(
+                          `button[aria-controls="${panelId}"]`,
+                        )
+                        ?.focus();
+                    }}
+                  >
+                    Collapse field ↑
+                  </button>
                 </div>
-              )}
+              </div>
             </li>
           );
         })}

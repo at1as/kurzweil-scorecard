@@ -53,9 +53,6 @@ function splitForType(
   );
   return {
     due: stats.eligible,
-    counts: Object.fromEntries(
-      OUTCOME_ORDER.map((v) => [v, stats.eligibleBreakdown[v]]),
-    ) as Record<ScoredOutcome, number>,
     onTime: stats.onTime,
     realized: stats.realized,
   };

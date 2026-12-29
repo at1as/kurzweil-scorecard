@@ -59,7 +59,8 @@ export default async function PredictionPage({
   if (process.env.PUBLIC_SITE_EXPORT === "1") return null;
   const { id } = await params;
   const p = predictions.find((p) => p.id === id);
-  if (!p) notFound();
+  if (!p?.release) notFound();
+  const release = p.release;
   const status = verdict(p, AS_OF);
   const source = p.sources[0];
   const eligible = eligibleRecords(predictions, AS_OF).some(
@@ -69,16 +70,14 @@ export default async function PredictionPage({
     (other) =>
       other.id !== p.id &&
       ((p.familyId && other.familyId === p.familyId) ||
-        other.duplicateOf === p.id ||
-        p.duplicateOf === other.id ||
         (p.parentStatementId &&
           other.parentStatementId === p.parentStatementId)),
   );
   const referencedSourceIds = new Set([
-    ...Object.values(p.release?.interpretations ?? {}).flatMap(
+    ...Object.values(release.interpretations ?? {}).flatMap(
       (v) => v.evidence_source_ids,
     ),
-    ...(p.release?.non_scoring_comparators ?? []).flatMap(
+    ...(release.non_scoring_comparators ?? []).flatMap(
       (c) => c.evidence_source_ids ?? [],
     ),
   ]);
@@ -87,55 +86,26 @@ export default async function PredictionPage({
       .filter((s) => referencedSourceIds.has(s.id))
       .map((s) => [s.id, s.url]),
   );
-  const checks = p.release
-    ? [
-        {
-          name: "Text confirmed in listed source",
-          done:
-            p.release.source_verification.state ===
-              "TEXT_CONFIRMED_IN_LISTED_SOURCE" ||
-            p.release.source_verification.state === "PENGUIN_TEXT_CHECKED",
-        },
-        {
-          name: "Original book edition independently collated",
-          done: p.release.publication.original_book_edition_checked,
-        },
-        {
-          name: "Editorial assessment supplied",
-          done: ["ASSESSED", "EDITORIAL_ASSESSMENT_COMPLETE"].includes(
-            p.release.assessment.review_state,
-          ),
-        },
-        { name: "Eligible for default deadline statistics", done: eligible },
-      ]
-    : [
-        {
-          name: "Original wording and attribution",
-          done:
-            p.wordingKind !== "UNVERIFIED_PARAPHRASE" &&
-            p.sources.some((s) => s.wordingVerified),
-        },
-        {
-          name: "Deadline and success criteria",
-          done:
-            p.deadline.precision !== "UNCONFIRMED" &&
-            Boolean(p.successCriteria),
-        },
-        {
-          name: "Outcome evidence reviewed",
-          done:
-            ["EVIDENCE_CHECKED", "VERIFIED"].includes(p.assessment.state) &&
-            p.evidence.length > 0,
-        },
-        {
-          name: "Deduplication / canonical decision",
-          done: p.canonical || Boolean(p.duplicateOf),
-        },
-        {
-          name: "Independent assessment complete",
-          done: p.assessment.state === "VERIFIED",
-        },
-      ];
+  const checks = [
+    {
+      name: "Text confirmed in listed source",
+      done:
+        release.source_verification.state ===
+          "TEXT_CONFIRMED_IN_LISTED_SOURCE" ||
+        release.source_verification.state === "PENGUIN_TEXT_CHECKED",
+    },
+    {
+      name: "Original book edition independently collated",
+      done: release.publication.original_book_edition_checked,
+    },
+    {
+      name: "Editorial assessment supplied",
+      done: ["ASSESSED", "EDITORIAL_ASSESSMENT_COMPLETE"].includes(
+        release.assessment.review_state,
+      ),
+    },
+    { name: "Eligible for default deadline statistics", done: eligible },
+  ];
   return (
     <div className="container page-container detail-page">
       <Link className="back-link" href="/predictions/">
@@ -152,57 +122,28 @@ export default async function PredictionPage({
         </Eyebrow>
         <h1>{claim(p)}</h1>
         <div className="detail-meta">
-          {p.reconciliation ? (
-            <span className="badge">Legacy lead · see outcome disposition</span>
-          ) : (
-            <>
-              <span className="micro-label">Balanced reading</span>
-              <Badge verdict={status} disputed={p.assessment.disputed} />
-            </>
-          )}
+          <span className="micro-label">Balanced reading</span>
+          <Badge verdict={status} disputed={p.assessment.disputed} />
           <span>Research snapshot · {AS_OF_LABEL}</span>
         </div>
       </div>
-      {p.release ? (
-        <details className="editorial-disclosure detail-research-context">
-          <summary>Source confidence & research status</summary>
-          <EvidenceContext p={p} />
-        </details>
-      ) : (
+      <details className="editorial-disclosure detail-research-context">
+        <summary>Source confidence & research status</summary>
         <EvidenceContext p={p} />
-      )}
-      {status === "UNREVIEWED" && !p.release && !p.reconciliation && (
-        <Notice>
-          <strong>This is a research lead.</strong> The imported statement,
-          attribution, and target have not completed verification. It is
-          excluded from all accuracy statistics.
-        </Notice>
-      )}
+      </details>
       <div className="detail-grid">
         <div className="detail-main">
           <InterpretationPanels p={p} sourceUrls={sourceUrls} />
           <section className="detail-section">
             <SectionHeading
               index="01"
-              title={
-                p.release
-                  ? "The forecast and its attribution"
-                  : "The original imported lead"
-              }
+              title="The forecast and its attribution"
             />
             <div className="quote-panel">
               <span className="micro-label">
-                {p.wordingKind === "UNVERIFIED_PARAPHRASE"
-                  ? "IMPORTED PARAPHRASE · NOT A VERIFIED QUOTATION"
-                  : p.wordingKind.replaceAll("_", " ")}
+                {p.wordingKind.replaceAll("_", " ")}
               </span>
-              {p.wordingKind === "VERIFIED_QUOTE" ? (
-                <blockquote>{p.originalWording}</blockquote>
-              ) : (
-                <p className="claim-text">
-                  {p.originalWording ?? p.importedClaim}
-                </p>
-              )}
+              <p className="claim-text">{p.importedClaim}</p>
             </div>
             <ForecastExcerpt attribution={attributionFor(p.id)} />
             <div className="source-list">
@@ -220,12 +161,8 @@ export default async function PredictionPage({
                         "Page, edition, or timestamp not yet established"}
                     </p>
                     <SourceProvenance id={s.id} />
-                    {s.url ? (
+                    {s.url && (
                       <External href={s.url}>Open listed source</External>
-                    ) : (
-                      <span className="missing-field">
-                        No verified source URL recorded
-                      </span>
                     )}
                   </div>
                 </div>
@@ -241,23 +178,12 @@ export default async function PredictionPage({
               </div>
               <div>
                 <dt>Success criteria</dt>
-                <dd>
-                  {p.successCriteria ??
-                    "Not established. Thresholds, adoption requirements, geography, cost, and required technology must be retained during review."}
-                </dd>
+                <dd>{release.success_criteria}</dd>
               </div>
               <div>
                 <dt>Claim type</dt>
                 <dd>{TYPE_LABELS[p.claimType]}</dd>
               </div>
-              {Object.entries(p.scope)
-                .filter(([, value]) => value)
-                .map(([key, value]) => (
-                  <div key={key}>
-                    <dt>{key.replace(/([A-Z])/g, " $1")}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
             </dl>
           </section>
           <section className="detail-section">
@@ -270,9 +196,7 @@ export default async function PredictionPage({
                 <small>
                   {source.publicationYearVerified
                     ? "Confirmed publication"
-                    : p.release
-                      ? "Attributed forecast year; original edition not collated"
-                      : "Unconfirmed source year"}
+                    : "Attributed forecast year; original edition not collated"}
                 </small>
               </div>
               <div>
@@ -294,37 +218,37 @@ export default async function PredictionPage({
                 <span className="micro-label">FULL REALIZATION</span>
                 <strong>
                   {p.assessment.firstAchievementYear ??
-                    (p.release?.assessment.full_achievement_documented_by_year
-                      ? `By ${p.release.assessment.full_achievement_documented_by_year}`
+                    (release.assessment.full_achievement_documented_by_year
+                      ? `By ${release.assessment.full_achievement_documented_by_year}`
                       : "—")}
                 </strong>
                 <small>
                   {p.assessment.firstAchievementYear
                     ? `Drift: ${driftLabel(driftYears(p, AS_OF))}`
-                    : p.release?.assessment.full_achievement_documented_by_year
+                    : release.assessment.full_achievement_documented_by_year
                       ? "Evidence bound, not first achievement year"
                       : "No achievement year established"}
                 </small>
               </div>
             </div>
-            {p.release?.timing && (
+            {release.timing && (
               <p className="timing-note">
-                <strong>{p.release.timing.kind.replaceAll("_", " ")}:</strong>{" "}
-                {p.release.timing.label ||
+                <strong>{release.timing.kind.replaceAll("_", " ")}:</strong>{" "}
+                {release.timing.label ||
                   (p.assessment.atReview !== "FULL" && eligible
                     ? `Overdue; not fully realized as of ${AS_OF}`
                     : "No first-achievement date established.")}
               </p>
             )}
-            {p.release?.target.interpretation && (
-              <p className="footnote">{p.release.target.interpretation}</p>
+            {release.target.interpretation && (
+              <p className="footnote">{release.target.interpretation}</p>
             )}
             <div className="outcome-comparison">
               <div>
                 <span>Outcome at original deadline</span>
                 <strong>
                   {(
-                    p.release?.assessment.at_deadline ?? p.assessment.atDeadline
+                    release.assessment.at_deadline ?? p.assessment.atDeadline
                   ).replaceAll("_", " ")}
                 </strong>
               </div>
@@ -332,7 +256,7 @@ export default async function PredictionPage({
                 <span>Outcome at review</span>
                 <strong>
                   {(
-                    p.release?.assessment.at_review ?? p.assessment.atReview
+                    release.assessment.at_review ?? p.assessment.atReview
                   ).replaceAll("_", " ")}
                 </strong>
               </div>
@@ -365,16 +289,8 @@ export default async function PredictionPage({
                     </h3>
                     <p>{e.note}</p>
                     <small>Source checked as of {e.accessedAt}</small>
-                    {p.release && (
-                      <SourceProvenance
-                        id={
-                          e.sourceId ??
-                          p.release.evidence[p.evidence.indexOf(e)]
-                            ?.source_id ??
-                          ""
-                        }
-                        omitNote={e.note}
-                      />
+                    {e.sourceId && (
+                      <SourceProvenance id={e.sourceId} omitNote={e.note} />
                     )}
                   </article>
                 ))}
@@ -491,11 +407,7 @@ export default async function PredictionPage({
         </div>
         <aside className="assessment-panel">
           <Eyebrow>BALANCED READING</Eyebrow>
-          {p.reconciliation ? (
-            <span className="badge">Legacy lead · see outcome disposition</span>
-          ) : (
-            <Badge verdict={status} disputed={p.assessment.disputed} />
-          )}
+          <Badge verdict={status} disputed={p.assessment.disputed} />
           <p>
             {p.assessment.rationale ??
               "The original source and outcome have not been verified. No accuracy judgment has been assigned."}

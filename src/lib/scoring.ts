@@ -184,9 +184,6 @@ export function summarize(records: Prediction[], asOf: string) {
     disputed: verified.filter((p) => p.assessment.disputed).length,
   };
 }
-export function rate(value: number | null) {
-  return value === null ? "Not yet available" : `${Math.round(value * 100)}%`;
-}
 export function driftLabel(value: number | null) {
   return value === null ? "—" : `${value > 0 ? "+" : ""}${value}y`;
 }

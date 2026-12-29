@@ -88,9 +88,7 @@ export function GET() {
                 <span>
                   {field.name === "Robotics & transportation"
                     ? "Robotics & transport"
-                    : field.name === "Biology & medicine"
-                      ? "Biology & medicine"
-                      : "Computing hardware"}
+                    : field.name}
                 </span>
                 <span>
                   {field.onTime} / {field.due}
