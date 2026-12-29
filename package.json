@@ -19,9 +19,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/*.{ts,mjs}\" \"tests/**/*.ts\" \"*.{ts,mts,mjs,json}\" README.md docs",
     "export:site": "tsx scripts/export-site.ts",
     "export:preview": "node scripts/serve.mjs --export",
-    "export:copy": "tsx scripts/copy-site.ts",
-    "test:export": "playwright test --config playwright.export.config.ts",
-    "test:jekyll": "tsx scripts/check-jekyll.ts"
+    "test:export": "playwright test --config playwright.export.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

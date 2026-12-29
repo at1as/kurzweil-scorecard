@@ -1,11 +1,11 @@
 "use client";
 
+import deployment from "../../config/public-site.json";
 import { useEffect } from "react";
 import { AUTHOR_BLOG } from "@/lib/site-path";
 
+const { origin: ORIGIN, basePath: BASE } = deployment;
 const TAG = "G-Q5N6H3PVG2";
-const ORIGIN = "https://www.jasonwillems.com";
-const BASE = "/sites/kurzweil";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[];

@@ -285,3 +285,19 @@ test("social cards are in crawler HTML and the exported PNG is 1200 by 630", asy
   const png = await response.body();
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
+
+test("the project sitemap contains only public canonical routes", async ({
+  request,
+}) => {
+  const response = await request.get(`${base}/sitemap.xml`);
+  expect(response.ok()).toBe(true);
+  const urls = Array.from(
+    (await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g),
+    (match) => match[1],
+  );
+  expect(urls.sort()).toEqual(
+    ["/", "/methodology/", "/predictions/", "/sources/"].map(
+      (path) => `${deployment.origin}${base}${path}`,
+    ),
+  );
+});

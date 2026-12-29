@@ -2,7 +2,7 @@
 
 Was Ray Kurzweil wrong? This interactive scorecard compares 81 forecast versions, distinguishes outcomes at the original deadline from what happened later, and shows the evidence behind each judgment.
 
-**Live site:** [jasonwillems.com/sites/kurzweil](https://www.jasonwillems.com/sites/kurzweil/)
+**Live site:** [jasonwillems.com/kurzweil-scorecard](https://www.jasonwillems.com/kurzweil-scorecard/)
 
 The opening comparison shows how often Kurzweil anticipated what technology could do and how widely people would use it. Open a prediction to read its evidence without leaving the chart, or use the ledger to search, filter and export the records.
 
@@ -32,7 +32,7 @@ The capability, adoption and All due columns below use On time + late. The other
 
 - Expandable comparisons across 11 fields with due forecasts, definitions of all 13 fields and a target-year chart.
 - Evidence panels with criteria, source links, timing and alternative readings.
-- A searchable ledger with shareable filters, CSV export and a complete HTML text index. A [public evidence link](https://www.jasonwillems.com/sites/kurzweil/predictions/?evidence=K001) opens the selected record in the drawer.
+- A searchable ledger with shareable filters, CSV export and a complete HTML text index. A [public evidence link](https://www.jasonwillems.com/kurzweil-scorecard/predictions/?evidence=K001) opens the selected record in the drawer.
 - The original intake, versioned research packages and assessment history.
 
 ## Run locally
@@ -45,7 +45,7 @@ make
 
 Open [the development site](http://127.0.0.1:3000/) or the port printed by Next.js. `make`, `make dev` and `make run` install missing dependencies on first use, import the data and start the development server. If your shell uses an older Node, Make tries the installed nvm version specified by `.nvmrc`.
 
-Use `make preview` to build and serve the [public-path preview](http://127.0.0.1:3100/sites/kurzweil/). `make check` runs the data, type and unit checks. To run without Make, use `npm ci`, `npm run data:import` and `npm run dev`.
+Use `make preview` to build and serve the [public-path preview](http://127.0.0.1:3100/kurzweil-scorecard/). `make check` runs the data, type and unit checks. To run without Make, use `npm ci`, `npm run data:import` and `npm run dev`.
 
 For a production build and local preview:
 
@@ -69,9 +69,7 @@ Browser tests cover navigation, filtering, record history, evidence panels, keyb
 
 ## Deploy
 
-Serve `out/` on a static host with directory-index support. No application server or SPA catch-all rewrite is required.
-
-For hosting beneath a path such as `/sites/kurzweil/`, configure `config/public-site.json`, then run `npm run export:site`. That creates a separate validated bundle under `work/public-build/`. See the [export guide](docs/STATIC_EXPORT.md) for previews, Jekyll compatibility, and the optional copy command. Building does not publish anything.
+Merging into `main` publishes the Scorecard directly to GitHub Pages after validation and browser tests pass. Pull requests run the same checks without deploying. See the [publishing guide](docs/STATIC_EXPORT.md) for local previews and recovery.
 
 ## Research and contributions
 

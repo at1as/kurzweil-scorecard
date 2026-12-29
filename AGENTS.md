@@ -7,5 +7,5 @@ Work in this saved repository under `~/Repos`. Start with README.md; `docs/MAINT
 - The active release is v0.5 with an outcome cutoff of 2026-10-15. Build time does not advance it. Report selected-subset metrics with the actual eligibility denominator, never lifetime accuracy.
 - Run `npm run check` for data/code changes. Build before browser tests. Use `npm run export:site` and `npm run test:export` when changing public paths or export behavior.
 - Next links handle the configured base path automatically. Use `sitePath` for native anchors, fetches and History API calls.
-- `export:site` writes only ignored local build output. `export:copy` is a dry run unless `--write` is supplied. Copying to the personal-site checkout and publishing are distinct actions; follow the user's current scope and leave unrelated host work alone.
+- `export:site` writes ignored output to `work/public-build/`. GitHub Actions publishes that directory to `/kurzweil-scorecard/` on successful pushes to `main`. Keep generated bundles out of the personal site checkout. See `docs/STATIC_EXPORT.md`.
 - Do not commit `work/`, `out/`, `.next/`, dependencies, credentials or local runtime paths. No new dependency or network service is needed for ordinary content/layout changes.

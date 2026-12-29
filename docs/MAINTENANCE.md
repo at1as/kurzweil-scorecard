@@ -7,7 +7,7 @@ This is an independent scorecard of Ray Kurzweil forecasts. The public reading e
 1. Read the README and inspect `git status` before changing anything.
 2. Run `npm ci` with Node 22+; Python 3 is also needed by the importer.
 3. Run `npm run check`, then `npm run dev` for local editing.
-4. For public-site packaging, use [STATIC_EXPORT.md](STATIC_EXPORT.md). Preparing an export, copying it to the host checkout, and publishing are separate operations.
+4. For public-site packaging, use [STATIC_EXPORT.md](STATIC_EXPORT.md). GitHub Actions validates pull requests and publishes successful builds on `main` directly to GitHub Pages.
 
 No credentials, database or backend service are required. All fonts are local. `package-lock.json` is authoritative for dependency installation. Tests use an installed Chromium (`npx playwright install chromium` or `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`).
 
@@ -68,11 +68,11 @@ The 2026-12-12 [attribution supplement](../public/data/attribution-2026-12-12.js
 - The **Full record & history** link and standalone curated `/predictions/<id>/` pages are available in local development and preview. The personal-site repository generates redirects for old public URLs. See [STATIC_EXPORT.md](STATIC_EXPORT.md) for the hosting details.
 - Field rows group by judgment and sort by target year within each group. Every curated record appears once, with future and undated records outside scored totals.
 - `/categories/` remains a compatibility redirect into the Story comparison, retaining interpretation choices and dropping the retired Story cohort setting.
-- Native paths must use `sitePath` so the same features work at `/` locally and `/sites/kurzweil/` publicly.
+- Native paths must use `sitePath` so the same features work at `/` locally and `/kurzweil-scorecard/` publicly.
 
 ## Checks and known limits
 
-`npm run check` validates research integrity, TypeScript and unit tests. After changes to behavior, run `npm run build` and `npm run test:browser`. For hosting changes, build `export:site` and run `test:export`; `test:jekyll` adds isolated host-format validation when Jekyll is installed. Screenshots, fixtures and build products stay in ignored `work/` or `out/`.
+`npm run check` validates research integrity, TypeScript and unit tests. After changes to behavior, run `npm run build` and `npm run test:browser`. For hosting changes, build `export:site` and run `test:export`. Screenshots, fixtures and build products stay in ignored `work/` or `out/`.
 
 For the original design rationale see the historical [publication review](PUBLICATION_REVIEW.md). The current findings and rationale are in the [v0.5 change log](CHANGELOG.md#evidence-v05--2026-12-12). The remaining work is research quality and coverage: independently collate original book passages, review ambiguous criteria, and build a bounded source population rather than adding only conspicuous hits or misses. Category samples are small and uneven. Do not turn the domain comparison into a claim about lifetime accuracy.
 

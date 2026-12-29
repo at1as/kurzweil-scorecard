@@ -1,3 +1,4 @@
+import deployment from "../../config/public-site.json";
 import {
   test,
   expect,
@@ -5,9 +6,8 @@ import {
   type APIRequestContext,
 } from "@playwright/test";
 
-const BASE = "/sites/kurzweil";
-const ORIGIN = "https://www.jasonwillems.com";
 
+const { origin: ORIGIN, basePath: BASE } = deployment;
 const BLOG = `${ORIGIN}/blog/`;
 const publicUrl = `${ORIGIN}${BASE}/?q=private-search#private-fragment`;
 
