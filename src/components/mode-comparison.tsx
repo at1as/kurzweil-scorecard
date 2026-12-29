@@ -33,7 +33,7 @@ export function ModeComparison({
               <th scope="col">Reading</th>
               <th scope="col">Predictions</th>
               <th scope="col">On time</th>
-              <th scope="col">Fully realized</th>
+              <th scope="col">On time + late</th>
             </tr>
           </thead>
           <tbody>

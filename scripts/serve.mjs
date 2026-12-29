@@ -18,6 +18,7 @@ const types = {
   ".js": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
+  ".xml": "application/xml",
   ".csv": "text/csv; charset=utf-8",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",

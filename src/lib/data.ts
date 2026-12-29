@@ -4,9 +4,9 @@ import raw from "../../data/generated/predictions.json";
 import reviewed from "../../data/generated/reviewed.json";
 import spec from "../../data/generated/specification.json";
 import config from "../../data/config.json";
-import sourceData from "../../kurzweil_verification_v0_4_package/sources.v0.4.json";
-import mappingData from "../../kurzweil_verification_v0_4_package/legacy-reconciliation.v0.4.json";
-import coverageData from "../../kurzweil_verification_v0_4_package/source-coverage.v0.4.json";
+import sourceData from "../../kurzweil_verification_v0_5_package/sources.v0.5.json";
+import mappingData from "../../kurzweil_verification_v0_5_package/legacy-reconciliation.v0.5.json";
+import coverageData from "../../kurzweil_verification_v0_5_package/source-coverage.v0.5.json";
 import previousMapping from "../../kurzweil_verification_v0_2/legacy-reconciliation.v0.2.json";
 import type { Prediction } from "./model";
 export const predictions = reviewed as Prediction[];
@@ -34,24 +34,23 @@ export const originalIntake: Prediction[] = (raw as Prediction[]).map((p) => {
 });
 export const allRecords = [...predictions, ...originalIntake];
 export const release = {
-  id: "0.4",
-  scope:
-    "Selected source-matched distinct forecast versions; not a lifetime accuracy estimate.",
+  id: config.version,
+  scope: "This selected collection does not measure lifetime accuracy.",
   disclosure:
-    "AI-assisted editorial assessments; original book editions not independently collated. Attribution and outcome confidence are recorded separately.",
+    "AI-assisted editorial assessments. We distinguish forecast wording from evidence of the outcome. The original print editions still need independent checks.",
 };
 export const researchSupplement = supplementRaw as CitationSupplement;
 export const evidenceSources = [
   ...sourceData.sources,
   ...researchSupplement.sources,
 ] as import("./evidence-model").EvidenceSource[];
+export const remainingResearch = coverageData.remaining;
 export const evidenceCoverage = coverageData.covered_sources.map((s) => ({
   id: s.source_id,
   source_or_corpus:
     sourceData.sources.find((x) => x.id === s.source_id)?.title ?? s.source_id,
   status: s.state,
   scope_checked: "note" in s ? s.note : "Selected source passages reviewed.",
-  remaining_work: coverageData.remaining,
   source_ids: [s.source_id],
 }));
 export const categories = spec.categories;

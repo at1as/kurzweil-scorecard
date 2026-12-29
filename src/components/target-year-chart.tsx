@@ -50,11 +50,9 @@ export function TargetYearChart({ asOfLabel }: { asOfLabel: string }) {
         <h2 id={`${prefix}-heading`}>How the target years compare</h2>
         {largest.length === 2 && (
           <p>
-            Most of these forecasts targeted {largest[0].year} or{" "}
-            {largest[1].year}:{" "}
-            {largest[0].records.length + largest[1].records.length} of the{" "}
-            {total} due predictions. Older deadlines have had longer to catch
-            up, which is why late hits cluster in {largest[0].year}.
+            {largest[0].records.length + largest[1].records.length} of these{" "}
+            {total} forecasts targeted {largest[0].year} or {largest[1].year}.
+            Earlier deadlines have had longer to turn into late successes.
           </p>
         )}
       </div>

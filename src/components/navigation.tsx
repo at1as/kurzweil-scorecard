@@ -2,7 +2,33 @@
 import { AUTHOR_BLOG } from "@/lib/site-path";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { trackBlogClick } from "./page-views";
+
+export function AuthorBlogLink({
+  placement,
+}: {
+  placement: "header" | "footer";
+}) {
+  const header = placement === "header";
+  const label = header ? "More from Jason" : "Read my blog";
+  const Arrow = header ? ArrowUpRight : ArrowRight;
+  const track = () => trackBlogClick(placement, label);
+
+  return (
+    <a
+      href={AUTHOR_BLOG}
+      className={header ? "author-cta header-author" : "author-cta"}
+      onClick={track}
+      onAuxClick={(event) => {
+        if (event.button === 1) track();
+      }}
+    >
+      {label} <Arrow size={15} aria-hidden="true" />
+    </a>
+  );
+}
+
 export function Navigation() {
   const path = usePathname();
   const items = [
@@ -49,9 +75,7 @@ export function Navigation() {
             </Link>
           ))}
         </nav>
-        <a href={AUTHOR_BLOG} className="author-cta header-author">
-          More from Jason <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+        <AuthorBlogLink placement="header" />
       </div>
     </header>
   );

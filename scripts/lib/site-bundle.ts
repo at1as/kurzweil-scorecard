@@ -1,25 +1,16 @@
 import { createHash } from "node:crypto";
-import {
-  copyFileSync,
-  existsSync,
-  lstatSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { lstatSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 export const MANIFEST = "export-manifest.json";
 const OWNER = "kurzweil-scorecard";
 export const digest = (data: Buffer | string) =>
   createHash("sha256").update(data).digest("hex");
 export function validateBasePath(basePath: string) {
-  if (!/^\/sites\/[a-z0-9-]+$/.test(basePath))
-    throw Error("Expected /sites/<slug> with no trailing slash");
+  if (!/^\/[a-z0-9][a-z0-9-]*$/.test(basePath))
+    throw Error(
+      "Expected a single GitHub Pages project path without a trailing slash",
+    );
   return basePath;
 }
 export function filesIn(root: string): string[] {
@@ -61,6 +52,7 @@ export function validateBundle(
       !page.test(file) &&
       !asset.test(file) &&
       !summary.test(file) &&
+      file !== "sitemap.xml" &&
       file !== "icon.svg" &&
       file !== "share-card.png"
     ) {
@@ -81,8 +73,6 @@ export function validateBundle(
           if (!match[1].startsWith(`${basePath}/`))
             throw Error(`Unprefixed URL ${match[1]} in ${file}`);
         }
-        if (text.startsWith("---"))
-          throw Error(`Jekyll front matter is not allowed in ${file}`);
       }
       if (/\.(?:html|js|txt)$/.test(file)) {
         const leakedDetail = text.match(
@@ -97,6 +87,7 @@ export function validateBundle(
   }
   for (const required of [
     "index.html",
+    "sitemap.xml",
     "share-card.png",
     "predictions/index.html",
     "methodology/index.html",
@@ -162,94 +153,4 @@ export function createManifest(root: string, basePath: string, asOf: string) {
       2,
     ) + "\n",
   );
-}
-function noSymlinkAncestors(path: string) {
-  for (let p = resolve(path); ; p = dirname(p)) {
-    if (existsSync(p) && lstatSync(p).isSymbolicLink())
-      throw Error("Copy paths must not contain symlinks");
-    if (p === dirname(p)) return;
-  }
-}
-export function verifyManifest(root: string, basePath: string) {
-  const files = filesIn(root);
-  if (!files.includes(MANIFEST))
-    throw Error(
-      "Refusing to replace a directory without this exporter's manifest",
-    );
-  const manifest = JSON.parse(readFileSync(join(root, MANIFEST), "utf8"));
-  if (
-    manifest.owner !== OWNER ||
-    manifest.version !== 1 ||
-    manifest.basePath !== basePath ||
-    !manifest.files ||
-    typeof manifest.files !== "object"
-  )
-    throw Error("Unrecognized export manifest or base path");
-  const recorded = Object.keys(manifest.files).sort();
-  if (
-    JSON.stringify(recorded) !==
-    JSON.stringify(files.filter((f) => f !== MANIFEST).sort())
-  )
-    throw Error(
-      "Export has added or missing files; preserve those changes before replacing it",
-    );
-  for (const file of recorded)
-    if (digest(readFileSync(join(root, file))) !== manifest.files[file])
-      throw Error(
-        `Export file was edited: ${file}. Preserve it before replacing the export`,
-      );
-  return recorded;
-}
-export function checkDestination(destination: string, basePath: string) {
-  validateBasePath(basePath);
-  noSymlinkAncestors(destination);
-  if (!resolve(destination).endsWith(basePath.split("/").join(sep)))
-    throw Error(
-      `Destination must end in ${basePath}; never target the repository or sites directory itself`,
-    );
-  if (!existsSync(dirname(destination)))
-    throw Error("Destination's sites directory must already exist");
-  if (existsSync(destination) && filesIn(destination).length)
-    verifyManifest(destination, basePath);
-}
-/** Copy only a verified bundle, using a sibling staging directory and rollback. */
-export function copyBundle(
-  source: string,
-  destination: string,
-  basePath: string,
-) {
-  source = resolve(source);
-  destination = resolve(destination);
-  noSymlinkAncestors(source);
-  if (
-    source === destination ||
-    source.startsWith(`${destination}${sep}`) ||
-    destination.startsWith(`${source}${sep}`)
-  )
-    throw Error("Source and destination must be separate directories");
-  verifyManifest(source, basePath);
-  checkDestination(destination, basePath);
-  const stage = mkdtempSync(
-    join(dirname(destination), `.${basename(destination)}-stage-`),
-  );
-  const backup = `${stage}-previous`;
-  try {
-    for (const file of filesIn(source)) {
-      const target = join(stage, file);
-      mkdirSync(dirname(target), { recursive: true });
-      copyFileSync(join(source, file), target);
-    }
-    verifyManifest(stage, basePath);
-    checkDestination(destination, basePath);
-    if (existsSync(destination)) renameSync(destination, backup);
-    try {
-      renameSync(stage, destination);
-    } catch (error) {
-      if (existsSync(backup)) renameSync(backup, destination);
-      throw error;
-    }
-    if (existsSync(backup)) rmSync(backup, { recursive: true });
-  } finally {
-    if (existsSync(stage)) rmSync(stage, { recursive: true });
-  }
 }

@@ -1,3 +1,4 @@
+import config from "../../data/config.json";
 import type { Metadata } from "next";
 import deployment from "../../config/public-site.json";
 
@@ -5,7 +6,7 @@ export const SITE_DESCRIPTION =
   "Compare Ray Kurzweil’s predictions by field and target year, with outcomes and the evidence behind each judgment.";
 
 export function shareCardUrl() {
-  return `${deployment.origin}${deployment.basePath}/share-card.png?v=${process.env.PUBLIC_SITE_BUILD_ID ?? "v04-2026-10-15"}`;
+  return `${deployment.origin}${deployment.basePath}/share-card.png?v=${process.env.PUBLIC_SITE_BUILD_ID ?? `v${config.version}-${config.asOf}`}`;
 }
 
 export function pageMetadata(
@@ -18,7 +19,7 @@ export function pageMetadata(
   const socialTitle =
     path === "/" ? title : `${title} · The Kurzweil Scorecard`;
   const alt =
-    "Where was Ray Kurzweil right? Forecast outcomes compared across computing hardware, medicine, and robotics.";
+    "Was Ray Kurzweil wrong? Forecast outcomes compared across computing hardware, medicine, and robotics.";
   return {
     title,
     description,

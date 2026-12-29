@@ -1,3 +1,4 @@
+import { ForecastIndex } from "@/components/forecast-index";
 import { pageMetadata } from "@/lib/site-meta";
 import Link from "next/link";
 import { AS_OF, categories, originalIntake, predictions } from "@/lib/data";
@@ -33,7 +34,11 @@ export default function PredictionsPage() {
         <p>
           Search by claim, field, or verdict. Select any prediction to read the
           judgment and the evidence behind it, or review{" "}
-          <Link href="/methodology/">how we score them</Link>.
+          <Link href="/methodology/">how we score them</Link>.{" "}
+          <a href={`#forecast-${predictions[0].id}`}>
+            Read the full text index
+          </a>
+          .
         </p>
       </div>
       <Scorecard
@@ -42,6 +47,7 @@ export default function PredictionsPage() {
         categoryNames={categoryNames}
         asOf={AS_OF}
       />
+      <ForecastIndex />
     </div>
   );
 }

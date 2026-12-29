@@ -48,8 +48,8 @@ export function GET() {
             letterSpacing: -3,
           }}
         >
-          <span>Where was Ray</span>
-          <span>Kurzweil right?</span>
+          <span>Was Ray</span>
+          <span>Kurzweil wrong?</span>
           <span
             style={{
               fontSize: 26,
@@ -71,7 +71,7 @@ export function GET() {
           }}
         >
           <span style={{ fontSize: 19, color: "#5e685c" }}>
-            Fully realized, on time or late
+            Balanced reading · On time
           </span>
           {fields.map((field) => (
             <div
@@ -93,7 +93,7 @@ export function GET() {
                       : "Computing hardware"}
                 </span>
                 <span>
-                  {field.realized} / {field.due}
+                  {field.onTime} / {field.due}
                 </span>
               </div>
               <div
@@ -107,7 +107,7 @@ export function GET() {
                 <div
                   style={{
                     display: "flex",
-                    width: `${(field.realized / field.due) * 100}%`,
+                    width: `${(field.onTime / field.due) * 100}%`,
                     height: "100%",
                     background: "#34523f",
                   }}

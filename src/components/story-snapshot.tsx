@@ -6,40 +6,45 @@ import {
   OUTCOME_LABELS,
   OUTCOME_MARKS,
   OUTCOME_ORDER,
+  TIMING_LABELS,
+  type Timing,
   type ScoredOutcome,
 } from "@/lib/publication";
 import { scorecardUrl } from "@/lib/filters";
 import type { SnapshotCounts } from "@/lib/ledger-data";
-import { ReadingSegmented } from "./reading-segmented";
+import { StoryControls } from "./story-controls";
 import { useStoryComparison } from "./story-comparison-context";
 
 const TIER_DESCRIPTIONS: Record<Reading, string> = {
-  strict:
-    "Literal holds Kurzweil closely to his stated mechanism, form factor, and adoption bar.",
+  strict: "Literal requires the specified technology, form and level of use.",
   reference:
-    "Balanced is our default reading—fair to the context, without letting prototypes count as mass adoption.",
+    "Balanced allows differences in how a technology works while preserving the scale of the claim.",
   broader:
-    "Charitable credits reasonable functional substitutes, without rewriting failed claims.",
+    "Charitable credits reasonable functional substitutes, including less exact matches.",
 };
 
 const OUTCOME_NOTES: Record<
   ScoredOutcome,
-  { description: string; example: string }
+  { description: string; id: string; example: string }
 > = {
   CORRECT: {
     description: "Arrived by the deadline.",
-    example: "Wireless peripherals",
+    id: "K002",
+    example: "Thinner laptops",
   },
   LATE: {
     description: "Came true, behind schedule.",
+    id: "K033",
     example: "Brain-scale supercomputing",
   },
   PARTIAL: {
-    description: "Partly fulfilled so far.",
-    example: "Robots in every home",
+    description: "Some conditions met.",
+    id: "K058",
+    example: "Teachers as mentors",
   },
   MISSED: {
-    description: "Still unfulfilled today.",
+    description: "Unfulfilled at review.",
+    id: "K027",
     example: "Life expectancy over 100",
   },
 };
@@ -53,10 +58,10 @@ export function StorySnapshot({
   upcomingCount: number;
   undatedCount: number;
 }) {
-  const { reading, update } = useStoryComparison();
+  const { reading, timing, alternate, rows } = useStoryComparison();
   const active = summaries[reading];
-  const onTimePct = Math.round((active.onTime / active.due) * 100);
-  const realizedPct = Math.round((active.realized / active.due) * 100);
+  const rate = (mode: Timing) =>
+    `${Math.round((active[mode] / active.due) * 100)}% ${TIMING_LABELS[mode].toLowerCase()}`;
 
   return (
     <section
@@ -68,23 +73,28 @@ export function StorySnapshot({
         <div className="snapshot-title">
           <div>
             <h2 id="snapshot-title">How the predictions turned out</h2>
-            <p className="snapshot-subline">
-              {active.due} predictions past their deadline ·{" "}
-              <strong>{onTimePct}% on time</strong>,{" "}
-              <strong>{realizedPct}% eventually realized</strong>
+            <p className="snapshot-subline" aria-live="polite">
+              <strong>{rate(timing)}</strong>{" "}
+              <span>
+                ({active[timing]}/{active.due})
+              </span>
+              <span className="snapshot-separator"> · </span>
+              <span>
+                {rate(alternate)} ({active[alternate]}/{active.due})
+              </span>
             </p>
           </div>
-          <ReadingSegmented
-            value={reading}
-            onChange={update}
-            ariaLabel="Interpretation reading"
-          />
+          <StoryControls readingLabel="Interpretation reading" />
         </div>
         <p className="snapshot-tier-note">{TIER_DESCRIPTIONS[reading]}</p>
       </div>
       <div className="outcome-summary">
         {OUTCOME_ORDER.map((v) => {
           const count = active.counts[v];
+          const note = OUTCOME_NOTES[v];
+          const matches = rows.some((row) =>
+            row.records.some((p) => p.id === note.id && p.verdict === v),
+          );
           const share = Math.round((count / active.due) * 100);
           return (
             <Link
@@ -104,7 +114,9 @@ export function StorySnapshot({
                 <ArrowUpRight size={17} aria-hidden="true" />
               </h3>
               <p>{OUTCOME_NOTES[v].description}</p>
-              <small>e.g. {OUTCOME_NOTES[v].example}</small>
+              {matches && (
+                <small data-example={note.id}>e.g. {note.example}</small>
+              )}
             </Link>
           );
         })}

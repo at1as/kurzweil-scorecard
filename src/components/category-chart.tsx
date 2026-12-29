@@ -8,6 +8,8 @@ import type { Reading } from "@/lib/evidence-model";
 import { scorecardUrl } from "@/lib/filters";
 import {
   type CategoryResult,
+  type Timing,
+  TIMING_LABELS,
   type ForecastSummary,
   OUTCOME_LABELS,
   OUTCOME_MARKS,
@@ -35,10 +37,14 @@ export function OutcomeLegend() {
 
 export function CategoryChart({
   rows,
-  reading = "reference",
+  reading,
+  timing,
+  alternate,
 }: {
   rows: CategoryResult[];
-  reading?: Reading;
+  reading: Reading;
+  timing: Timing;
+  alternate: Timing;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [preview, setPreview] = useState<{
@@ -111,7 +117,7 @@ export function CategoryChart({
       <div className="category-chart-head" aria-hidden="true">
         <span>Field</span>
         <span>Predictions past deadline</span>
-        <span>Fully realized</span>
+        <span>{TIMING_LABELS[timing]}</span>
       </div>
       <ul className="category-rows">
         {visibleRows.map((row, index) => {
@@ -186,19 +192,21 @@ export function CategoryChart({
                 <div className="category-ratio">
                   {row.due ? (
                     <>
-                      <div className="category-realized">
-                        <strong>
-                          {row.realized}
-                          <span> / {row.due}</span>
-                        </strong>
+                      <span className="category-timing">
+                        {TIMING_LABELS[timing]}
+                      </span>
+                      <div className="category-primary">
                         <span className="category-rate">
-                          {((row.realized / row.due) * 100).toFixed(1)}%
+                          {row[timing]} / {row.due}
                         </span>
+                        <strong>
+                          {((row[timing] / row.due) * 100).toFixed(1)}%
+                        </strong>
                       </div>
                       <small>
-                        {row.onTime} on time{" "}
-                        <span className="category-rate">
-                          {((row.onTime / row.due) * 100).toFixed(1)}%
+                        {TIMING_LABELS[alternate]}{" "}
+                        <span>
+                          {((row[alternate] / row.due) * 100).toFixed(1)}%
                         </span>
                       </small>
                     </>
@@ -290,9 +298,9 @@ export function CategoryChart({
         })}
       </ul>
       <p className="chart-footnote">
-        Fully realized = on time + late. Partial gets no fractional credit.
-        Fields with only upcoming deadlines (such as Energy & environment)
-        appear below under What’s still ahead.
+        Both rates use all due forecasts in the field. Partial outcomes earn no
+        fractional credit. Fields with only upcoming deadlines (such as Energy &
+        environment) appear below under What’s still ahead.
       </p>
       {preview &&
         createPortal(

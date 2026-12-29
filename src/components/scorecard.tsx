@@ -62,7 +62,7 @@ const VIEW_LABELS = {
   all: "Reviewed predictions",
   intake: "Original intake",
   verified: "Assessed",
-  fulfilled: "Fulfilled",
+  fulfilled: "On time + late",
   misses: "Missed",
   future: "Upcoming",
 };
@@ -481,8 +481,8 @@ export function Scorecard({
             { value: "common", label: "Common scored cohort (all 3 readings)" },
             { value: "new", label: "Added in v0.3" },
             { value: "undated", label: "No usable deadline" },
-            { value: "on-time", label: "Realized on time" },
-            { value: "realized", label: "Fully realized (on time or late)" },
+            { value: "on-time", label: "On time" },
+            { value: "realized", label: "On time + late" },
             { value: "drift", label: "With exact timing drift" },
           ])}
         </div>

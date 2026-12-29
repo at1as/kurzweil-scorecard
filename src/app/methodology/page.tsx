@@ -1,7 +1,13 @@
 import { pageMetadata } from "@/lib/site-meta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AS_OF, AS_OF_LABEL, predictions, originalIntake } from "@/lib/data";
+import {
+  AS_OF,
+  AS_OF_LABEL,
+  predictions,
+  originalIntake,
+  release,
+} from "@/lib/data";
 import { summarize } from "@/lib/scoring";
 import { scorecardUrl } from "@/lib/filters";
 import { Badge, Eyebrow } from "@/components/ui";
@@ -19,11 +25,11 @@ export const metadata: Metadata = pageMetadata(
 const definitions: { v: Verdict; text: string }[] = [
   {
     v: "CORRECT",
-    text: "Fully realized by its deadline under the selected reading.",
+    text: "The forecast came true by its deadline under the selected reading.",
   },
   {
     v: "LATE",
-    text: "Fully realized after the deadline. Counts as realized, but not on time.",
+    text: "The forecast came true after its deadline and by the review date. Only the On time + late rate includes it.",
   },
   {
     v: "PARTIAL",
@@ -82,23 +88,21 @@ export default function Methodology() {
               <EvidenceLink predictionId="K009">
                 Wireless keyboards and mice
               </EvidenceLink>{" "}
-              were practical and widely used by 2009. Kurzweil called the
-              technology right, even though wired peripherals didn’t disappear.
-              The Balanced reading credits that shift toward wireless; the
-              Literal reading tests how completely cables vanished. The
-              household robot forecast set a much higher bar:{" "}
-              <EvidenceLink predictionId="K080">
-                robots in nearly every home
-              </EvidenceLink>
-              , handling a wide range of chores.
+              shipped as standard equipment on the new iMac line in 2009. The
+              Balanced reading credits a shift toward wireless input. The
+              Literal reading asks about the wider range of peripherals in the
+              original forecast. For{" "}
+              <EvidenceLink predictionId="K080">household robots</EvidenceLink>,
+              the question is how many households routinely used reliable robots
+              for cleaning and other chores.
             </p>
             <p>
-              Preference, cost, and regulation often slow adoption long after a
-              technology works. We weigh those cases individually and show three
-              readings—Literal, Balanced, and Charitable—so you can see exactly
-              where reasonable interpretations diverge. A record is marked{" "}
-              <em>Disputed</em> whenever those readings produce different
-              verdicts.
+              A Literal reading holds to the stated mechanism and scale.
+              Balanced allows differences in implementation. Charitable gives
+              more credit to functional substitutes. These are editorial
+              choices, so we show the criteria and results for all three. A
+              record is marked <em>Disputed</em> whenever those readings produce
+              different verdicts.
             </p>
             <details className="editorial-disclosure">
               <summary>Literal, Balanced, and Charitable readings</summary>
@@ -155,8 +159,9 @@ export default function Methodology() {
               <EvidenceLink predictionId="K033">
                 The supercomputing forecast
               </EvidenceLink>{" "}
-              targeted 2009 and crossed 20 petaflops on sustained LINPACK in
-              2013—four years late.{" "}
+              used calculations per second. We compare it with sustained LINPACK
+              performance. The first result above our 20-petaflop benchmark
+              arrived in 2013, four years after the deadline.{" "}
               <EvidenceLink predictionId="K001">
                 The chess forecast
               </EvidenceLink>{" "}
@@ -187,7 +192,7 @@ export default function Methodology() {
                 {stats.onTime} / {stats.eligible} ={" "}
                 {(stats.onTimeRate! * 100).toFixed(1)}%
               </strong>
-              <span>Fully realized by review (on time or late)</span>
+              <span>On time + late</span>
               <strong>
                 {stats.realized} / {stats.eligible} ={" "}
                 {(stats.realizationRate! * 100).toFixed(1)}%
@@ -225,7 +230,8 @@ export default function Methodology() {
             </p>
             <p>
               Every original intake row ({originalIntake.length} leads) and
-              versioned release (v0.1 through v0.4) is preserved for inspection.
+              versioned release (v0.1 through v{release.id}) is preserved for
+              inspection.
             </p>
             <Link className="text-link" href="/sources/">
               Sources, coverage, and downloads →

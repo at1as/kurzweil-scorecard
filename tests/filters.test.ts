@@ -169,7 +169,7 @@ describe("filtered CSV export", () => {
       });
       expect(row("K005")["Actual year"]).toBe("");
       expect(row("K005")["Documented by year (not first year)"]).toBe(
-        reading === "strict" ? "" : "2009",
+        charitable ? "2009" : "",
       );
       if (charitable)
         expect(row("K005")["Timing label"]).toBe("Documented by 2009");

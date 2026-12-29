@@ -356,9 +356,10 @@ export const coverageSchema = z
   })
   .strict();
 
-export const evidenceV03ReleaseSchema = z
+export const RELEASE_VERSIONS = ["0.3", "0.4", "0.5"] as const;
+export const canonicalReleaseSchema = z
   .object({
-    schema_version: z.enum(["0.3", "0.4"]),
+    schema_version: z.enum(RELEASE_VERSIONS),
     as_of: date,
     records_count: z.number().int(),
     supersedes: text,
@@ -385,6 +386,6 @@ export const evidenceV03ReleaseSchema = z
       )
         ctx.addIssue({
           code: "custom",
-          message: `${r.id}: incomplete v0.3 assessment metadata`,
+          message: `${r.id}: incomplete v${release.schema_version} assessment metadata`,
         });
   });

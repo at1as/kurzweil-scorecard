@@ -22,6 +22,12 @@ export const PUBLIC_READINGS: Record<Reading, string> = {
   reference: "Balanced",
   broader: "Charitable",
 };
+export const TIMING_LABELS = {
+  onTime: "On time",
+  realized: "On time + late",
+} as const;
+export type Timing = keyof typeof TIMING_LABELS;
+
 export type ForecastSummary = {
   id: string;
   claim: string;

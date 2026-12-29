@@ -7,11 +7,14 @@ import {
   type ReactNode,
 } from "react";
 import { READINGS, type Reading } from "@/lib/evidence-model";
-import type { CategoryResult } from "@/lib/publication";
+import type { CategoryResult, Timing } from "@/lib/publication";
 
 type Comparison = {
   reading: Reading;
+  timing: Timing;
+  alternate: Timing;
   rows: CategoryResult[];
+  updateTiming: (timing: Timing) => void;
   update: (reading: Reading) => void;
 };
 const ComparisonContext = createContext<Comparison | null>(null);
@@ -24,6 +27,7 @@ export function StoryComparisonProvider({
   children: ReactNode;
 }) {
   const [reading, setReading] = useState<Reading>("reference");
+  const [timing, setTiming] = useState<Timing>("onTime");
   useEffect(() => {
     function readUrl() {
       const url = new URL(window.location.href);
@@ -32,8 +36,11 @@ export function StoryComparisonProvider({
       setReading(
         READINGS.includes(value as Reading) ? (value as Reading) : "reference",
       );
-      // Retire old Story cohort links without changing evidence or reading state.
-      if (params.has("cohort")) {
+      const withLate = params.get("timing") === "realized";
+      setTiming(withLate ? "realized" : "onTime");
+      // Drop obsolete cohort links and keep the default timing implicit.
+      if (params.has("cohort") || (params.has("timing") && !withLate)) {
+        if (!withLate) params.delete("timing");
         params.delete("cohort");
         window.history.replaceState(window.history.state, "", url);
       }
@@ -42,11 +49,14 @@ export function StoryComparisonProvider({
     window.addEventListener("popstate", readUrl);
     return () => window.removeEventListener("popstate", readUrl);
   }, []);
-  function update(nextReading: Reading) {
+  function apply(nextReading: Reading, nextTiming: Timing) {
     setReading(nextReading);
+    setTiming(nextTiming);
     const url = new URL(window.location.href);
     if (nextReading === "reference") url.searchParams.delete("reading");
     else url.searchParams.set("reading", nextReading);
+    if (nextTiming === "realized") url.searchParams.set("timing", nextTiming);
+    else url.searchParams.delete("timing");
     url.searchParams.delete("cohort");
     window.history.replaceState(window.history.state, "", url);
   }
@@ -54,7 +64,10 @@ export function StoryComparisonProvider({
     <ComparisonContext.Provider
       value={{
         reading,
-        update,
+        timing,
+        alternate: timing === "onTime" ? "realized" : "onTime",
+        update: (next) => apply(next, timing),
+        updateTiming: (next) => apply(reading, next),
         rows: views[reading],
       }}
     >

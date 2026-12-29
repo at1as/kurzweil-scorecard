@@ -59,5 +59,5 @@ console.log(
   `Prepared ${files.length} files in work/public-build for ${deployment.origin}${basePath}/`,
 );
 console.log(
-  "No files were copied to the Pages checkout. Review with npm run export:preview.",
+  "Preview this bundle with npm run export:preview.",
 );
