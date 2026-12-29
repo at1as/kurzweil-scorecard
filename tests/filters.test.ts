@@ -12,7 +12,11 @@ import {
   sortValue,
 } from "../src/lib/filters";
 import { fixture, intake, AS_OF } from "./fixtures";
-import { predictions, originalIntake } from "../src/lib/data";
+import {
+  predictions,
+  originalIntake,
+  AS_OF as dataCutoff,
+} from "../src/lib/data";
 import { toLedgerRecord } from "../src/lib/ledger-data";
 import { READINGS } from "../src/lib/evidence-model";
 describe("search, filters and shareable state", () => {
@@ -140,6 +144,40 @@ describe("filtered CSV export", () => {
     >[];
     expect(result[0]["Prediction (editorial/imported)"]).toMatch(/^'/);
   });
+  it("keeps exact events, documented bounds and qualifiers aligned with the reading", () => {
+    for (const reading of READINGS) {
+      const records = filterRecords(
+        predictions.map(toLedgerRecord),
+        { ...defaultFilters, reading },
+        dataCutoff,
+      );
+      const rows = parse(exportCsv(records, dataCutoff), {
+        columns: true,
+      }) as Record<string, string>[];
+      const row = (id: string) => rows.find((r) => r.ID === id)!;
+      const charitable = reading === "broader";
+      const event = records.find((r) => r.id === "K033")!;
+      expect(sortValue(event, "actual", dataCutoff)).toBe(
+        charitable ? 2012 : 2013,
+      );
+      expect(row("K033")).toMatchObject({
+        "Actual year": charitable ? "2012" : "2013",
+        "Drift years": charitable ? "3" : "4",
+        "Timing label": charitable ? "2012; +3 years" : "2013; +4 years",
+        "Documented by year (not first year)": "",
+        "Verdict qualifier": "",
+      });
+      expect(row("K005")["Actual year"]).toBe("");
+      expect(row("K005")["Documented by year (not first year)"]).toBe(
+        reading === "strict" ? "" : "2009",
+      );
+      if (charitable)
+        expect(row("K005")["Timing label"]).toBe("Documented by 2009");
+      expect(row("K036")["Verdict qualifier"]).toBe("");
+      expect(row("K039")["Verdict qualifier"]).toBe("UNDATED");
+      expect(row("K001")["Verdict qualifier"]).toBe("");
+    }
+  });
   it("toLedgerRecord preserves filtering, sorting, and CSV export while shrinking payload", () => {
     const rawAll = [...predictions, ...originalIntake];
     const slimAll = rawAll.map(toLedgerRecord);
@@ -150,13 +188,14 @@ describe("filtered CSV export", () => {
       for (const view of ["all", "intake", "future", "misses"] as const) {
         for (const cohort of ["", "eligible", "drift"] as const) {
           const filters = { ...defaultFilters, reading, view, cohort };
-          const rawFiltered = filterRecords(rawAll, filters, AS_OF);
-          const slimFiltered = filterRecords(slimAll, filters, AS_OF);
+          const rawFiltered = filterRecords(rawAll, filters, dataCutoff);
+          const slimFiltered = filterRecords(slimAll, filters, dataCutoff);
+          if (view === "all") expect(rawFiltered.length).toBeGreaterThan(0);
           expect(slimFiltered.map((p) => p.id)).toEqual(
             rawFiltered.map((p) => p.id),
           );
-          expect(exportCsv(slimFiltered, AS_OF)).toBe(
-            exportCsv(rawFiltered, AS_OF),
+          expect(exportCsv(slimFiltered, dataCutoff)).toBe(
+            exportCsv(rawFiltered, dataCutoff),
           );
         }
       }
