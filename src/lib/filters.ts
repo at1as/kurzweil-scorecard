@@ -1,5 +1,6 @@
 import {
   selectReading,
+  readingOf,
   commonCohort,
   deadlineOutcome,
   reviewOutcome,
@@ -225,6 +226,62 @@ export function filterRecords(
     return words.every((word) => haystack.includes(word));
   });
 }
+/** Archived timing describes Balanced. Other criteria can have different evidence bounds. */
+export function ledgerTiming(p: Prediction, asOf: string) {
+  const reading = readingOf(p);
+  const release = p.release;
+  const drift = driftYears(p, asOf);
+  if (
+    !reading ||
+    !p.selectedReading ||
+    p.selectedReading === "reference" ||
+    reading.same_as_reference
+  ) {
+    return {
+      actual: p.assessment.firstAchievementYear,
+      documented: release?.assessment.full_achievement_documented_by_year,
+      interval: release?.assessment.drift_range_years,
+      kind: release?.timing?.kind,
+      label: release?.timing?.label,
+      drift,
+    };
+  }
+  const year = reading.documented_by_year;
+  // Only exact events admitted by the scoring rules have a first year.
+  if (year !== null && drift !== null) {
+    return {
+      actual: year,
+      kind: "EXACT_EVENT",
+      label: `${year}; ${drift > 0 ? "+" : ""}${drift} years`,
+      drift,
+    };
+  }
+  return {
+    actual: null,
+    documented: year,
+    kind: year === null ? "UNESTABLISHED" : "DOCUMENTED_BY",
+    label:
+      year !== null
+        ? `Documented by ${year}`
+        : reading.at_deadline === "NOT_DUE"
+          ? "Deadline not yet reached"
+          : "Full realization unestablished",
+    drift,
+  };
+}
+
+export function verdictQualifier(p: Prediction) {
+  const assessment = p.release?.assessment;
+  const qualifier = assessment?.verdict_qualifier;
+  // The archived qualifier predates the corrected 2026 deadline.
+  if (qualifier === "REFERENCE_DATE_2025" && p.deadline.year !== 2025)
+    return "";
+  if (qualifier) return qualifier;
+  if (p.id === "K033" && !p.release?.timing && assessment?.drift_range_years)
+    return "Hardware proxy; approximately 3–4 years; excluded from default statistics";
+  return "";
+}
+
 export function sortValue(
   p: Prediction,
   key: Filters["sort"],
@@ -249,7 +306,7 @@ export function sortValue(
     case "atReview":
       return reviewOutcome(p);
     case "actual":
-      return p.assessment.firstAchievementYear ?? undefined;
+      return ledgerTiming(p, asOf).actual ?? undefined;
     case "drift":
       return driftYears(p, asOf) ?? undefined;
   }
@@ -305,59 +362,55 @@ export function exportCsv(records: Prediction[], asOf: string) {
   };
   return [
     header,
-    ...records.map((p) => [
-      p.id,
-      claim(p),
-      p.category,
-      p.tags.join("; "),
-      p.sources.map((s) => s.title).join("; "),
-      p.sources[0].publicationYear,
-      p.sources[0].publicationYearVerified,
-      p.deadline.originalText,
-      p.deadline.exactDate ?? p.deadline.year,
-      verdict(p, asOf),
-      p.assessment.state,
-      p.canonical,
-      deadlineOutcome(p),
-      reviewOutcome(p),
-      p.assessment.firstAchievementYear,
-      driftYears(p, asOf),
-      p.assessment.lastReviewedAt,
-      p.sources
-        .map((s) => s.url)
-        .filter(Boolean)
-        .join("; "),
-      p.evidence.map((e) => e.url).join("; "),
-      p.provenance.inputFile,
-      p.provenance.row,
-      asOf,
-      p.release?.interpretations?.[
-        p.selectedReading ?? "reference"
-      ].evidence_source_ids.join("; "),
-      p.selectedReading ?? "reference",
-      p.successCriteria,
-      p.release?.interpretations?.[
-        p.selectedReading ?? "reference"
-      ].relaxed_or_changed_conditions.join("; "),
-      p.release?.attribution_confidence,
-      p.release?.outcome_confidence?.at_deadline,
-      p.release?.outcome_confidence?.at_review,
-      p.release?.timing_confidence,
-      p.release?.timing?.kind,
-      p.release?.timing?.label,
-      eligibleRecords([p], asOf).length > 0,
-      p.release?.timing?.label
-        ? p.release.timing.label
-        : p.release?.assessment.drift_range_years
-          ? "Hardware proxy; approximately 3–4 years; excluded from default statistics"
-          : "",
-      p.release?.assessment.full_achievement_documented_by_year,
-      p.release?.assessment.drift_range_years?.join("–"),
-      p.assessment.exclusionReason,
-      p.release
-        ? "Selected curated subset; not lifetime accuracy"
-        : "Original intake research history",
-    ]),
+    ...records.map((p) => {
+      const timing = ledgerTiming(p, asOf);
+      const reading = readingOf(p);
+      return [
+        p.id,
+        claim(p),
+        p.category,
+        p.tags.join("; "),
+        p.sources.map((s) => s.title).join("; "),
+        p.sources[0].publicationYear,
+        p.sources[0].publicationYearVerified,
+        p.deadline.originalText,
+        p.deadline.exactDate ?? p.deadline.year,
+        verdict(p, asOf),
+        p.assessment.state,
+        p.canonical,
+        deadlineOutcome(p),
+        reviewOutcome(p),
+        timing.actual,
+        timing.drift,
+        p.assessment.lastReviewedAt,
+        p.sources
+          .map((s) => s.url)
+          .filter(Boolean)
+          .join("; "),
+        p.evidence.map((e) => e.url).join("; "),
+        p.provenance.inputFile,
+        p.provenance.row,
+        asOf,
+        reading?.evidence_source_ids.join("; "),
+        p.selectedReading ?? "reference",
+        p.successCriteria,
+        reading?.relaxed_or_changed_conditions.join("; "),
+        p.release?.attribution_confidence,
+        p.release?.outcome_confidence?.at_deadline,
+        p.release?.outcome_confidence?.at_review,
+        p.release?.timing_confidence,
+        timing.kind,
+        timing.label,
+        eligibleRecords([p], asOf).length > 0,
+        verdictQualifier(p),
+        timing.documented,
+        timing.interval?.join("–"),
+        p.assessment.exclusionReason,
+        p.release
+          ? "Selected curated subset; not lifetime accuracy"
+          : "Original intake research history",
+      ];
+    }),
   ]
     .map((row) => row.map(escape).join(","))
     .join("\r\n");

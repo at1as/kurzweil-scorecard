@@ -47,6 +47,9 @@ describe("subpath links", () => {
     expect(sitePath("/sites/kurzweil/predictions/", base)).toBe(
       "/sites/kurzweil/predictions/",
     );
+    expect(sitePath("/sites/kurzweil#by-field", base)).toBe(
+      "/sites/kurzweil#by-field",
+    );
     expect(sitePath("/predictions/", "")).toBe("/predictions/");
     expect(() => sitePath("//external.example", base)).toThrow();
     for (const value of [

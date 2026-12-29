@@ -9,6 +9,7 @@ export function sitePath(
     !basePath ||
     path === basePath ||
     path.startsWith(`${basePath}/`) ||
+    path.startsWith(`${basePath}#`) ||
     path.startsWith(`${basePath}?`)
   )
     return path;
