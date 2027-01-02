@@ -13,11 +13,11 @@ No credentials, database or backend service are required. All fonts are local. `
 
 ## What the numbers mean
 
-The active release is v0.5 with a **2026-10-15** outcome cutoff. The collection includes 81 curated forecast versions and retains 88 original intake records as history. The 2026-10-18 supplement adds citation locators and corroborating sources without changing verdicts.
+The active release is v0.6. The last full audit was **October 15, 2026**. The **January 2, 2027** update covers K036 alone. The collection includes 81 curated forecast versions and retains 88 original intake records as history. The 2026-10-18 supplement adds citation locators and corroborating sources without changing verdicts.
 
-Under the default Balanced reading, 64 forecasts have passed their deadlines. Of those, 18 were on time, 11 were late, 20 were partial, and 15 were missed. The remaining 17 have upcoming deadlines (15) or are undated (2). Fully realized means on time plus late. Partial outcomes earn no fractional credit. These results describe the selected collection.
+Under the default Balanced reading, 65 forecasts have passed their deadlines, with 18 on time, 11 late, 21 partial and 15 missed. The remaining 16 have upcoming deadlines (14) or are undated (2). Fully realized means on time plus late. Partial outcomes earn no fractional credit. These results describe the selected collection.
 
-Literal, Balanced, and Charitable use the same 64 due records in v0.5. K036's deadline is December 31, 2026 in all three readings, so it is pending at the research cutoff. The Story uses the selected reading's eligible records and discards old Story `cohort` parameters. The methodology comparison uses the intersection of eligible records across all readings. Do not silently change denominators or replace original deadlines with later forecast versions.
+Literal, Balanced, and Charitable use the same 65 due records in v0.6. K036 counts as Partial across readings after the December 31, 2026 deadline. The Story uses the selected reading's eligible records and discards old Story `cohort` parameters. The methodology comparison uses the intersection of eligible records across all readings. Do not silently change denominators or replace original deadlines with later forecast versions.
 
 ## Where to work
 
@@ -54,11 +54,11 @@ The optional breakdown follows the year chart and defaults to prediction type. I
 
 Preserve the original CSV and workbook inputs, every versioned evidence package, and the release snapshots. Never edit them to introduce a new judgment. Generated data under `data/generated/` and public download copies are outputs of the importer, not editing surfaces.
 
-Add citation-only research as a new dated supplement following the existing validated schema. Record sources, locators, what the evidence supports, and check dates. For changed judgments or new predictions, introduce a versioned release, retain prior assessments, update the active-release importer deliberately, and add a dated changelog entry. The [v0.5 evidence package](../kurzweil_verification_v0_5_package/) is the research starting point.
+Add citation-only research as a new dated supplement following the existing validated schema. Record sources, locators, what the evidence supports, and check dates. For changed judgments or new predictions, introduce a versioned release, retain prior assessments, update the active-release importer deliberately, and add a dated changelog entry. The [v0.6 evidence package](../kurzweil_verification_v0_6_package/) is the research starting point.
 
 Preserve original IDs in the intake ledger and evidence links. A reconciliation can describe a split, related version, uncertain attribution, or duplicate. Exact dates, known-by dates and estimated eras remain distinct. The snapshot date is a research decision, never the build date.
 
-The 2026-12-12 [attribution supplement](../public/data/attribution-2026-12-12.json) accompanies the canonical data. `src/lib/attribution.ts` validates its entries. A checked excerpt preserves a particular phrase from the cited text and leaves the editorial paraphrase separate. Never infer a quotation from the summary of an interview. `scripts/build-v05.py` documents how the v0.5 release was derived from v0.4. Normal builds consume the checked-in package and verify its manifest.
+The 2026-12-12 [attribution supplement](../public/data/attribution-2026-12-12.json) accompanies the canonical data. `src/lib/attribution.ts` validates its entries. A checked excerpt preserves a particular phrase from the cited text and leaves the editorial paraphrase separate. Never infer a quotation from the summary of an interview. `python3 scripts/build-v06.py` reproduces the v0.6 package from v0.5 and the dated K036 editorial inputs. `npm run data:import` refreshes the browsing projections and downloads. Keep the full audit date, targeted IDs and update date in `data/config.json` aligned with the package. Normal builds consume the checked-in package and verify its manifest.
 
 ## Interaction contracts
 
@@ -74,6 +74,6 @@ The 2026-12-12 [attribution supplement](../public/data/attribution-2026-12-12.js
 
 `npm run check` validates research integrity, TypeScript and unit tests. After changes to behavior, run `npm run build` and `npm run test:browser`. For hosting changes, build `export:site` and run `test:export`. Screenshots, fixtures and build products stay in ignored `work/` or `out/`.
 
-For the original design rationale see the historical [publication review](PUBLICATION_REVIEW.md). The current findings and rationale are in the [v0.5 change log](CHANGELOG.md#evidence-v05--2026-12-12). The remaining work is research quality and coverage: independently collate original book passages, review ambiguous criteria, and build a bounded source population rather than adding only conspicuous hits or misses. Category samples are small and uneven. Do not turn the domain comparison into a claim about lifetime accuracy.
+For the original design rationale see the historical [publication review](PUBLICATION_REVIEW.md). The current findings and rationale are in the [v0.6 change log](CHANGELOG.md#evidence-v06--2027-01-02). The remaining work is research quality and coverage: independently collate original book passages, review ambiguous criteria, and build a bounded source population rather than adding only conspicuous hits or misses. Category samples are small and uneven. Do not turn the domain comparison into a claim about lifetime accuracy.
 
 Useful history: `74f77b5` is the initial Phase 1 site; `6f1108a` is the pre-v0.3 checkpoint; `2ed668e` is the refined Story; `2d83eec` adds the evidence panel. Later work is recorded in [CHANGELOG.md](CHANGELOG.md). Build outputs can be regenerated from source. Publishing is tracked separately in the personal-site repository.

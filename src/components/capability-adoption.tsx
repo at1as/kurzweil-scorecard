@@ -82,7 +82,7 @@ export function CapabilityAdoption({
         </h1>
         <p className="story-deck" aria-live="polite">
           Of the {collected} forecasts in this collection, {active.due} were due
-          by the review date. Under the {PUBLIC_READINGS[reading]} reading,{" "}
+          by the latest update. Under the {PUBLIC_READINGS[reading]} reading,{" "}
           {timing === "onTime" ? (
             <>
               <strong>{active.onTime} came true on time</strong> and{" "}

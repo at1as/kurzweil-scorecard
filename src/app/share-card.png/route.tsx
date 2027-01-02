@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { AS_OF, AS_OF_LABEL, predictions } from "@/lib/data";
+import { AS_OF, REVIEW_LABEL, predictions } from "@/lib/data";
 import { categoryResults } from "@/lib/publication";
 
 export const dynamic = "force-static";
@@ -126,7 +126,7 @@ export function GET() {
         }}
       >
         <span>{predictions.length} predictions · Balanced reading</span>
-        <span>Review: {AS_OF_LABEL}</span>
+        <span>{REVIEW_LABEL}</span>
       </div>
     </div>,
     { width: 1200, height: 630 },

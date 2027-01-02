@@ -52,10 +52,12 @@ const OUTCOME_NOTES: Record<
 export function StorySnapshot({
   summaries,
   upcomingCount,
+  upcomingRange,
   undatedCount,
 }: {
   summaries: Record<Reading, SnapshotCounts>;
   upcomingCount: number;
+  upcomingRange: string;
   undatedCount: number;
 }) {
   const { reading, timing, alternate, rows } = useStoryComparison();
@@ -122,8 +124,8 @@ export function StorySnapshot({
         })}
       </div>
       <p className="scope-caption">
-        {upcomingCount} upcoming predictions (2026–2045) and {undatedCount}{" "}
-        undated claims sit outside these counts.{" "}
+        {upcomingCount} upcoming predictions ({upcomingRange}) and{" "}
+        {undatedCount} undated claims sit outside these counts.{" "}
         <Link prefetch={false} href="/methodology/">
           How we score them →
         </Link>

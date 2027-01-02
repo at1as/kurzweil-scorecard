@@ -28,7 +28,7 @@ Open [the local public-path preview](http://127.0.0.1:3100/kurzweil-scorecard/).
 
 `config/public-site.json` defines the origin and repository path. Next links use the build-time base path. Use `sitePath` for native links, fetches and History API calls. The sitemap, canonical URLs, social images and analytics use the same configuration. If the repository is renamed, update this configuration and the links and redirects in the personal site.
 
-The export imports the preserved packages, validates checksums and the static inventory, and writes a SHA-256 manifest. Browser checks verify every listed file, evidence links, public downloads, sitemap and analytics. The artifact excludes the repository, dependency tree and private preview pages. Build time never changes the research cutoff.
+The export imports the preserved packages, validates checksums and the static inventory, and writes a SHA-256 manifest. Browser checks verify every listed file, evidence links, public downloads, sitemap and analytics. The artifact excludes the repository, dependency tree and private preview pages. The manifest separates the latest research snapshot from the full audit date and lists the updated IDs. Build time never changes these dates.
 
 ## Evidence and old links
 
@@ -74,8 +74,8 @@ the live property. Live GA reports can only be confirmed after deployment.
 ## Social share card
 
 `src/app/share-card.png/route.tsx` renders a 1200 × 630 PNG at build time using Next's
-ImageResponse. It uses the same field summaries, default interpretation and fixed
-research cutoff as the Story. No external image/font service is needed. Edit copy and
+ImageResponse. It uses the same field summaries, default interpretation and review
+dates as the Story. No external image/font service is needed. Edit copy and
 artwork here, then export again; the workflow generates the image during the build.
 `src/lib/site-meta.ts` supplies absolute Open Graph and X/Twitter image URLs on all
 public pages. The public build ID versions the image URL for crawler caches.

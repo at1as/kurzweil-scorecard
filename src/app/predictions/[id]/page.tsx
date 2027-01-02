@@ -6,7 +6,7 @@ import { InterpretationPanels } from "@/components/interpretation-panels";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Check, Minus, FileText } from "lucide-react";
-import { predictions, evidenceSources, AS_OF, AS_OF_LABEL } from "@/lib/data";
+import { predictions, evidenceSources, AS_OF, dateLabel } from "@/lib/data";
 import {
   EvidenceContext,
   LegacyRelations,
@@ -124,7 +124,7 @@ export default async function PredictionPage({
         <div className="detail-meta">
           <span className="micro-label">Balanced reading</span>
           <Badge verdict={status} disputed={p.assessment.disputed} />
-          <span>Research snapshot · {AS_OF_LABEL}</span>
+          <span>Reviewed · {dateLabel(release.assessment.as_of)}</span>
         </div>
       </div>
       <details className="editorial-disclosure detail-research-context">
@@ -236,7 +236,7 @@ export default async function PredictionPage({
                 <strong>{release.timing.kind.replaceAll("_", " ")}:</strong>{" "}
                 {release.timing.label ||
                   (p.assessment.atReview !== "FULL" && eligible
-                    ? `Overdue; not fully realized as of ${AS_OF}`
+                    ? `Full realization unestablished as of ${release.assessment.as_of}`
                     : "No first-achievement date established.")}
               </p>
             )}

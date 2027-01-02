@@ -28,8 +28,8 @@ describe("optional collection breakdown", () => {
         );
         expect(summary).toMatchObject({
           total: 81,
-          due: 64,
-          future: 15,
+          due: 65,
+          future: 14,
           undated: 2,
         });
         for (const key of ["total", "due", "future", "undated"] as const)
@@ -82,13 +82,13 @@ describe("optional collection breakdown", () => {
     const brain = predictions.find((p) => p.id === "K036")!.category;
     expect(reference.groups.find((g) => g.key === brain)).toMatchObject({
       total: 5,
-      due: 1,
-      future: 4,
+      due: 2,
+      future: 3,
     });
     expect(strict.groups.find((g) => g.key === brain)).toMatchObject({
       total: 5,
-      due: 1,
-      future: 4,
+      due: 2,
+      future: 3,
     });
   });
 });

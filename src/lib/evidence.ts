@@ -164,7 +164,7 @@ export function validateEvidenceRecord(p: Prediction, asOf: string) {
     for (const [mode, v] of Object.entries(r.interpretations)) {
       require(!v.eligible_for_deadline_metrics ||
         (v.deadline_year !== null &&
-          `${v.deadline_year}-12-31` < asOf &&
+          `${v.deadline_year}-12-31` < a.as_of &&
           !["NOT_DUE", "UNDATED"].includes(
             v.at_deadline,
           )), `${mode}: eligible deadline is not due`);

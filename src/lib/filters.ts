@@ -285,9 +285,6 @@ export function ledgerTiming(p: Prediction, asOf: string) {
 export function verdictQualifier(p: Prediction) {
   const assessment = p.release?.assessment;
   const qualifier = assessment?.verdict_qualifier;
-  // The archived v0.5 qualifier predates the corrected 2026 deadline.
-  if (qualifier === "REFERENCE_DATE_2025" && p.deadline.year !== 2025)
-    return "";
   if (qualifier) return qualifier;
   if (p.id === "K033" && !p.release?.timing && assessment?.drift_range_years)
     return "Hardware proxy; approximately 3–4 years; excluded from default statistics";

@@ -333,11 +333,13 @@ export const reconciliationSchema = z
   })
   .strict();
 
-export const RELEASE_VERSIONS = ["0.3", "0.4", "0.5"] as const;
+export const RELEASE_VERSIONS = ["0.3", "0.4", "0.5", "0.6"] as const;
 export const canonicalReleaseSchema = z
   .object({
     schema_version: z.enum(RELEASE_VERSIONS),
     as_of: date,
+    full_audit_as_of: date.optional(),
+    updated_ids: z.array(text).optional(),
     records_count: z.number().int(),
     supersedes: text,
     research_method: text,

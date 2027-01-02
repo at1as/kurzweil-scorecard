@@ -133,7 +133,11 @@ export function validateBundle(
     throw Error("Missing scripts or styles");
   return files;
 }
-export function createManifest(root: string, basePath: string, asOf: string) {
+export function createManifest(
+  root: string,
+  basePath: string,
+  review: { asOf: string; fullAuditAsOf: string; updatedIds: string[] },
+) {
   const files = Object.fromEntries(
     filesIn(root)
       .filter((f) => f !== MANIFEST)
@@ -146,7 +150,9 @@ export function createManifest(root: string, basePath: string, asOf: string) {
         owner: OWNER,
         version: 1,
         basePath: validateBasePath(basePath),
-        researchSnapshot: asOf,
+        researchSnapshot: review.asOf,
+        fullAuditAsOf: review.fullAuditAsOf,
+        updatedIds: review.updatedIds,
         files,
       },
       null,

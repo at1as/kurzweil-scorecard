@@ -1,5 +1,18 @@
 # Dataset and site history
 
+## Evidence v0.6 — 2027-01-02
+
+**K036 moved from Pending to Partial in all three readings.** The last full audit was **October 15, 2026**. The **January 2, 2027** update covers K036 alone. The other 80 canonical records are unchanged. The [decision log](../kurzweil_verification_v0_6_package/changes.v0.6.csv) compares each verdict with [v0.5](../kurzweil_verification_v0_5_package/).
+
+[Kurzweil’s 2005 dialogue](https://www.writingsbyraykurzweil.com/so-what-is-the-singularity) sets a mid-2020s window in question 7. Question 8 links effective models to understanding the brain’s methods. We retained the editorial endpoint of December 31, 2026 and the existing criteria. Even the Charitable reading requires integrated function across all major regions. The Literal reading also asks how those regions work together in cognition.
+
+- [Lu et al.](https://doi.org/10.1038/s43588-024-00731-3), December 19, 2024, [pp. 892–894, Fig. 2 and Discussion](https://www.oxcns.org/papers/691%20Lu%20et%20al%202024%20Simulation%20and%20assimilation%20of%20the%20digital%20human%20brain.pdf). The researchers fitted 200 million neurons to resting-state fMRI signals. They sampled the larger network of 86 billion neurons and 47.8 trillion synapses using the same structure and fitted parameter distributions. Predicting some variation in one participant’s picture ratings over 30 trials demonstrates limited function. A fit to brain scans gives little independent evidence about the full range of regional functions.
+- [Feng et al., CerebroSim](https://arxiv.org/html/2609.27482v1), September 23, 2026 preprint, abstract and §V-B, Fig. 7. The simulation reached 86 billion neurons and 100 trillion synapses. It used imaging to estimate connectivity, simplified spiking neurons and fixed sampled weights without synaptic plasticity. Its comparison of firing patterns covered four voxels in somatosensory cortex.
+
+These functional results justify Partial. Neither study demonstrates the required breadth of integrated function. The active assessment drops the obsolete `REFERENCE_DATE_2025` qualifier. History retains the original values. EXE-019 and EXE-026 reflect the linked outcome and stay outside scoring.
+
+All three readings now share 65 due IDs. Balanced has 18 on time, 11 late, 21 partial and 15 missed, yielding 18/65 (27.7%) on time and 29/65 (44.6%) including late. Capability has 23 due records and adoption has 34. Of 81 records, 14 are upcoming and two undated.
+
 ## Evidence v0.5 — 2026-12-12
 
 Outcomes remain fixed at October 15, 2026. The rereading covers the same 81 forecasts and 64 due IDs. See the [decision log](../kurzweil_verification_v0_5_package/changes.v0.5.csv) for the old and new verdicts under all three readings and the evidence limits for individual decisions. The [complete v0.4 release](../kurzweil_verification_v0_4_package/) remains available.

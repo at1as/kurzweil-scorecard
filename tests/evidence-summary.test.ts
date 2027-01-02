@@ -108,16 +108,32 @@ describe("evidence panel summaries", () => {
     expect(ids("K048", "reference")).toContain("N71");
     expect(ids("K048", "broader")).not.toContain("N71");
   });
-  it("keeps K036 unified as pending across readings and original intake exclusions visible", () => {
+  it("keeps K036 unified as partial across readings and original intake exclusions visible", () => {
     const brain = evidenceSummary(
       allRecords.find((p) => p.id === "K036")!,
       AS_OF,
     );
+    expect(brain.asOf).toBe("2027-01-02");
+    expect(
+      evidenceSummary(
+        allRecords.find((p) => p.id === "K001")!,
+        AS_OF,
+      ).asOf,
+    ).toBe("2026-10-15");
     for (const mode of READINGS) {
+      expect(brain.views[mode].evidence.map((e) => e.sourceId)).toEqual([
+        "N15",
+        "N16",
+        "N48",
+        "E27",
+        "E28",
+      ]);
       expect(brain.views[mode]).toMatchObject({
         deadline: 2026,
-        eligible: false,
-        verdict: "PENDING",
+        eligible: true,
+        verdict: "PARTIAL",
+        atDeadline: "PARTLY_FULFILLED",
+        atReview: "PARTLY_FULFILLED",
       });
     }
     const intake = evidenceSummary(

@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   AS_OF,
   AS_OF_LABEL,
+  AUDIT_LABEL,
   predictions,
   originalIntake,
   release,
@@ -131,7 +132,9 @@ export default function Methodology() {
             </div>
             <p>
               Every record tracks both the outcome at its original deadline and
-              its status as of {AS_OF_LABEL}.
+              its status when we last reviewed it. We audited the collection on{" "}
+              {AUDIT_LABEL}. On {AS_OF_LABEL}, we reassessed only{" "}
+              <EvidenceLink predictionId="K036">K036</EvidenceLink>.
             </p>
             <details className="editorial-disclosure">
               <summary>Unreviewed, unscorable, and excluded records</summary>
@@ -172,10 +175,14 @@ export default function Methodology() {
             <p>
               “Documented by 2008” means our earliest cited evidence dates to
               2008, not that 2008 was necessarily the first year it happened.
-              Whole-year deadlines close on December 31; at our {AS_OF_LABEL}{" "}
-              cutoff, 2026 deadlines remain open. Approximate windows such as
-              “mid-2020s” or “early 2030s” close at the end of the window (2026
-              and 2033).
+              Whole-year deadlines close on December 31. We use the end of
+              approximate windows such as “mid-2020s” (2026) and “early 2030s”
+              (2033). For{" "}
+              <EvidenceLink predictionId="K036">brain modeling</EvidenceLink>,
+              that put the deadline on December 31, 2026. Simulations reproduced
+              some brain activity, but the studies did not establish how all
+              major regions work together. All three readings count it as
+              Partial.
             </p>
           </section>
           <section id="counting">

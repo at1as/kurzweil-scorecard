@@ -4,7 +4,7 @@ import type { UpcomingBet } from "@/lib/ledger-data";
 import { EvidenceLink } from "./evidence-panel";
 import { Eyebrow } from "./ui";
 
-const FEATURED_IDS = ["K036", "K021", "K045", "K042", "K024", "K022"];
+const FEATURED_IDS = ["K021", "K045", "K023", "K042", "K024", "K022"];
 
 function progressLabel(progress: UpcomingBet["progress"]) {
   if (progress === "PARTLY_FULFILLED") return "Partial progress";
@@ -32,7 +32,13 @@ function BetRow({ bet }: { bet: UpcomingBet }) {
   );
 }
 
-export function WhatsAhead({ bets }: { bets: UpcomingBet[] }) {
+export function WhatsAhead({
+  bets,
+  upcomingRange,
+}: {
+  bets: UpcomingBet[];
+  upcomingRange: string;
+}) {
   const featured = FEATURED_IDS.map((id) =>
     bets.find((b) => b.id === id)!,
   ).filter(Boolean);
@@ -46,7 +52,7 @@ export function WhatsAhead({ bets }: { bets: UpcomingBet[] }) {
       aria-labelledby="ahead-heading"
     >
       <div className="story-section-heading">
-        <Eyebrow>STILL OPEN · 2026–2045</Eyebrow>
+        <Eyebrow>STILL OPEN · {upcomingRange}</Eyebrow>
         <h2 id="ahead-heading">What’s still ahead</h2>
         <p>
           {bets.length} predictions haven’t reached their deadlines

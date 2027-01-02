@@ -105,7 +105,7 @@ describe("publication charts", () => {
     ] as const) {
       const rows = predictions.map((r) => selectReading(r, reading));
       for (const [type, n, [onTime, realized]] of [
-        ["CAPABILITY", 22, capability],
+        ["CAPABILITY", 23, capability],
         ["ADOPTION", 34, adoption],
       ] as const) {
         const totals = summarize(
@@ -206,6 +206,7 @@ describe("target-year comparison", () => {
       [2009, 38],
       [2010, 3],
       [2019, 22],
+      [2026, 1],
     ]);
     expect(targetYearResults([])).toEqual([]);
   });

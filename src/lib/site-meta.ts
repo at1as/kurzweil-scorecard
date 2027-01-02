@@ -52,7 +52,7 @@ export function structuredData(
   path: string,
   name: string,
   description = SITE_DESCRIPTION,
-  dateModified = "2026-10-15",
+  dateModified = config.asOf,
 ) {
   const baseUrl = `${deployment.origin}${deployment.basePath}/`;
   const pageUrl = `${deployment.origin}${deployment.basePath}${path}`;
