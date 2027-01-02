@@ -61,7 +61,7 @@ export function evidenceSummary(p: Prediction, asOf: string) {
     id: p.id,
     claim: claim(p),
     category: p.category,
-    asOf,
+    asOf: p.assessment.lastReviewedAt ?? p.reconciliation?.as_of ?? asOf,
     attribution: p.release ? attributionFor(p.id) : undefined,
     forecastYear: p.release?.publication.forecast_year,
     revisions: p.release?.revision_history?.map((h) => ({

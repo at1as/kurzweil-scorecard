@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 import { parse } from "csv-parse/sync";
-import release from "../../kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json";
+import release from "../../kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json";
 
 test("overview distinguishes collection from scoring and links charts to records", async ({
   page,
@@ -13,11 +13,16 @@ test("overview distinguishes collection from scoring and links charts to records
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Ray Kurzweil",
   );
+  await expect(
+    page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "GitHub repository" }),
+  ).toHaveAttribute("href", "https://github.com/at1as/kurzweil-scorecard");
   await expect(page.locator(".story-deck")).toContainText("81");
   await expect(page.locator(".story-thesis")).toContainText(
     "fewer than half met their deadlines",
   );
-  await expect(page.locator("#state")).toContainText("64");
+  await expect(page.locator("#state")).toContainText("65");
   await expect(
     page.locator(".outcome-summary .summary-correct .summary-count strong"),
   ).toHaveText("18");
@@ -25,7 +30,7 @@ test("overview distinguishes collection from scoring and links charts to records
     page.locator(".outcome-summary .summary-late .summary-count strong"),
   ).toHaveText("11");
   await expect(page.locator(".scope-caption")).toContainText(
-    "15 upcoming predictions (2026–2045) and 2 undated claims",
+    "14 upcoming predictions (2028–2045) and 2 undated claims",
   );
   // Synced top tier switcher updates headline cards and Capability vs. Adoption split.
   const chart = page.locator("#capability-vs-adoption");
@@ -33,7 +38,7 @@ test("overview distinguishes collection from scoring and links charts to records
   await expect(
     chart.getByRole("button", { name: "On time", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(activeRates).toHaveText(["50%", "12%"]);
+  await expect(activeRates).toHaveText(["48%", "12%"]);
   await page
     .locator("#state .tier-segmented")
     .getByRole("button", { name: "Literal", exact: true })
@@ -44,14 +49,14 @@ test("overview distinguishes collection from scoring and links charts to records
   await expect(
     page.locator(".outcome-summary .summary-missed .summary-count strong"),
   ).toHaveText("22");
-  await expect(activeRates).toHaveText(["14%", "9%"]);
+  await expect(activeRates).toHaveText(["13%", "9%"]);
   await chart.getByRole("button", { name: "On time + late" }).click();
-  await expect(activeRates).toHaveText(["32%", "9%"]);
+  await expect(activeRates).toHaveText(["30%", "9%"]);
   await page
     .locator("#state .tier-segmented")
     .getByRole("button", { name: "Balanced", exact: true })
     .click();
-  await expect(activeRates).toHaveText(["73%", "26%"]);
+  await expect(activeRates).toHaveText(["70%", "26%"]);
   await expect(page.locator(".category-rows > li")).toHaveCount(11);
   const hardware = page.locator(".category-result").filter({
     has: page.getByRole("button", {
@@ -66,11 +71,12 @@ test("overview distinguishes collection from scoring and links charts to records
   await expect(
     page.locator(".category-result.no-due .category-primary"),
   ).toHaveCount(0);
-  // What's still ahead highlights 6 signature bets and expands to all 15.
+  // What's still ahead highlights 6 signature bets and expands to all 14.
   const upcoming = page.locator("#whats-ahead .ahead-row:visible");
   await expect(upcoming).toHaveCount(6);
   await page.locator("#whats-ahead details summary").click();
-  await expect(upcoming).toHaveCount(15);
+  await expect(upcoming).toHaveCount(14);
+  await expect(upcoming.filter({ hasText: "K036" })).toHaveCount(0);
   await page
     .locator(".category-name")
     .filter({ hasText: "AI & software" })
@@ -122,9 +128,9 @@ test("timing stays in sync across the comparison, outcomes and fields without ch
   }
 
   await expectTiming(onTime);
-  await expect(rates).toHaveText(["50%", "12%"]);
+  await expect(rates).toHaveText(["48%", "12%"]);
   await expect(headline).toHaveText("28% on time");
-  await expect(cards).toHaveText(["18", "11", "20", "15"]);
+  await expect(cards).toHaveText(["18", "11", "21", "15"]);
   await expect(hardware.locator(".category-primary")).toContainText("20.0%");
   await expect(hardware.locator(".category-ratio small")).toContainText(
     "60.0%",
@@ -133,9 +139,9 @@ test("timing stays in sync across the comparison, outcomes and fields without ch
   await fields.getByRole("button", { name: withLate, exact: true }).click();
   await expect(page).toHaveURL("/?timing=realized");
   await expectTiming(withLate);
-  await expect(rates).toHaveText(["73%", "26%"]);
+  await expect(rates).toHaveText(["70%", "26%"]);
   await expect(headline).toHaveText("45% on time + late");
-  await expect(cards).toHaveText(["18", "11", "20", "15"]);
+  await expect(cards).toHaveText(["18", "11", "21", "15"]);
   await expect(hardware.locator(".category-primary")).toContainText("60.0%");
   await expect(hardware.locator(".category-ratio small")).toContainText(
     "20.0%",
@@ -149,18 +155,18 @@ test("timing stays in sync across the comparison, outcomes and fields without ch
   );
   await page.reload();
   await expectTiming(withLate);
-  await expect(rates).toHaveText(["32%", "9%"]);
-  await expect(cards).toHaveText(["7", "6", "29", "22"]);
+  await expect(rates).toHaveText(["30%", "9%"]);
+  await expect(cards).toHaveText(["7", "6", "30", "22"]);
 
   await snapshot.getByRole("button", { name: onTime, exact: true }).click();
   await expect(page).toHaveURL("/?reading=strict");
   await expectTiming(onTime);
-  await expect(rates).toHaveText(["14%", "9%"]);
-  await expect(cards).toHaveText(["7", "6", "29", "22"]);
+  await expect(rates).toHaveText(["13%", "9%"]);
+  await expect(cards).toHaveText(["7", "6", "30", "22"]);
 
   await chart.getByRole("button", { name: withLate, exact: true }).click();
   await expectTiming(withLate);
-  await expect(rates).toHaveText(["32%", "9%"]);
+  await expect(rates).toHaveText(["30%", "9%"]);
 });
 
 test("timing controls, outcome counts and field rows fit narrow screens", async ({
@@ -420,27 +426,27 @@ test("breakdown counts and ledger links follow the shared interpretation", async
   const section = page.locator("#more-breakdowns");
   await section.locator("summary").click();
   await expect(section.locator(".analysis-controls")).toContainText(
-    "64 with deadlines passed · Balanced",
+    "65 with deadlines passed · Balanced",
   );
   await section.getByLabel("Group by").selectOption("category");
   const neuroscience = section
     .locator("tbody tr")
     .filter({ hasText: "Neuroscience & human augmentation" });
   await expect(
-    neuroscience.getByRole("link", { name: /1 due prediction/ }),
+    neuroscience.getByRole("link", { name: /2 due predictions/ }),
   ).toBeVisible();
   await page
     .getByRole("group", { name: "Target-year interpretation", exact: true })
     .getByRole("button", { name: "Literal", exact: true })
     .click();
   await expect(section.locator(".analysis-controls")).toContainText(
-    "64 with deadlines passed · Literal",
+    "65 with deadlines passed · Literal",
   );
   await expect(
-    neuroscience.getByRole("link", { name: /1 due prediction/ }),
+    neuroscience.getByRole("link", { name: /2 due predictions/ }),
   ).toBeVisible();
   await expect(
-    neuroscience.getByRole("link", { name: "4 future", exact: true }),
+    neuroscience.getByRole("link", { name: "3 future", exact: true }),
   ).toHaveAttribute("href", /reading=strict.*view=future/);
   for (const href of await section
     .locator("a")
@@ -449,12 +455,15 @@ test("breakdown counts and ledger links follow the shared interpretation", async
       "strict",
     );
   }
-  await neuroscience.getByRole("link", { name: /1 due prediction/ }).click();
+  await neuroscience.getByRole("link", { name: /2 due predictions/ }).click();
   await expect(page).toHaveURL(/reading=strict/);
   await expect(page.locator(".results-toolbar")).toContainText(
-    "1 of 81 records",
+    "2 of 81 records",
   );
-  await expect(page.locator(".prediction-cell")).toContainText("K073");
+  await expect(page.locator(".scorecard-table tbody .row-id")).toHaveText([
+    "K073",
+    "K036",
+  ]);
   await page.goBack();
   await expect(
     page
@@ -465,14 +474,14 @@ test("breakdown counts and ledger links follow the shared interpretation", async
   await section.locator("summary").click();
   await expect(section.getByLabel("Group by")).toHaveValue("type");
   await expect(section.locator(".analysis-controls")).toContainText(
-    "64 with deadlines passed",
+    "65 with deadlines passed",
   );
   await page
     .getByRole("group", { name: "Interpretation", exact: true })
     .getByRole("button", { name: "Charitable", exact: true })
     .click();
   await expect(section.locator(".analysis-controls")).toContainText(
-    "64 with deadlines passed · Charitable",
+    "65 with deadlines passed · Charitable",
   );
 });
 
@@ -673,11 +682,64 @@ test("desktop and mobile layouts stay in the viewport", async ({ page }) => {
   });
 });
 
+test("the 2026 column opens the reassessed K036 and documents its audit scope", async ({
+  page,
+}) => {
+  await page.goto("/#by-target-year");
+  const chart = page.locator("#by-target-year");
+  await chart
+    .getByRole("button", { name: /^2026: 1 prediction;.*1 partial/ })
+    .click();
+  await chart.getByRole("link", { name: /K036/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".evidence-snapshot")).toHaveText(
+    "Reviewed through 2027-01-02",
+  );
+  for (const reading of ["strict", "broader", "reference"]) {
+    await dialog.getByLabel("Evidence interpretation").selectOption(reading);
+    await expect(dialog.locator(".badge")).toHaveText("Partial");
+    await expect(dialog.locator(".evidence-facts dd")).toHaveText([
+      "2026",
+      "Partly fulfilled",
+      "Partly fulfilled",
+    ]);
+    await expect(
+      dialog.getByRole("link", { name: /Lu et al/ }),
+    ).toHaveAttribute("href", "https://doi.org/10.1038/s43588-024-00731-3");
+    await expect(
+      dialog.getByRole("link", { name: /Feng et al/ }),
+    ).toHaveAttribute("href", "https://arxiv.org/html/2609.27482v1");
+  }
+  await dialog.getByText("Assessment history").click();
+  await expect(dialog.getByText("v0.5 · pending")).toBeVisible();
+  await page.goto("/methodology/");
+  await expect(page.locator("#status")).toContainText("October 15, 2026");
+  await expect(page.locator("#status")).toContainText("January 2, 2027");
+  await expect(page.locator(".formula-box strong")).toHaveText([
+    "18 / 65 = 27.7%",
+    "29 / 65 = 44.6%",
+  ]);
+  await page.goto("/sources/");
+  await expect(
+    page.getByRole("link", { name: "Assessments · v0.6" }),
+  ).toHaveAttribute(
+    "href",
+    "/data/releases/v0.6/predictions.canonical.v0.6.json",
+  );
+  await page.getByText("Earlier releases · v0.1–v0.5").click();
+  await expect(
+    page.getByRole("link", { name: "Assessments · v0.5" }),
+  ).toBeVisible();
+});
+
 test("reading controls preserve boundary dates, expose scope changes and drill down by exact cohort", async ({
   page,
 }) => {
   await page.goto("/predictions/?q=K036");
   await expect(page.locator(".results-toolbar strong")).toHaveText("1");
+  await expect(page.locator(".results-toolbar")).toContainText(
+    "Dataset updated 2027-01-02",
+  );
   await expect(page.locator(".scorecard-table tbody .row-id")).toHaveText(
     "K036",
   );
@@ -687,7 +749,7 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
     .click();
   await expect(page).toHaveURL(/reading=strict/);
   await expect(page.locator(".scorecard-table tbody")).toContainText("2026");
-  await expect(page.locator(".scorecard-table tbody")).toContainText("Pending");
+  await expect(page.locator(".scorecard-table tbody")).toContainText("Partial");
   await page.getByRole("button", { name: "Show research columns" }).click();
   await expect(page.locator(".scorecard-table thead")).toContainText(
     "At original deadline",
@@ -708,7 +770,9 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".interpretation-panel h3")).toHaveText("Literal");
   await expect(page.locator(".interpretation-panel")).toContainText("2026");
-  await expect(page.locator(".interpretations")).toContainText("NOT DUE");
+  await expect(page.locator(".interpretations")).toContainText(
+    "PARTLY FULFILLED",
+  );
   await page.goto("/predictions/K004/");
   await page.getByRole("button", { name: "Charitable", exact: true }).click();
   await expect(page.locator(".interpretations")).toContainText(
@@ -733,8 +797,8 @@ test("reading controls preserve boundary dates, expose scope changes and drill d
     .click();
   const modeRows = page.locator(".mode-comparison tbody tr");
   await expect(modeRows).toHaveCount(3);
-  await modeRows.nth(0).getByRole("link", { name: "64", exact: true }).click();
-  await expect(page.locator(".results-toolbar")).toContainText("64 of 81");
+  await modeRows.nth(0).getByRole("link", { name: "65", exact: true }).click();
+  await expect(page.locator(".results-toolbar")).toContainText("65 of 81");
   await expect(
     page
       .getByRole("group", { name: "Interpretation", exact: true })
@@ -751,7 +815,7 @@ test("canonical record URLs survive and legacy leads remain in JSON summaries wi
     );
   const reconciliation = await (
     await page.request.get(
-      "/data/releases/v0.5/legacy-reconciliation.v0.5.json",
+      "/data/releases/v0.6/legacy-reconciliation.v0.6.json",
     )
   ).json();
   for (const m of reconciliation.mapping) {
@@ -765,7 +829,7 @@ test("canonical record URLs survive and legacy leads remain in JSON summaries wi
     ).toBe(404);
   }
   const metrics = await (await page.request.get("/data/metrics.json")).json();
-  expect(metrics.views.reference.eligible).toBe(64);
+  expect(metrics.views.reference.eligible).toBe(65);
   expect(metrics.views.reference.onTime).toBe(18);
   expect(metrics.views.reference.realized).toBe(29);
   expect(metrics.views.strict.drifts).toEqual([{ id: "K033", years: 4 }]);
@@ -814,17 +878,17 @@ test("category interpretations use their eligible records and preserve reading o
     page.getByText("Which predictions are counted?", { exact: true }),
   ).toHaveCount(0);
   const chart = page.locator(".domain-explorer");
-  await expect(chart.locator("a.forecast-dot")).toHaveCount(64);
+  await expect(chart.locator("a.forecast-dot")).toHaveCount(65);
   await page
     .getByRole("group", { name: "Interpretation", exact: true })
     .getByRole("button", { name: "Literal", exact: true })
     .click();
-  await expect(chart.locator("a.forecast-dot")).toHaveCount(64);
+  await expect(chart.locator("a.forecast-dot")).toHaveCount(65);
   await page
     .getByRole("group", { name: "Interpretation", exact: true })
     .getByRole("button", { name: "Charitable", exact: true })
     .click();
-  await expect(chart.locator("a.forecast-dot")).toHaveCount(64);
+  await expect(chart.locator("a.forecast-dot")).toHaveCount(65);
   await expect(page.locator("#state small[data-example]")).toHaveCount(4);
   await expect(chart.locator("a.forecast-dot.dot-correct")).toHaveCount(27);
   await page.reload();
@@ -833,7 +897,7 @@ test("category interpretations use their eligible records and preserve reading o
       .getByRole("group", { name: "Interpretation", exact: true })
       .getByRole("button", { name: "Charitable", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(chart.locator("a.forecast-dot")).toHaveCount(64);
+  await expect(chart.locator("a.forecast-dot")).toHaveCount(65);
   await chart.getByRole("link", { name: /K004:/ }).click();
   await expect(page).toHaveURL(/evidence=K004&evidenceReading=broader/);
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -921,17 +985,17 @@ test("old category links preserve interpretation and discard the retired cohort 
       .getByRole("group", { name: "Interpretation", exact: true })
       .getByRole("button", { name: "Literal", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("a.forecast-dot")).toHaveCount(64);
+  await expect(page.locator("a.forecast-dot")).toHaveCount(65);
   await page
     .getByRole("button", {
       name: "Neuroscience & human augmentation predictions",
     })
     .click();
-  const excluded = page
+  const brain = page
     .locator(".category-expanded:visible tr")
     .filter({ hasText: "K036" });
-  await expect(excluded).toContainText("2026");
-  await expect(excluded).toContainText("Not counted");
+  await expect(brain).toContainText("2026");
+  await expect(brain).toContainText("Partial");
 });
 
 test("story evidence stays in place and restores focus, expansion, scroll, and history", async ({
@@ -1135,8 +1199,8 @@ test("target-year columns share the comparison population and keep evidence in p
 }) => {
   await page.goto("/#by-target-year");
   const chart = page.locator("#by-target-year");
-  await expect(chart).toContainText("60 of these 64 forecasts");
-  await expect(chart.locator(".time-year")).toHaveCount(4);
+  await expect(chart).toContainText("60 of these 65 forecasts");
+  await expect(chart.locator(".time-year")).toHaveCount(5);
   const year = chart.getByRole("button", { name: /^2009: 38 predictions;/ });
   await year.click();
   await expect(year).toHaveAttribute("aria-expanded", "true");
@@ -1173,8 +1237,8 @@ test("target-year columns share the comparison population and keep evidence in p
       .getByRole("group", { name: "Interpretation", exact: true })
       .getByRole("button", { name: "Literal", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(chart.locator(".time-year")).toHaveCount(4);
-  await expect(chart).toContainText("60 of these 64 forecasts");
+  await expect(chart.locator(".time-year")).toHaveCount(5);
+  await expect(chart).toContainText("60 of these 65 forecasts");
   await expect(
     chart.getByRole("button", { name: /^1998: 1 prediction;/ }),
   ).toBeVisible();
@@ -1193,8 +1257,8 @@ test("target-year columns share the comparison population and keep evidence in p
       .getByRole("group", { name: "Target-year interpretation", exact: true })
       .getByRole("button", { name: "Charitable", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(chart.locator(".time-year")).toHaveCount(4);
-  await expect(chart).toContainText("64 predictions with deadlines passed");
+  await expect(chart.locator(".time-year")).toHaveCount(5);
+  await expect(chart).toContainText("65 predictions with deadlines passed");
 });
 
 test("target-year visualization is readable and accessible on desktop and mobile", async ({

@@ -1,4 +1,4 @@
-import { AS_OF, AS_OF_LABEL, predictions } from "@/lib/data";
+import { AS_OF, REVIEW_LABEL, predictions } from "@/lib/data";
 import { claim, LABELS } from "@/lib/model";
 import { evidenceSummary } from "@/lib/evidence-summary";
 import { EvidenceLink } from "./evidence-panel";
@@ -10,8 +10,8 @@ export function ForecastIndex() {
       <summary>Read all {predictions.length} forecasts with sources</summary>
       <p>
         This text index includes every curated forecast, regardless of the
-        filters above. It gives our Balanced reasoning through {AS_OF_LABEL}.
-        Only forecasts whose deadlines have passed contribute to the rates.
+        filters above. It shows our Balanced reading. {REVIEW_LABEL}. Only
+        forecasts whose deadlines have passed contribute to the rates.
       </p>
       {predictions.map((p) => {
         const { views, attribution } = evidenceSummary(p, AS_OF);

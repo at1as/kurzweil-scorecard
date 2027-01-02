@@ -524,7 +524,7 @@ export function Scorecard({
       <div className="results-toolbar">
         <p role="status" aria-live="polite">
           <strong>{filtered.length}</strong> of {population.length} records
-          <span> · Reviewed {asOf}</span>
+          <span> · Dataset updated {asOf}</span>
         </p>
         <div>
           <span className="copy-status" aria-live="polite">

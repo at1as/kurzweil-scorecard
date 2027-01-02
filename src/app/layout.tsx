@@ -6,7 +6,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { EvidenceProvider } from "@/components/evidence-panel";
 import { AuthorBlogLink, Navigation } from "@/components/navigation";
-import { AS_OF_LABEL, datasetVersion, predictions } from "@/lib/data";
+import { REVIEW_LABEL, datasetVersion, predictions } from "@/lib/data";
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
@@ -51,7 +51,7 @@ export default function RootLayout({
                 Independent, AI-assisted analysis. Not affiliated with Ray
                 Kurzweil.
                 <br />
-                Reviewed through {AS_OF_LABEL} · Dataset v{datasetVersion}
+                {REVIEW_LABEL} · Dataset v{datasetVersion}
               </p>
             </div>
             <div className="footer-links">
@@ -59,6 +59,12 @@ export default function RootLayout({
               <Link href="/sources/">Sources & downloads</Link>
               <a href={sitePath("/data/predictions.json")} download>
                 Download JSON ↗
+              </a>
+              <a
+                href="https://github.com/at1as/kurzweil-scorecard"
+                aria-label="GitHub repository"
+              >
+                GitHub ↗
               </a>
             </div>
             <div className="footer-author">

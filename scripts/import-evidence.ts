@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { fullAuditAsOf, updatedIds } from "../data/config.json";
 import { attributionFor, attributionInfo } from "../src/lib/attribution";
 import { applyCitationSupplement } from "../src/lib/research-supplement";
 import { isDeepStrictEqual } from "node:util";
@@ -28,6 +29,8 @@ export function publicMetrics(
     );
   return {
     asOf,
+    fullAuditAsOf,
+    updatedIds,
     release,
     scope:
       "Selected forecasts only. Intake records and alternative comparisons are excluded.",
@@ -103,6 +106,8 @@ export function importEvidence(
     JSON.stringify(
       {
         asOf,
+        fullAuditAsOf,
+        updatedIds,
         release: release.schema_version,
         researchSupplement: {
           id: supplement.id,

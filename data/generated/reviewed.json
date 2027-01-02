@@ -354,13 +354,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. IBM documents Deep Blue’s 1997 match win, before both candidate deadlines. The outcome remains a full success. Resolving the edition changes only whether it was one or three years early. The archived chapter gives a broader end-of-century window than the retrospective’s 1998 estimate."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. IBM documents Deep Blue’s 1997 match win, before both candidate deadlines. The outcome remains a full success. Resolving the edition changes only whether it was one or three years early. The archived chapter gives a broader end-of-century window than the retrospective’s 1998 estimate."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -752,7 +752,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. The 2008 MacBook Air was three pounds and at most 0.76 inches thick; earlier PowerBooks provide a concrete size/weight comparator. Commercial thin laptops substantiate the direction and magnitude. A single earliest breakthrough year is unnecessary."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. The 2008 MacBook Air was three pounds and at most 0.76 inches thick; earlier PowerBooks provide a concrete size/weight comparator. Commercial thin laptops substantiate the direction and magnitude. A single earliest breakthrough year is unnecessary."
         },
         {
           "date": "2026-10-18",
@@ -761,8 +761,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -1147,13 +1147,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Wearable and embedded devices existed, but the 2009 common-use threshold was only partly reached. By the June 2019 US survey, 21% regularly wore a smartwatch or fitness tracker. That is common, not universal; it supports a late wearable-form-factor success."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Wearable and embedded devices existed, but the 2009 common-use threshold was only partly reached. By the June 2019 US survey, 21% regularly wore a smartwatch or fitness tracker. That is common, not universal; it supports a late wearable-form-factor success."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -1550,13 +1550,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Contemporary device-ownership surveys show a handful of gadgets, not typical twelve-node body networks. Phones, watches and earbuds create useful small networks, but not typical twelve-device ensembles. This is a medium-confidence prevalence judgment, not a claim that no enthusiast has twelve devices."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Contemporary device-ownership surveys show a handful of gadgets, not typical twelve-node body networks. Phones, watches and earbuds create useful small networks, but not typical twelve-device ensembles. This is a medium-confidence prevalence judgment, not a claim that no enthusiast has twelve devices."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -1968,7 +1968,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Flash storage was available by 2009, but the iPhone 3G and 3GS still contained vibration motors. The iPhone 16 Pro also used a moving actuator. The storage component was achieved while these representative devices retained moving internals."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Flash storage was available by 2009, but the iPhone 3G and 3GS still contained vibration motors. The iPhone 16 Pro also used a moving actuator. The storage component was achieved while these representative devices retained moving internals."
         },
         {
           "date": "2026-10-18",
@@ -1977,8 +1977,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -2369,7 +2369,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Touchscreen portables were real by 2009, but widespread keyboard-equipped phones and notebooks make full majority fulfillment unpersuasive then. By the mid-2010s, touch-first smartphones dominated portable computing unit volumes. Gartner’s 2013 smartphone/platform mix supports the transition; the exact crossover is not established."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Touchscreen portables were real by 2009, but widespread keyboard-equipped phones and notebooks make full majority fulfillment unpersuasive then. By the mid-2010s, touch-first smartphones dominated portable computing unit volumes. Gartner’s 2013 smartphone/platform mix supports the transition; the exact crossover is not established."
         },
         {
           "date": "2026-10-18",
@@ -2378,8 +2378,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -2779,7 +2779,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Home/network storage and office servers existed, but home servers were not the typical personal-computing model. Large digital collections and server-backed access are ordinary, but cloud hosting displaced much of the predicted home-server architecture."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Home/network storage and office servers existed, but home servers were not the typical personal-computing model. Large digital collections and server-backed access are ordinary, but cloud hosting displaced much of the predicted home-server architecture."
         },
         {
           "date": "2026-10-18",
@@ -2788,8 +2788,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -3230,7 +3230,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Kindle, iTunes and the App Store supplied the listed media/software functions before the deadline. Continued paper-book or disc sales do not refute routine file distribution; the claim does not require every purchase to be digital. Apple reported two billion app downloads by September 2009. That supports actual distribution in one category. Usage across all four media and the share delivered wirelessly remain open."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Kindle, iTunes and the App Store supplied the listed media/software functions before the deadline. Continued paper-book or disc sales do not refute routine file distribution; the claim does not require every purchase to be digital. Apple reported two billion app downloads by September 2009. That supports actual distribution in one category. Usage across all four media and the share delivered wirelessly remain open."
         },
         {
           "date": "2026-10-18",
@@ -3239,8 +3239,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -3619,7 +3619,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Commercial Bluetooth keyboards/mice and ordinary Wi-Fi demonstrate the predicted transition by 2009. The broad direction holds. Charging leads and remaining monitor cables are not evidence that the trend failed. Every new iMac shipped with a wireless keyboard and mouse in October 2009. That is direct evidence of cable displacement on one product line. It does not measure the whole market."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Commercial Bluetooth keyboards/mice and ordinary Wi-Fi demonstrate the predicted transition by 2009. The broad direction holds. Charging leads and remaining monitor cables are not evidence that the trend failed. Every new iMac shipped with a wireless keyboard and mouse in October 2009. That is direct evidence of cable displacement on one product line. It does not measure the whole market."
         },
         {
           "date": "2026-10-18",
@@ -3628,8 +3628,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -4014,7 +4014,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Pew found 56% of US adults had used wireless Internet by 2009; shipping devices included Wi-Fi/cellular connectivity. Routine access is established. Universal coverage, perfect uptime and unlimited bandwidth were not imposed as extra requirements."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Pew found 56% of US adults had used wireless Internet by 2009; shipping devices included Wi-Fi/cellular connectivity. Routine access is established. Universal coverage, perfect uptime and unlimited bandwidth were not imposed as extra requirements."
         },
         {
           "date": "2026-10-18",
@@ -4023,8 +4023,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -4445,13 +4445,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. The author’s own retrospective acknowledges that dictation had not become the majority input method in 2009. Dictation is effective and widely available, but typing and non-dictated text remain central. The majority claim is still not supported; this assessment is an inference, not a global text-volume census."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. The author’s own retrospective acknowledges that dictation had not become the majority input method in 2009. Dictation is effective and widely available, but typing and non-dictated text remain central. The majority claim is still not supported; this assessment is an inference, not a global text-volume census."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -4845,13 +4845,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Language interfaces existed, but the retrospective concedes that they were not ubiquitous at the deadline. Siri and later assistants fulfill routine natural-language interaction. The recurring avatar/personality presentation is less fully realized, so the full compound remains partial."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Language interfaces existed, but the retrospective concedes that they were not ubiquitous at the deadline. Siri and later assistants fulfill routine natural-language interaction. The recurring avatar/personality presentation is less fully realized, so the full compound remains partial."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -5290,7 +5290,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. The Kindle launched in 2007, but only 3% of US adults owned an e-reader in September 2009. By 2012 Pew documented e-book readers also using portable screens for news and magazines. We count this established practice without requiring a majority of readers."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. The Kindle launched in 2007, but only 3% of US adults owned an e-reader in September 2009. By 2012 Pew documented e-book readers also using portable screens for news and magazines. We count this established practice without requiring a majority of readers."
         },
         {
           "date": "2026-10-18",
@@ -5299,8 +5299,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -5776,13 +5776,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Microvision's 2004 Nomad deployment at a Chevrolet dealership proved direct retinal scanning could work in a head-worn unit before 2009, and later AR headsets pursued see-through displays. We do not count Nomad as full on-time fulfillment because a single bulky industrial headband falls well short of practical see-through eyeglass displays (and contact lenses from the 2010 restatement remain unrealized)."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Microvision's 2004 Nomad deployment at a Chevrolet dealership proved direct retinal scanning could work in a head-worn unit before 2009, and later AR headsets pursued see-through displays. We do not count Nomad as full on-time fulfillment because a single bulky industrial headband falls well short of practical see-through eyeglass displays (and contact lenses from the 2010 restatement remain unrealized)."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -6112,13 +6112,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Audio spatialization and directed-sound hardware existed by 2010, but the tiny ordinary personal implementation was incomplete. Small AirPods with dynamic head-tracked spatial audio are documented by 2021. This meets the perceptual function, not the ultrasonic projection mechanism emphasized in the explanatory discussion."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Audio spatialization and directed-sound hardware existed by 2010, but the tiny ordinary personal implementation was incomplete. Small AirPods with dynamic head-tracked spatial audio are documented by 2021. This meets the perceptual function, not the ultrasonic projection mechanism emphasized in the explanatory discussion."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -6420,13 +6420,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Earlier VR systems existed, but ordinary portable on-demand immersive access was limited in 2010. The standalone Quest shipped in 2019 with tracked immersive visual/audio use. “Immersive” is not silently strengthened to indistinguishable reality or all senses."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Earlier VR systems existed, but ordinary portable on-demand immersive access was limited in 2010. The standalone Quest shipped in 2019 with tracked immersive visual/audio use. “Immersive” is not silently strengthened to indistinguishable reality or all senses."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -6757,13 +6757,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Nomad’s deployed see-through repair guidance already provided the functional overlay before 2010. The availability claim is met; we do not require everyone to wear AR glasses."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Nomad’s deployed see-through repair guidance already provided the functional overlay before 2010. The availability claim is met; we do not require everyone to wear AR glasses."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -7164,13 +7164,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Large troop deployments and ground combat in 2009 contradict the general-removal claim. Ongoing front-line fighting and 2025 casualties in Ukraine contradict general removal today. Drones reduce some exposure without removing humans from war."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Large troop deployments and ground combat in 2009 contradict the general-removal claim. Ongoing front-line fighting and 2025 casualties in Ukraine contradict general removal today. Drones reduce some exposure without removing humans from war."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -7536,13 +7536,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Drones were important in 2009, but conventional ground and air warfare were not displaced. They are now central in particular theaters, especially Ukraine. The worldwide, cross-domain dominance claim remains only partly fulfilled."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Drones were important in 2009, but conventional ground and air warfare were not displaced. They are now central in particular theaters, especially Ukraine. The worldwide, cross-domain dominance claim remains only partly fulfilled."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -7832,13 +7832,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2028 deadline remains in the future. IEA reports solar supplied over 8% of global electricity in 2025—substantial growth, but electricity is only part of energy and far from all energy."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2028 deadline remains in the future. IEA reports solar supplied over 8% of global electricity in 2025—substantial growth, but electricity is only part of energy and far from all energy."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -8155,13 +8155,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2045 forecast is not yet due. AI capabilities are substantial, but there is no established measurement showing fulfillment of the entire singularity claim."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2045 forecast is not yet due. AI capabilities are substantial, but there is no established measurement showing fulfillment of the entire singularity claim."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -8516,13 +8516,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 wager deadline is still ahead. The located evidence does not document a completed pass under that contract. Five-minute conversational studies are a different protocol."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 wager deadline is still ahead. The located evidence does not document a completed pass under that contract. Five-minute conversational studies are a different protocol."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -8857,13 +8857,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The verified adaptation puts this version in 2029, so it is pending. Medical microrobotics has genuine experimental progress but clinical translation and in-body autonomy remain material gaps."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The verified adaptation puts this version in 2029, so it is pending. Medical microrobotics has genuine experimental progress but clinical translation and in-body autonomy remain material gaps."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -9293,13 +9293,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Demonstrations of autonomy did not create the forecast’s functioning highway-control network in 2009. Automated vehicle capability has advanced substantially, but Waymo’s onboard autonomy is not the forecast’s road-embedded highway architecture. The difference between readings is whether vehicle-based automation earns credit toward the specified road-control system."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Demonstrations of autonomy did not create the forecast’s functioning highway-control network in 2009. Automated vehicle capability has advanced substantially, but Waymo’s onboard autonomy is not the forecast’s road-embedded highway architecture. The difference between readings is whether vehicle-based automation earns credit toward the specified road-control system."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -9644,13 +9644,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Observed 2019 US life expectancy was 78.8 years, far below 100. CDC’s 2024 estimate is 79.0 years. Cohort hopes or exceptional centenarians do not establish ordinary life expectancy over 100."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Observed 2019 US life expectancy was 78.8 years, far below 100. CDC’s 2024 estimate is 79.0 years. Cohort hopes or exceptional centenarians do not establish ordinary life expectancy over 100."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -9977,13 +9977,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The target is 2029; no deadline failure is assigned early. Observed life expectancy remains far below 120, despite specific medical improvements."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The target is 2029; no deadline failure is assigned early. Observed life expectancy remains far below 120, despite specific medical improvements."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -10385,13 +10385,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Touchscreens and assistants were widespread by 2019, but keyboards remained normal. Multimodal AI expands the predicted interface, yet physical and on-screen keyboards are not rare. The compound remains partial."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Touchscreens and assistants were widespread by 2019, but keyboards remained normal. Multimodal AI expands the predicted interface, yet physical and on-screen keyboards are not rare. The compound remains partial."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -10775,13 +10775,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Near-eye displays existed in 2019, but mainstream routine use at the asserted acuity did not. Practical headsets/AR prove part of the direction, not routine retinal contacts or acuity above human vision."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Near-eye displays existed in 2019, but mainstream routine use at the asserted acuity did not. Practical headsets/AR prove part of the direction, not routine retinal contacts or acuity above human vision."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -11114,13 +11114,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Limited vibration/force feedback did not constitute the specified full tactile environment in 2019. Recent finger-scale thermal/pressure research remains materially short of an all-enveloping, all-facet consumer booth."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Limited vibration/force feedback did not constitute the specified full tactile environment in 2019. Recent finger-scale thermal/pressure research remains materially short of an all-enveloping, all-facet consumer booth."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -11497,13 +11497,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 deadline is future. Clinical sensory implants and neural-interface research support partial progress, not the broadly perfected high-bandwidth cognitive bypass described."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 deadline is future. Clinical sensory implants and neural-interface research support partial progress, not the broadly perfected high-bandwidth cognitive bypass described."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -11925,13 +11925,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. The November 2009 TOP500 leader was under 2 petaflops on LINPACK, below the stated 20-petaflop target. Tianhe-2 exceeded 20 petaflops on LINPACK in June 2013. The numerical forecast was late, not unscorable merely because brain equivalence is debated."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. The November 2009 TOP500 leader was under 2 petaflops on LINPACK, below the stated 20-petaflop target. Tianhe-2 exceeded 20 petaflops on LINPACK in June 2013. The numerical forecast was late, not unscorable merely because brain equivalence is debated."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -12463,13 +12463,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Consumer hardware in 2019 was orders of magnitude below 20 petaflops in conventional FP32 throughput. Current checked consumer GPU specifications remain far short on that basis. Inflation adjustment and GPU-only accounting do not rescue the order-of-magnitude mismatch. We score the $1,000 synopsis and 1999 article. Chapter 10 and note 2 instead give $4,000 for neural computation. The 2005 Q&A gives 10 quadrillion calculations per second in 2020. Ordinary floating-point throughput is an editorial proxy. The alternative book price is unscored."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Consumer hardware in 2019 was orders of magnitude below 20 petaflops in conventional FP32 throughput. Current checked consumer GPU specifications remain far short on that basis. Inflation adjustment and GPU-only accounting do not rescue the order-of-magnitude mismatch. We score the $1,000 synopsis and 1999 article. Chapter 10 and note 2 instead give $4,000 for neural computation. The 2005 Q&A gives 10 quadrillion calculations per second in 2020. Ordinary floating-point throughput is an editorial proxy. The alternative book price is unscored."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -12821,13 +12821,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 forecast has not matured. Checked consumer hardware does not currently reach the stated arithmetic scale. This is pending, not failed in 2026."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 forecast has not matured. Checked consumer hardware does not currently reach the stated arithmetic scale. This is pending, not failed in 2026."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -12837,7 +12837,7 @@
   },
   {
     "release": {
-      "population_scope": "Technology markets and relevant users; no universality unless the forecast expressly requires it.",
+      "population_scope": "All major regions of the human brain and their interactions.",
       "attribution_confidence": "MEDIUM",
       "interpretation_confidence": "MEDIUM",
       "outcome_confidence": {
@@ -12845,68 +12845,74 @@
         "at_review": "MEDIUM"
       },
       "timing_confidence": "LOW",
-      "date_uncertainty_affects_verdict": true,
+      "date_uncertainty_affects_verdict": false,
       "interpretations": {
         "reference": {
           "criterion": "Effective functional models cover all major human brain regions and their integrated operation, not just a wiring atlas, by the close of the mid-2020s (December 2026).",
-          "at_deadline": "NOT_DUE",
+          "at_deadline": "PARTLY_FULFILLED",
           "at_review": "PARTLY_FULFILLED",
-          "rationale": "Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.",
+          "rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.",
           "relaxed_or_changed_conditions": [],
           "kind": "REFERENCE_READING",
           "documented_by_year": null,
-          "at_deadline_rationale": "Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.",
-          "at_review_rationale": "Human cortical parcellation, mouse cell atlas, and fly connectome show genuine partial progress, not a complete human brain model.",
+          "at_deadline_rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.",
+          "at_review_rationale": "In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.",
           "evidence_source_ids": [
             "N15",
             "N16",
-            "N48"
+            "N48",
+            "E27",
+            "E28"
           ],
-          "verdict": "PENDING",
+          "verdict": "PARTIAL",
           "same_as_reference": true,
-          "eligible_for_deadline_metrics": false,
+          "eligible_for_deadline_metrics": true,
           "deadline_year": 2026,
           "outcome_assessment_complete": true
         },
         "strict": {
           "criterion": "Effective functional models cover all major human brain regions and their integrated cognitive operation by the close of the mid-2020s (December 2026).",
-          "at_deadline": "NOT_DUE",
+          "at_deadline": "PARTLY_FULFILLED",
           "at_review": "PARTLY_FULFILLED",
-          "rationale": "The mid-2020s window closes at the end of 2026, so this prediction remains pending as of October 15, 2026. Current neuroscience—human cortical parcellation, a mouse cell atlas, and a fruit-fly connectome—represents partial progress far short of a functional whole-human-brain model.",
+          "rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. Those results show some functional progress. Neither study shows how all major regions work together to produce human cognition.",
           "relaxed_or_changed_conditions": [],
           "kind": "DEADLINE_WINDOW_SENSITIVITY",
           "documented_by_year": null,
-          "at_deadline_rationale": "Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.",
-          "at_review_rationale": "Substantial mapping progress in cortical parcellation and model organisms, but no functional whole-human-brain emulation exists.",
+          "at_deadline_rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.",
+          "at_review_rationale": "Those results show some functional progress. Neither study shows how all major regions work together to produce human cognition.",
           "evidence_source_ids": [
             "N15",
             "N16",
-            "N48"
+            "N48",
+            "E27",
+            "E28"
           ],
-          "verdict": "PENDING",
+          "verdict": "PARTIAL",
           "same_as_reference": false,
-          "eligible_for_deadline_metrics": false,
+          "eligible_for_deadline_metrics": true,
           "deadline_year": 2026,
           "outcome_assessment_complete": true
         },
         "broader": {
           "criterion": "Effective functional models cover all major human brain regions and their integrated operation by the close of the mid-2020s (December 2026).",
-          "at_deadline": "NOT_DUE",
+          "at_deadline": "PARTLY_FULFILLED",
           "at_review": "PARTLY_FULFILLED",
-          "rationale": "The mid-2020s window remains open until December 31, 2026 across all readings. Existing atlases and animal connectomes establish meaningful partial progress, not whole-human-brain functional modeling.",
+          "rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. Even accepting simplified neurons and estimated wiring, the tests cover too few functions to show that all major regions work together effectively.",
           "relaxed_or_changed_conditions": [],
           "kind": "REFERENCE_READING",
           "documented_by_year": null,
-          "at_deadline_rationale": "Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.",
-          "at_review_rationale": "Partial progress in regional human mapping and whole-animal connectomes; complete human modeling remains unachieved.",
+          "at_deadline_rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.",
+          "at_review_rationale": "Even accepting simplified neurons and estimated wiring, the tests cover too few functions to show that all major regions work together effectively.",
           "evidence_source_ids": [
             "N15",
             "N16",
-            "N48"
+            "N48",
+            "E27",
+            "E28"
           ],
-          "verdict": "PENDING",
+          "verdict": "PARTIAL",
           "same_as_reference": false,
-          "eligible_for_deadline_metrics": false,
+          "eligible_for_deadline_metrics": true,
           "deadline_year": 2026,
           "outcome_assessment_complete": true
         }
@@ -12916,7 +12922,7 @@
         "documented_by_year": null,
         "achievement_interval_years": null,
         "kind": "UNESTABLISHED",
-        "label": "Deadline not yet reached",
+        "label": "Full realization unestablished",
         "drift_years": null,
         "drift_range_years": null
       },
@@ -12977,6 +12983,35 @@
             "at_review_semantics": "FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES"
           },
           "change_reason": "Unify 'mid-2020s' deadline to window endpoint 2026 across all three readings (Pending as of 2026-10-15), matching the window-endpoint convention used on K037/K043 ('early 2030s' -> 2033) and eliminating the 68-vs-67 cohort split."
+        },
+        {
+          "from_version": "0.5",
+          "previous_assessment": {
+            "review_state": "EDITORIAL_ASSESSMENT_COMPLETE",
+            "verdict": "PENDING",
+            "as_of": "2026-10-15",
+            "at_deadline": "NOT_DUE",
+            "at_review": "PARTLY_FULFILLED",
+            "confidence": "MEDIUM",
+            "disputed_interpretation": false,
+            "benchmark_ready": true,
+            "rationale": "Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.",
+            "at_deadline_rationale": "Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.",
+            "at_review_rationale": "Human cortical parcellation, mouse cell atlas, and fly connectome show genuine partial progress, not a complete human brain model.",
+            "first_full_achievement_year": null,
+            "full_achievement_documented_by_year": null,
+            "drift_years": null,
+            "drift_range_years": null,
+            "still_unfulfilled_as_of_review": true,
+            "eligible_for_deadline_metrics": false,
+            "withheld_reason": "Mid-2020s window closes December 31, 2026; pending as of October 15, 2026 review.",
+            "verdict_qualifier": "REFERENCE_DATE_2025",
+            "outcome_evidence_basis": "DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION",
+            "attribution_is_separate": true,
+            "first_event_date_required_for_verdict": false,
+            "at_review_semantics": "FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES"
+          },
+          "change_reason": "The mid-2020s window closed on December 31, 2026. Lu et al. showed limited functional results and Feng et al. demonstrated simulation at human brain scale. Neither study established integrated function across all major regions. The criteria and deadline are unchanged."
         }
       ],
       "is_new_in_v03": false,
@@ -13017,7 +13052,7 @@
         "precision": "EDITORIAL_REFERENCE_YEAR",
         "year_start": 2024,
         "year_end": 2026,
-        "interpretation": "Consistent with the window-endpoint convention applied to 'early 2030s' (2033 on K037/K043), 'mid-2020s' closes on December 31, 2026 across all three readings. At the October 15, 2026 snapshot the deadline remains open (Pending), with current progress recorded as Partial."
+        "interpretation": "Kurzweil said mid-2020s. We use December 31, 2026, the end of the 2024–2026 window, for all three readings. This follows the same rule as early 2030s on K037 and K043."
       },
       "source_verification": {
         "state": "TEXT_CONFIRMED_IN_LISTED_SOURCE",
@@ -13026,34 +13061,34 @@
       },
       "success_criteria": "Effective functional models cover all major human brain regions and their integrated operation, not just a wiring atlas, by the close of the mid-2020s (December 2026).",
       "assessment": {
-        "at_deadline_rationale": "Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.",
-        "at_review_rationale": "Human cortical parcellation, mouse cell atlas, and fly connectome show genuine partial progress, not a complete human brain model.",
-        "verdict_qualifier": "REFERENCE_DATE_2025",
+        "at_deadline_rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.",
+        "at_review_rationale": "In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.",
+        "verdict_qualifier": null,
         "outcome_evidence_basis": "DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION",
         "attribution_is_separate": true,
         "first_event_date_required_for_verdict": false,
         "at_review_semantics": "FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES",
         "review_state": "EDITORIAL_ASSESSMENT_COMPLETE",
-        "verdict": "PENDING",
-        "as_of": "2026-10-15",
-        "at_deadline": "NOT_DUE",
+        "verdict": "PARTIAL",
+        "as_of": "2027-01-02",
+        "at_deadline": "PARTLY_FULFILLED",
         "at_review": "PARTLY_FULFILLED",
         "confidence": "MEDIUM",
         "disputed_interpretation": false,
         "benchmark_ready": true,
-        "rationale": "Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.",
+        "rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.",
         "first_full_achievement_year": null,
         "full_achievement_documented_by_year": null,
         "drift_years": null,
         "drift_range_years": null,
         "still_unfulfilled_as_of_review": true,
-        "eligible_for_deadline_metrics": false,
-        "withheld_reason": "Mid-2020s window closes December 31, 2026; pending as of October 15, 2026 review."
+        "eligible_for_deadline_metrics": true,
+        "withheld_reason": null
       },
       "prediction_sources": [
         {
           "source_id": "P04",
-          "locator": "Question 7",
+          "locator": "Question 7 (forecast) and question 8 (context), 2005 dialogue",
           "role": "FORECAST_ATTRIBUTION"
         }
       ],
@@ -13072,11 +13107,21 @@
           "source_id": "N48",
           "locator": "180 cortical areas per hemisphere; direct evidence of improved regional brain understanding, not whole-brain functional reconstruction.",
           "role": "OUTCOME_EVIDENCE"
+        },
+        {
+          "source_id": "E27",
+          "locator": "pp. 892–894, Fig. 2 and Discussion",
+          "role": "OUTCOME_EVIDENCE"
+        },
+        {
+          "source_id": "E28",
+          "locator": "Abstract, §V-B and Fig. 7",
+          "role": "OUTCOME_EVIDENCE"
         }
       ],
-      "limitations": "The current partial result is robust; only deadline status changes under the generous 2026 endpoint. The reference-year choice is visibly editorial, not presented as an exact original year.",
+      "limitations": "In question 8 Kurzweil connects the models to understanding how the brain works. He gives no performance threshold. We require evidence of integrated function across regions without requiring a cell-by-cell replica or a human-level AI.",
       "open_questions": [
-        "Original-edition collation remains an attribution task; it does not erase the stated outcome assessment."
+        "Can the models predict how all major regions work together on tasks beyond the data used to fit them?"
       ],
       "legacy_relations": [
         {
@@ -13122,7 +13167,7 @@
         "sourceDate": "2011-01-01",
         "publicationYearVerified": false,
         "url": "https://www.writingsbyraykurzweil.com/so-what-is-the-singularity",
-        "locator": "Question 7",
+        "locator": "Question 7 (forecast) and question 8 (context), 2005 dialogue",
         "wordingVerified": false
       }
     ],
@@ -13163,27 +13208,47 @@
         "accessedAt": "2026-10-15",
         "stance": "CONTEXT",
         "note": "180 cortical areas per hemisphere; direct evidence of improved regional brain understanding, not whole-brain functional reconstruction."
+      },
+      {
+        "sourceId": "E27",
+        "id": "E27-3",
+        "title": "Lu et al. · Simulation and assimilation of the digital human brain",
+        "url": "https://doi.org/10.1038/s43588-024-00731-3",
+        "publishedAt": "2024-12-19",
+        "accessedAt": "2027-01-02",
+        "stance": "CONTEXT",
+        "note": "pp. 892–894, Fig. 2 and Discussion. The team fitted a 200-million-neuron model to resting-state fMRI signals (BOLD). They sampled the 86-billion-neuron network with 47.8 trillion synapses from the same structure and drew conductances from fitted distributions. In 30 trials, the model helped predict one participant’s picture ratings from visual input derived from brain scans. Task results varied across regions."
+      },
+      {
+        "sourceId": "E28",
+        "id": "E28-4",
+        "title": "Feng et al. · CerebroSim: Scalable Whole-Brain Simulator at 100-Trillion-Synapse Scale on the LineShine Supercomputer (preprint)",
+        "url": "https://arxiv.org/html/2609.27482v1",
+        "publishedAt": "2026-09-23",
+        "accessedAt": "2027-01-02",
+        "stance": "CONTEXT",
+        "note": "Abstract, §V-B and Fig. 7. CerebroSim simulated 86 billion neurons and 100 trillion synapses. The authors inferred connection probabilities from imaging, used simplified leaky integrate-and-fire neurons and sampled fixed weights. The model omits synaptic plasticity. The firing comparison covers four somatosensory voxels."
       }
     ],
     "assessment": {
       "state": "EDITORIAL_ASSESSMENT_COMPLETE",
       "scorable": true,
-      "atDeadline": "NOT_DUE",
+      "atDeadline": "PARTIAL",
       "atReview": "PARTIAL",
       "firstAchievementYear": null,
       "firstAchievementDate": null,
-      "lastReviewedAt": "2026-10-15",
+      "lastReviewedAt": "2027-01-02",
       "reviewer": "AI-assisted source review; editorial assessment, not human peer review",
       "confidence": "MEDIUM",
       "disputed": false,
-      "rationale": "Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.",
+      "rationale": "By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.",
       "alternativeInterpretation": null,
-      "exclusionReason": "Mid-2020s window closes December 31, 2026; pending as of October 15, 2026 review."
+      "exclusionReason": null
     },
     "research": {
-      "notes": "The current partial result is robust; only deadline status changes under the generous 2026 endpoint. The reference-year choice is visibly editorial, not presented as an exact original year.",
+      "notes": "In question 8 Kurzweil connects the models to understanding how the brain works. He gives no performance threshold. We require evidence of integrated function across regions without requiring a cell-by-cell replica or a human-level AI.",
       "unresolvedQuestions": [
-        "Original-edition collation remains an attribution task; it does not erase the stated outcome assessment."
+        "Can the models predict how all major regions work together on tasks beyond the data used to fit them?"
       ],
       "history": [
         {
@@ -13196,17 +13261,21 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling."
+          "note": "Evidence v0.5: PENDING. Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling. Change: The mid-2020s window closed on December 31, 2026. Lu et al. showed limited functional results and Feng et al. demonstrated simulation at human brain scale. Neither study established integrated function across all major regions. The criteria and deadline are unchanged."
+        },
+        {
+          "date": "2027-01-02",
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
-        "release_record": "{\"population_scope\":\"Technology markets and relevant users; no universality unless the forecast expressly requires it.\",\"attribution_confidence\":\"MEDIUM\",\"interpretation_confidence\":\"MEDIUM\",\"outcome_confidence\":{\"at_deadline\":\"MEDIUM\",\"at_review\":\"MEDIUM\"},\"timing_confidence\":\"LOW\",\"date_uncertainty_affects_verdict\":true,\"interpretations\":{\"reference\":{\"criterion\":\"Effective functional models cover all major human brain regions and their integrated operation, not just a wiring atlas, by the close of the mid-2020s (December 2026).\",\"at_deadline\":\"NOT_DUE\",\"at_review\":\"PARTLY_FULFILLED\",\"rationale\":\"Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.\",\"relaxed_or_changed_conditions\":[],\"kind\":\"REFERENCE_READING\",\"documented_by_year\":null,\"at_deadline_rationale\":\"Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.\",\"at_review_rationale\":\"Human cortical parcellation, mouse cell atlas, and fly connectome show genuine partial progress, not a complete human brain model.\",\"evidence_source_ids\":[\"N15\",\"N16\",\"N48\"],\"verdict\":\"PENDING\",\"same_as_reference\":true,\"eligible_for_deadline_metrics\":false,\"deadline_year\":2026,\"outcome_assessment_complete\":true},\"strict\":{\"criterion\":\"Effective functional models cover all major human brain regions and their integrated cognitive operation by the close of the mid-2020s (December 2026).\",\"at_deadline\":\"NOT_DUE\",\"at_review\":\"PARTLY_FULFILLED\",\"rationale\":\"The mid-2020s window closes at the end of 2026, so this prediction remains pending as of October 15, 2026. Current neuroscience—human cortical parcellation, a mouse cell atlas, and a fruit-fly connectome—represents partial progress far short of a functional whole-human-brain model.\",\"relaxed_or_changed_conditions\":[],\"kind\":\"DEADLINE_WINDOW_SENSITIVITY\",\"documented_by_year\":null,\"at_deadline_rationale\":\"Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.\",\"at_review_rationale\":\"Substantial mapping progress in cortical parcellation and model organisms, but no functional whole-human-brain emulation exists.\",\"evidence_source_ids\":[\"N15\",\"N16\",\"N48\"],\"verdict\":\"PENDING\",\"same_as_reference\":false,\"eligible_for_deadline_metrics\":false,\"deadline_year\":2026,\"outcome_assessment_complete\":true},\"broader\":{\"criterion\":\"Effective functional models cover all major human brain regions and their integrated operation by the close of the mid-2020s (December 2026).\",\"at_deadline\":\"NOT_DUE\",\"at_review\":\"PARTLY_FULFILLED\",\"rationale\":\"The mid-2020s window remains open until December 31, 2026 across all readings. Existing atlases and animal connectomes establish meaningful partial progress, not whole-human-brain functional modeling.\",\"relaxed_or_changed_conditions\":[],\"kind\":\"REFERENCE_READING\",\"documented_by_year\":null,\"at_deadline_rationale\":\"Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.\",\"at_review_rationale\":\"Partial progress in regional human mapping and whole-animal connectomes; complete human modeling remains unachieved.\",\"evidence_source_ids\":[\"N15\",\"N16\",\"N48\"],\"verdict\":\"PENDING\",\"same_as_reference\":false,\"eligible_for_deadline_metrics\":false,\"deadline_year\":2026,\"outcome_assessment_complete\":true}},\"timing\":{\"first_full_achievement_year\":null,\"documented_by_year\":null,\"achievement_interval_years\":null,\"kind\":\"UNESTABLISHED\",\"label\":\"Deadline not yet reached\",\"drift_years\":null,\"drift_range_years\":null},\"deduplication\":{\"is_canonical\":true,\"is_repeated_identical_claim\":false,\"counting_unit\":\"DISTINCT_FORECAST_VERSION\",\"note\":\"Different deadlines or materially different thresholds remain separate versions; identical legacy repetitions are linked, not recounted.\"},\"revision_history\":[{\"from_version\":\"0.2\",\"previous_assessment\":{\"review_state\":\"SOURCE_CONFIRMED\",\"verdict\":\"UNREVIEWED\",\"as_of\":\"2026-10-14\",\"at_deadline\":\"NOT_ASSESSED\",\"at_review\":\"NOT_ASSESSED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":false,\"benchmark_ready\":false,\"rationale\":\"The intake converted a broad modeling claim into a stronger brain-emulation milestone. “Mid-2020s” is not automatically December 2025, particularly in an October 2026 audit. Scope and deadline policy must precede a verdict.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":false,\"eligible_for_deadline_metrics\":false,\"withheld_reason\":\"Future, unresolved, intrinsically unscorable, or interpretation-dependent; see assessment.\"},\"change_reason\":\"Complete deadline/current outcome assessment under explicit scope; separate uncertainty from verdict.\"},{\"from_version\":\"0.3\",\"previous_assessment\":{\"review_state\":\"EDITORIAL_ASSESSMENT_COMPLETE\",\"verdict\":\"PARTIAL\",\"as_of\":\"2026-10-15\",\"at_deadline\":\"PARTLY_FULFILLED\",\"at_review\":\"PARTLY_FULFILLED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":true,\"benchmark_ready\":true,\"rationale\":\"Using 2025 as the explicit midpoint of “mid-2020s,” major regional/animal mapping existed but not this complete human functional model. The human cortical parcellation, mouse atlas and fly connectome are genuine partial achievements. They do not establish complete human emulation.\",\"at_deadline_rationale\":\"Using 2025 as the explicit midpoint of “mid-2020s,” major regional/animal mapping existed but not this complete human functional model.\",\"at_review_rationale\":\"The human cortical parcellation, mouse atlas and fly connectome are genuine partial achievements. They do not establish complete human emulation.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":true,\"eligible_for_deadline_metrics\":true,\"withheld_reason\":null,\"verdict_qualifier\":\"REFERENCE_DATE_2025\",\"outcome_evidence_basis\":\"DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION\",\"attribution_is_separate\":true,\"first_event_date_required_for_verdict\":false,\"at_review_semantics\":\"FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES\"},\"change_reason\":\"Unify 'mid-2020s' deadline to window endpoint 2026 across all three readings (Pending as of 2026-10-15), matching the window-endpoint convention used on K037/K043 ('early 2030s' -> 2033) and eliminating the 68-vs-67 cohort split.\"}],\"is_new_in_v03\":false,\"counting_policy\":{\"unit\":\"distinct_forecast_version\",\"identical_repetitions_count_once\":true,\"alternative_interpretations_count_once\":true,\"legacy_conditional_rows_count\":false},\"id\":\"K036\",\"slug\":\"k036-effective-models-of-all-brain-regions\",\"title\":\"Effective models of all brain regions\",\"prediction_paraphrase\":\"Effective models cover the entire human brain\",\"wording_kind\":\"EDITORIAL_PARAPHRASE\",\"original_quote\":null,\"primary_category\":\"Neuroscience & human augmentation\",\"tags\":[\"reverse engineering\",\"scope\"],\"subcategory\":\"Brain modeling\",\"claim_type\":\"CAPABILITY\",\"family_id\":\"K036\",\"parent_statement_id\":null,\"legacy_ids\":[\"EXE-019\"],\"origin\":\"LEGACY_RECONCILIATION\",\"publication\":{\"forecast_year\":2005,\"year_basis\":\"DATED_DIALOGUE_IN_LATER_REPOST\",\"original_book_edition_checked\":false,\"forecast_year_status\":\"SUPPORTED_BY_LISTED_SOURCE\"},\"target\":{\"text\":\"Mid-2020s (2024–2026): unified window endpoint 2026 across all three readings.\",\"deadline_year\":2026,\"precision\":\"EDITORIAL_REFERENCE_YEAR\",\"year_start\":2024,\"year_end\":2026,\"interpretation\":\"Consistent with the window-endpoint convention applied to 'early 2030s' (2033 on K037/K043), 'mid-2020s' closes on December 31, 2026 across all three readings. At the October 15, 2026 snapshot the deadline remains open (Pending), with current progress recorded as Partial.\"},\"source_verification\":{\"state\":\"TEXT_CONFIRMED_IN_LISTED_SOURCE\",\"confidence\":\"MEDIUM\",\"book_text_not_independently_collated\":true},\"success_criteria\":\"Effective functional models cover all major human brain regions and their integrated operation, not just a wiring atlas, by the close of the mid-2020s (December 2026).\",\"assessment\":{\"at_deadline_rationale\":\"Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.\",\"at_review_rationale\":\"Human cortical parcellation, mouse cell atlas, and fly connectome show genuine partial progress, not a complete human brain model.\",\"verdict_qualifier\":\"REFERENCE_DATE_2025\",\"outcome_evidence_basis\":\"DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION\",\"attribution_is_separate\":true,\"first_event_date_required_for_verdict\":false,\"at_review_semantics\":\"FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES\",\"review_state\":\"EDITORIAL_ASSESSMENT_COMPLETE\",\"verdict\":\"PENDING\",\"as_of\":\"2026-10-15\",\"at_deadline\":\"NOT_DUE\",\"at_review\":\"PARTLY_FULFILLED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":false,\"benchmark_ready\":true,\"rationale\":\"Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":true,\"eligible_for_deadline_metrics\":false,\"withheld_reason\":\"Mid-2020s window closes December 31, 2026; pending as of October 15, 2026 review.\"},\"prediction_sources\":[{\"source_id\":\"P04\",\"locator\":\"Question 7\",\"role\":\"FORECAST_ATTRIBUTION\"}],\"evidence\":[{\"source_id\":\"N15\",\"locator\":\"Mouse cell atlas, not a functional emulation of the entire human brain.\",\"role\":\"OUTCOME_EVIDENCE\"},{\"source_id\":\"N16\",\"locator\":\"Adult fruit-fly connectome. Species, wiring map and functional cognitive model must not be conflated.\",\"role\":\"OUTCOME_EVIDENCE\"},{\"source_id\":\"N48\",\"locator\":\"180 cortical areas per hemisphere; direct evidence of improved regional brain understanding, not whole-brain functional reconstruction.\",\"role\":\"OUTCOME_EVIDENCE\"}],\"limitations\":\"The current partial result is robust; only deadline status changes under the generous 2026 endpoint. The reference-year choice is visibly editorial, not presented as an exact original year.\",\"open_questions\":[\"Original-edition collation remains an attribution task; it does not erase the stated outcome assessment.\"],\"legacy_relations\":[{\"legacy_id\":\"EXE-019\",\"relation\":\"CORRECT_SCOPE_AND_HOLD_DATE\"},{\"legacy_id\":\"EXE-026\",\"relation\":\"QUARANTINE_GARBLED_COMPOUND\"}]}"
+        "release_record": "{\"population_scope\":\"All major regions of the human brain and their interactions.\",\"attribution_confidence\":\"MEDIUM\",\"interpretation_confidence\":\"MEDIUM\",\"outcome_confidence\":{\"at_deadline\":\"MEDIUM\",\"at_review\":\"MEDIUM\"},\"timing_confidence\":\"LOW\",\"date_uncertainty_affects_verdict\":false,\"interpretations\":{\"reference\":{\"criterion\":\"Effective functional models cover all major human brain regions and their integrated operation, not just a wiring atlas, by the close of the mid-2020s (December 2026).\",\"at_deadline\":\"PARTLY_FULFILLED\",\"at_review\":\"PARTLY_FULFILLED\",\"rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.\",\"relaxed_or_changed_conditions\":[],\"kind\":\"REFERENCE_READING\",\"documented_by_year\":null,\"at_deadline_rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.\",\"at_review_rationale\":\"In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.\",\"evidence_source_ids\":[\"N15\",\"N16\",\"N48\",\"E27\",\"E28\"],\"verdict\":\"PARTIAL\",\"same_as_reference\":true,\"eligible_for_deadline_metrics\":true,\"deadline_year\":2026,\"outcome_assessment_complete\":true},\"strict\":{\"criterion\":\"Effective functional models cover all major human brain regions and their integrated cognitive operation by the close of the mid-2020s (December 2026).\",\"at_deadline\":\"PARTLY_FULFILLED\",\"at_review\":\"PARTLY_FULFILLED\",\"rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. Those results show some functional progress. Neither study shows how all major regions work together to produce human cognition.\",\"relaxed_or_changed_conditions\":[],\"kind\":\"DEADLINE_WINDOW_SENSITIVITY\",\"documented_by_year\":null,\"at_deadline_rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.\",\"at_review_rationale\":\"Those results show some functional progress. Neither study shows how all major regions work together to produce human cognition.\",\"evidence_source_ids\":[\"N15\",\"N16\",\"N48\",\"E27\",\"E28\"],\"verdict\":\"PARTIAL\",\"same_as_reference\":false,\"eligible_for_deadline_metrics\":true,\"deadline_year\":2026,\"outcome_assessment_complete\":true},\"broader\":{\"criterion\":\"Effective functional models cover all major human brain regions and their integrated operation by the close of the mid-2020s (December 2026).\",\"at_deadline\":\"PARTLY_FULFILLED\",\"at_review\":\"PARTLY_FULFILLED\",\"rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. Even accepting simplified neurons and estimated wiring, the tests cover too few functions to show that all major regions work together effectively.\",\"relaxed_or_changed_conditions\":[],\"kind\":\"REFERENCE_READING\",\"documented_by_year\":null,\"at_deadline_rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.\",\"at_review_rationale\":\"Even accepting simplified neurons and estimated wiring, the tests cover too few functions to show that all major regions work together effectively.\",\"evidence_source_ids\":[\"N15\",\"N16\",\"N48\",\"E27\",\"E28\"],\"verdict\":\"PARTIAL\",\"same_as_reference\":false,\"eligible_for_deadline_metrics\":true,\"deadline_year\":2026,\"outcome_assessment_complete\":true}},\"timing\":{\"first_full_achievement_year\":null,\"documented_by_year\":null,\"achievement_interval_years\":null,\"kind\":\"UNESTABLISHED\",\"label\":\"Full realization unestablished\",\"drift_years\":null,\"drift_range_years\":null},\"deduplication\":{\"is_canonical\":true,\"is_repeated_identical_claim\":false,\"counting_unit\":\"DISTINCT_FORECAST_VERSION\",\"note\":\"Different deadlines or materially different thresholds remain separate versions; identical legacy repetitions are linked, not recounted.\"},\"revision_history\":[{\"from_version\":\"0.2\",\"previous_assessment\":{\"review_state\":\"SOURCE_CONFIRMED\",\"verdict\":\"UNREVIEWED\",\"as_of\":\"2026-10-14\",\"at_deadline\":\"NOT_ASSESSED\",\"at_review\":\"NOT_ASSESSED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":false,\"benchmark_ready\":false,\"rationale\":\"The intake converted a broad modeling claim into a stronger brain-emulation milestone. “Mid-2020s” is not automatically December 2025, particularly in an October 2026 audit. Scope and deadline policy must precede a verdict.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":false,\"eligible_for_deadline_metrics\":false,\"withheld_reason\":\"Future, unresolved, intrinsically unscorable, or interpretation-dependent; see assessment.\"},\"change_reason\":\"Complete deadline/current outcome assessment under explicit scope; separate uncertainty from verdict.\"},{\"from_version\":\"0.3\",\"previous_assessment\":{\"review_state\":\"EDITORIAL_ASSESSMENT_COMPLETE\",\"verdict\":\"PARTIAL\",\"as_of\":\"2026-10-15\",\"at_deadline\":\"PARTLY_FULFILLED\",\"at_review\":\"PARTLY_FULFILLED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":true,\"benchmark_ready\":true,\"rationale\":\"Using 2025 as the explicit midpoint of “mid-2020s,” major regional/animal mapping existed but not this complete human functional model. The human cortical parcellation, mouse atlas and fly connectome are genuine partial achievements. They do not establish complete human emulation.\",\"at_deadline_rationale\":\"Using 2025 as the explicit midpoint of “mid-2020s,” major regional/animal mapping existed but not this complete human functional model.\",\"at_review_rationale\":\"The human cortical parcellation, mouse atlas and fly connectome are genuine partial achievements. They do not establish complete human emulation.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":true,\"eligible_for_deadline_metrics\":true,\"withheld_reason\":null,\"verdict_qualifier\":\"REFERENCE_DATE_2025\",\"outcome_evidence_basis\":\"DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION\",\"attribution_is_separate\":true,\"first_event_date_required_for_verdict\":false,\"at_review_semantics\":\"FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES\"},\"change_reason\":\"Unify 'mid-2020s' deadline to window endpoint 2026 across all three readings (Pending as of 2026-10-15), matching the window-endpoint convention used on K037/K043 ('early 2030s' -> 2033) and eliminating the 68-vs-67 cohort split.\"},{\"from_version\":\"0.5\",\"previous_assessment\":{\"review_state\":\"EDITORIAL_ASSESSMENT_COMPLETE\",\"verdict\":\"PENDING\",\"as_of\":\"2026-10-15\",\"at_deadline\":\"NOT_DUE\",\"at_review\":\"PARTLY_FULFILLED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":false,\"benchmark_ready\":true,\"rationale\":\"Applying the same window-endpoint rule used for other approximate periods ('early 2030s' → 2033), 'mid-2020s' closes on December 31, 2026, keeping this pending at the October 15, 2026 snapshot. Current evidence (human cortical parcellation, mouse cell atlas, fruit-fly connectome) shows meaningful partial progress well short of whole-human-brain modeling.\",\"at_deadline_rationale\":\"Mid-2020s window (through December 31, 2026) has not yet closed as of October 15, 2026.\",\"at_review_rationale\":\"Human cortical parcellation, mouse cell atlas, and fly connectome show genuine partial progress, not a complete human brain model.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":true,\"eligible_for_deadline_metrics\":false,\"withheld_reason\":\"Mid-2020s window closes December 31, 2026; pending as of October 15, 2026 review.\",\"verdict_qualifier\":\"REFERENCE_DATE_2025\",\"outcome_evidence_basis\":\"DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION\",\"attribution_is_separate\":true,\"first_event_date_required_for_verdict\":false,\"at_review_semantics\":\"FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES\"},\"change_reason\":\"The mid-2020s window closed on December 31, 2026. Lu et al. showed limited functional results and Feng et al. demonstrated simulation at human brain scale. Neither study established integrated function across all major regions. The criteria and deadline are unchanged.\"}],\"is_new_in_v03\":false,\"counting_policy\":{\"unit\":\"distinct_forecast_version\",\"identical_repetitions_count_once\":true,\"alternative_interpretations_count_once\":true,\"legacy_conditional_rows_count\":false},\"id\":\"K036\",\"slug\":\"k036-effective-models-of-all-brain-regions\",\"title\":\"Effective models of all brain regions\",\"prediction_paraphrase\":\"Effective models cover the entire human brain\",\"wording_kind\":\"EDITORIAL_PARAPHRASE\",\"original_quote\":null,\"primary_category\":\"Neuroscience & human augmentation\",\"tags\":[\"reverse engineering\",\"scope\"],\"subcategory\":\"Brain modeling\",\"claim_type\":\"CAPABILITY\",\"family_id\":\"K036\",\"parent_statement_id\":null,\"legacy_ids\":[\"EXE-019\"],\"origin\":\"LEGACY_RECONCILIATION\",\"publication\":{\"forecast_year\":2005,\"year_basis\":\"DATED_DIALOGUE_IN_LATER_REPOST\",\"original_book_edition_checked\":false,\"forecast_year_status\":\"SUPPORTED_BY_LISTED_SOURCE\"},\"target\":{\"text\":\"Mid-2020s (2024–2026): unified window endpoint 2026 across all three readings.\",\"deadline_year\":2026,\"precision\":\"EDITORIAL_REFERENCE_YEAR\",\"year_start\":2024,\"year_end\":2026,\"interpretation\":\"Kurzweil said mid-2020s. We use December 31, 2026, the end of the 2024–2026 window, for all three readings. This follows the same rule as early 2030s on K037 and K043.\"},\"source_verification\":{\"state\":\"TEXT_CONFIRMED_IN_LISTED_SOURCE\",\"confidence\":\"MEDIUM\",\"book_text_not_independently_collated\":true},\"success_criteria\":\"Effective functional models cover all major human brain regions and their integrated operation, not just a wiring atlas, by the close of the mid-2020s (December 2026).\",\"assessment\":{\"at_deadline_rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses.\",\"at_review_rationale\":\"In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.\",\"verdict_qualifier\":null,\"outcome_evidence_basis\":\"DIRECT_AND_CONTEXTUAL_EVIDENCE_WITH_EXPLICIT_EDITORIAL_INTERPRETATION\",\"attribution_is_separate\":true,\"first_event_date_required_for_verdict\":false,\"at_review_semantics\":\"FULL_REALIZATION_HAS_OCCURRED_BY_REVIEW_NOT_NECESSARILY_CURRENT_PRODUCT_SALES\",\"review_state\":\"EDITORIAL_ASSESSMENT_COMPLETE\",\"verdict\":\"PARTIAL\",\"as_of\":\"2027-01-02\",\"at_deadline\":\"PARTLY_FULFILLED\",\"at_review\":\"PARTLY_FULFILLED\",\"confidence\":\"MEDIUM\",\"disputed_interpretation\":false,\"benchmark_ready\":true,\"rationale\":\"By the end of 2026, Lu’s team had matched resting-state signals and predicted some variation in one person’s picture ratings. Feng’s preprint reported a simulation with 86 billion neurons and 100 trillion synapses. In question 8, Kurzweil links effective models to understanding how the brain works. These results show functional progress but leave many regional functions and their interactions untested.\",\"first_full_achievement_year\":null,\"full_achievement_documented_by_year\":null,\"drift_years\":null,\"drift_range_years\":null,\"still_unfulfilled_as_of_review\":true,\"eligible_for_deadline_metrics\":true,\"withheld_reason\":null},\"prediction_sources\":[{\"source_id\":\"P04\",\"locator\":\"Question 7 (forecast) and question 8 (context), 2005 dialogue\",\"role\":\"FORECAST_ATTRIBUTION\"}],\"evidence\":[{\"source_id\":\"N15\",\"locator\":\"Mouse cell atlas, not a functional emulation of the entire human brain.\",\"role\":\"OUTCOME_EVIDENCE\"},{\"source_id\":\"N16\",\"locator\":\"Adult fruit-fly connectome. Species, wiring map and functional cognitive model must not be conflated.\",\"role\":\"OUTCOME_EVIDENCE\"},{\"source_id\":\"N48\",\"locator\":\"180 cortical areas per hemisphere; direct evidence of improved regional brain understanding, not whole-brain functional reconstruction.\",\"role\":\"OUTCOME_EVIDENCE\"},{\"source_id\":\"E27\",\"locator\":\"pp. 892–894, Fig. 2 and Discussion\",\"role\":\"OUTCOME_EVIDENCE\"},{\"source_id\":\"E28\",\"locator\":\"Abstract, §V-B and Fig. 7\",\"role\":\"OUTCOME_EVIDENCE\"}],\"limitations\":\"In question 8 Kurzweil connects the models to understanding how the brain works. He gives no performance threshold. We require evidence of integrated function across regions without requiring a cell-by-cell replica or a human-level AI.\",\"open_questions\":[\"Can the models predict how all major regions work together on tasks beyond the data used to fit them?\"],\"legacy_relations\":[{\"legacy_id\":\"EXE-019\",\"relation\":\"CORRECT_SCOPE_AND_HOLD_DATE\"},{\"legacy_id\":\"EXE-026\",\"relation\":\"QUARANTINE_GARBLED_COMPOUND\"}]}"
       }
     }
   },
@@ -13497,13 +13566,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. Early 2030s remains future; use 2033 as an explicit reference endpoint. Pilots and limited programs do not constitute the cross-economy rollout. Attribution rests on contemporaneous reporting rather than a located full primary transcript."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. Early 2030s remains future; use 2033 as an explicit reference endpoint. Pilots and limited programs do not constitute the cross-economy rollout. Attribution rests on contemporaneous reporting rather than a located full primary transcript."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -13798,13 +13867,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The late-2030s/worldwide forecast is pending. The present evidence supports experimentation, not a worldwide income floor."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The late-2030s/worldwide forecast is pending. The present evidence supports experimentation, not a worldwide income floor."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -14100,13 +14169,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. No precise deadline is established for this version; do not manufacture an on-time rate. The Web plainly fulfills the functional claim. CERN’s history establishes the 1990s realization; attribution novelty is distinct from whether the outcome occurred."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. No precise deadline is established for this version; do not manufacture an on-time rate. The Web plainly fulfills the functional claim. CERN’s history establishes the 1990s realization; attribution novelty is distinct from whether the outcome occurred."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -14407,13 +14476,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. This is a conditional, undated societal forecast; no invented 1991 deadline is used. Global information access creates real pressures, but digital repression and persistent authoritarian control prevent a simple democracy-caused-by-technology verdict."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. This is a conditional, undated societal forecast; no invented 1991 deadline is used. Global information access creates real pressures, but digital repression and persistent authoritarian control prevent a simple democracy-caused-by-technology verdict."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -14854,13 +14923,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Apple Watch offered rhythm classification, fall alerts and emergency calls by 2019. The FDA specifies that the ECG app was not intended to provide a diagnosis. Those alerts and responses are real progress. The survey measures use of wearables generally, leaving the full diagnostic and remedial combination unestablished."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Apple Watch offered rhythm classification, fall alerts and emergency calls by 2019. The FDA specifies that the ECG app was not intended to provide a diagnosis. Those alerts and responses are real progress. The survey measures use of wearables generally, leaving the full diagnostic and remedial combination unestablished."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -15188,13 +15257,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The stated 2029 date remains future. Medical gains and changing period life expectancy do not demonstrate sustained longevity escape velocity. Current progress is partial, not evidence that the threshold was crossed."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The stated 2029 date remains future. Medical gains and changing period life expectancy do not demonstrate sustained longevity escape velocity. Current progress is partial, not evidence that the threshold was crossed."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -15512,13 +15581,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. Early 2030s is not due; the reference endpoint is 2033. Sensory-interface research is real, but phones and ordinary AI use do not satisfy a direct high-bandwidth neocortex-cloud connection."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. Early 2030s is not due; the reference endpoint is 2033. Sensory-interface research is real, but phones and ordinary AI use do not satisfy a direct high-bandwidth neocortex-cloud connection."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -15821,13 +15890,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The interview implies a 2034 deadline, still pending. IEA places renewables at 34% of 2025 world electricity generation. This is substantial progress but not 100%."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The interview implies a 2034 deadline, still pending. IEA places renewables at 34% of 2025 world electricity generation. This is substantial progress but not 100%."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -16190,13 +16259,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 target is pending. Strong language and benchmark performance provides major partial progress; a short imitation game does not establish the complete general-intelligence claim."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 target is pending. Strong language and benchmark performance provides major partial progress; a short imitation game does not establish the complete general-intelligence claim."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -16687,7 +16756,7 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Kindle and smartphones covered larger sizes by 2009. The clip-on shuffle lacked a screen. The wearable iPod nano combined a 1.54-inch touch display at 220 pixels per inch with software functions in 2010. We count a specialized device at the small end."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Kindle and smartphones covered larger sizes by 2009. The clip-on shuffle lacked a screen. The wearable iPod nano combined a 1.54-inch touch display at 220 pixels per inch with software functions in 2010. We count a specialized device at the small end."
         },
         {
           "date": "2026-10-18",
@@ -16696,8 +16765,8 @@
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -17097,13 +17166,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. 2019 road transport still relied predominantly on human drivers. Public driverless services are a real advance, but do not establish that most driving has been eliminated across the road system. Chapter 10 specifies near-universal road coverage and automatic highway control. The earlier majority-of-driving threshold was editorial. The miss stands under the chapter’s stated scope."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. 2019 road transport still relied predominantly on human drivers. Public driverless services are a real advance, but do not establish that most driving has been eliminated across the road system. Chapter 10 specifies near-universal road coverage and automatic highway control. The earlier majority-of-driving threshold was editorial. The miss stands under the chapter’s stated scope."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -17623,13 +17692,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Jibbigo offered a working but limited language pair in 2009. Google documented conversation mode and examples of use. Apple later supported live calls for selected languages. These confirm part of the claim. Neither measures routine spoken usage across pairs."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Jibbigo offered a working but limited language pair in 2009. Google documented conversation mode and examples of use. Apple later supported live calls for selected languages. These confirm part of the claim. Neither measures routine spoken usage across pairs."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -17956,13 +18025,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 deadline remains future. Therapeutic cochlear implants establish only a portion of the predicted technology and population. They are not yet a general network interface for ordinary users."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PENDING. The 2029 deadline remains future. Therapeutic cochlear implants establish only a portion of the predicted technology and population. They are not yet a general network interface for ordinary users."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -18353,13 +18422,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Wearables, household robots and networked systems show that embedded computing had become a normal part of surroundings by 2019. The reference treats “everywhere” as pervasive integration, not a requirement to implant computers in every chair, wall or person. In 2018, 53% of Canadian internet users had a smart home device. TVs accounted for much of that reach. Just 9% reported a smart thermostat. This supports embedded computing at home, with large differences between devices."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Wearables, household robots and networked systems show that embedded computing had become a normal part of surroundings by 2019. The reference treats “everywhere” as pervasive integration, not a requirement to implant computers in every chair, wall or person. In 2018, 53% of Canadian internet users had a smart home device. TVs accounted for much of that reach. Just 9% reported a smart thermostat. This supports embedded computing at home, with large differences between devices."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -18737,13 +18806,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Early stacked/specialized devices made the direction real, but a broad transition to genuinely three-dimensional circuitry was only partial in 2009. Samsung’s mass-produced 3D V-NAND from 2013 establishes commercial multilayer circuits. The word “common” need not mean every processor has become 3D. In Q3 2017, 3D NAND first supplied over half of NAND capacity shipped. This establishes scale in memory, while leaving the share of general-purpose processors unresolved."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Early stacked/specialized devices made the direction real, but a broad transition to genuinely three-dimensional circuitry was only partial in 2009. Samsung’s mass-produced 3D V-NAND from 2013 establishes commercial multilayer circuits. The word “common” need not mean every processor has become 3D. In Q3 2017, 3D NAND first supplied over half of NAND capacity shipped. This establishes scale in memory, while leaving the share of general-purpose processors unresolved."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -19065,13 +19134,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. AMD’s 2008 $199–$299 GPU generation supplied about 1–1.2 TFLOPS; the remaining budget could accommodate an ordinary host PC. This is a reasonable numerical hardware hit. It is not a claim that every program sustains a teraflop or that GPU and CPU work are interchangeable."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. AMD’s 2008 $199–$299 GPU generation supplied about 1–1.2 TFLOPS; the remaining budget could accommodate an ordinary host PC. This is a reasonable numerical hardware hit. It is not a claim that every program sustains a teraflop or that GPU and CPU work are interchangeable."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -19428,13 +19497,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Volunteer computing was already real, but the 2010 retrospective’s cited throughput was below the 20-petaflop target. Folding@home’s documented 2020 exascale aggregate easily exceeds that numerical threshold. It remains distributed task throughput, not a single brain emulator."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Volunteer computing was already real, but the 2010 retrospective’s cited throughput was below the 20-petaflop target. Folding@home’s documented 2020 exascale aggregate easily exceeds that numerical threshold. It remains distributed task throughput, not a single brain emulator."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -19756,13 +19825,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. The 2006 deep-belief-net paper is a concrete pre-deadline advance consistent with renewed neural-method development. The 2012 ImageNet result and subsequent AI systems decisively reinforce the broad direction; no majority-of-all-computation threshold is imposed on this weaker claim."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. The 2006 deep-belief-net paper is a concrete pre-deadline advance consistent with renewed neural-method development. The 2012 ImageNet result and subsequent AI systems decisively reinforce the broad direction; no majority-of-all-computation threshold is imposed on this weaker claim."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -20084,13 +20153,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Webcams and face recognition existed, but reliable everyday authentication was not yet routine across ordinary personal devices in 2009. Face ID on the shipping 2017 iPhone X is a clear practical implementation. This establishes late realization without claiming that it was the first face-recognition computer. Earlier camera demonstrations could move the date if reliable owner recognition is documented. The 2017 example is an upper bound."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Webcams and face recognition existed, but reliable everyday authentication was not yet routine across ordinary personal devices in 2009. Face ID on the shipping 2017 iPhone X is a clear practical implementation. This establishes late realization without claiming that it was the first face-recognition computer. Earlier camera demonstrations could move the date if reliable owner recognition is documented. The 2017 example is an upper bound."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -20414,13 +20483,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. The 2009 school-technology picture does not support typical one-device-per-child ownership, much less the specified tablet weight/form. NCES documents extensive school device provision by 2021–22, but that includes loaned laptops and heavier devices; the complete form/ownership claim remains partial."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. The 2009 school-technology picture does not support typical one-device-per-child ownership, much less the specified tablet weight/form. NCES documents extensive school device provision by 2021–22, but that includes loaned laptops and heavier devices; the complete form/ownership claim remains partial."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -20795,13 +20864,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. iTunes U distributed university material in 2007; contemporary wireless access and connected portable computers supplied the delivery route. This is an availability/distribution claim, not a claim that every course or school has discarded physical books. In spring 2005, about 39% of 240 respondents in one Berkeley statistics course reported accessing course materials over campus wireless at least weekly. The course took part in a wireless initiative, so its figures cannot establish typical student use."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. iTunes U distributed university material in 2007; contemporary wireless access and connected portable computers supplied the delivery route. This is an availability/distribution claim, not a claim that every course or school has discarded physical books. In spring 2005, about 39% of 240 respondents in one Berkeley statistics course reported accessing course materials over campus wireless at least weekly. The course took part in a wireless initiative, so its figures cannot establish typical student use."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -21176,13 +21245,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Classroom software was real, but the human teacher’s principal instructional role had not generally been displaced in 2009. Digital materials and AI help instruction, yet human teachers remain central knowledge instructors. The claimed role rebalancing remains partial, not merely awaiting a perfect survey."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Classroom software was real, but the human teacher’s principal instructional role had not generally been displaced in 2009. Digital materials and AI help instruction, yet human teachers remain central knowledge instructors. The claimed role rebalancing remains partial, not merely awaiting a perfect survey."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -21575,13 +21644,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. In the Boston Fed’s 2009 US survey, 8.5% of payments were online bills and 7.8% were other online payments. The survey counted automatic payments separately. In the Fed’s 2023–25 diaries, 37% of US consumer payments were remote, including mail and phone. Neither measure establishes half of all transactions online. Business and financial markets could give different results."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. In the Boston Fed’s 2009 US survey, 8.5% of payments were online bills and 7.8% were other online payments. The survey counted automatic payments separately. In the Fed’s 2023–25 diaries, 37% of US consumer payments were remote, including mail and phone. Neither measure establishes half of all transactions online. Business and financial markets could give different results."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -21974,13 +22043,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Cisco’s 2007 WebEx acquisition described more than 2.2 million registered users collaborating online. Teams’ 2019 usage further substantiates the direction. The forecast does not require most workers to work remotely or the end of offices. The share of US science and engineering papers spanning universities quadrupled to 32.8% by 2005. Internationally, the share of papers with addresses over 1,000 km apart rose from about 6% in 1980 to 23% in 2009. These measures cover research teams only."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Cisco’s 2007 WebEx acquisition described more than 2.2 million registered users collaborating online. Teams’ 2019 usage further substantiates the direction. The forecast does not require most workers to work remotely or the end of offices. The share of US science and engineering papers spanning universities quadrupled to 32.8% by 2005. Internationally, the share of papers with addresses over 1,000 km apart rose from about 6% in 1980 to 23% in 2009. These measures cover research teams only."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -22302,13 +22371,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Roomba launched in 2002 and iRobot reported five million home robots sold just after the 2009 year-end; this confirms a substantial pre-deadline product category. The existence/emergence claim was met. Later broader adoption does not retroactively invalidate the accurate early-stage description."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Roomba launched in 2002 and iRobot reported five million home robots sold just after the 2009 year-end; this confirms a substantial pre-deadline product category. The existence/emergence claim was met. Later broader adoption does not retroactively invalidate the accurate early-stage description."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -22665,13 +22734,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Audio/video telemedicine and remote-device demonstrations did not make the full visual-auditory-haptic package widespread in 2009. The 37% US adult telemedicine-use figure for 2021 establishes ordinary audio/video care, but not widespread remotely conveyed tactile examination."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Audio/video telemedicine and remote-device demonstrations did not make the full visual-auditory-haptic package widespread in 2009. The 37% US adult telemedicine-use figure for 2021 establishes ordinary audio/video care, but not widespread remotely conveyed tactile examination."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -22993,13 +23062,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Computer-aided detection accompanied 74% of Medicare screening mammograms in 2008, a concrete routine clinical workflow. This fulfills routine use even though CAD does not always improve outcomes. It does not require autonomous diagnosis in every specialty. Beyond imaging, a 2006 review found computer interpretations available for nearly all US electrocardiograms. That measures availability and leaves actual reliance on the software uncertain."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Computer-aided detection accompanied 74% of Medicare screening mammograms in 2008, a concrete routine clinical workflow. This fulfills routine use even though CAD does not always improve outcomes. It does not require autonomous diagnosis in every specialty. Beyond imaging, a 2006 review found computer interpretations available for nearly all US electrocardiograms. That measures availability and leaves actual reliance on the software uncertain."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -23377,13 +23446,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Only a minority of US hospitals and physicians had electronic records around 2009. Electronic systems later became widespread. In 2023, 71% of hospitals routinely had needed outside information. This shows real exchange but falls short of demonstrating lifetime coverage."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Only a minority of US hospitals and physicians had electronic records around 2009. Electronic systems later became widespread. In 2023, 71% of hospitals routinely had needed outside information. This shows real exchange but falls short of demonstrating lifetime coverage."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -23738,13 +23807,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. In 2001 the Whitney showed Internet art in its online gallery and SFMOMA presented commissioned digital work in a show spanning galleries and the web. These independent exhibitions establish artistic acceptance. Other media can remain popular."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. In 2001 the Whitney showed Internet art in its online gallery and SFMOMA presented commissioned digital work in a show spanning galleries and the web. These independent exhibitions establish artistic acceptance. Other media can remain popular."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -24066,13 +24135,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. GarageBand’s 2004 loop/instrument tools were explicitly designed to make music creation accessible without conventional musicianship. The functional prediction was met; brain-wave control in the passage is an example, not a condition imposed on all composition. In 2009 Microsoft’s Songsmith generated accompaniment for a novice singer, a direct test of automatic musical collaboration."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. GarageBand’s 2004 loop/instrument tools were explicitly designed to make music creation accessible without conventional musicianship. The functional prediction was met; brain-wave control in the passage is an example, not a condition imposed on all composition. In 2009 Microsoft’s Songsmith generated accompaniment for a novice singer, a direct test of automatic musical collaboration."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -24447,13 +24516,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. In 2002 participants in London and Massachusetts could feel one another moving a virtual box. A working transatlantic experiment meets the emergence threshold. Consumer adoption is a separate question."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. In 2002 participants in London and Massachusetts could feel one another moving a virtual box. A working transatlantic experiment meets the emergence threshold. Consumer adoption is a separate question."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -24810,13 +24879,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Early virtual worlds did not provide full realism or replace mainstream text conversation in 2009. Widely used text-centered collaboration and messaging persist alongside virtual environments. Coexistence is not replacement."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Early virtual worlds did not provide full realism or replace mainstream text conversation in 2009. Widely used text-centered collaboration and messaging persist alongside virtual environments. Coexistence is not replacement."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -25196,13 +25265,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Voice calls and online meetings were established in 2009. The cited services did not yet combine widespread use with high-resolution handset video. The iPhone 12 supported 1080p calls. By 2021 half of US adults reported video calls or conferencing at least weekly. This is indirect evidence for routine phone use."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict LATE. Voice calls and online meetings were established in 2009. The cited services did not yet combine widespread use with high-resolution handset video. The iPhone 12 supported 1080p calls. By 2021 half of US adults reported video calls or conferencing at least weekly. This is indirect evidence for routine phone use."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -25526,13 +25595,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Hard drives remained substantial in 2019; solid-state adoption did not amount to full replacement. Seagate’s 2026 32 TB drive rollout provides a direct current counterexample. “Fully replaced” is genuinely stronger than “widely available.”"
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Hard drives remained substantial in 2019; solid-state adoption did not amount to full replacement. Seagate’s 2026 32 TB drive rollout provides a direct current counterexample. “Fully replaced” is genuinely stronger than “widely available.”"
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -25872,13 +25941,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. MIT’s 2019 carbon-nanotube processor was a research prototype, not the prevalent industrial circuit architecture. Carbon-nanotube research is not evidence of dominant production adoption. The forecast’s material choice was not realized by ordinary silicon scaling."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. MIT’s 2019 carbon-nanotube processor was a research prototype, not the prevalent industrial circuit architecture. Carbon-nanotube research is not evidence of dominant production adoption. The forecast’s material choice was not realized by ordinary silicon scaling."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -26239,13 +26308,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Important neural successes by 2019 did not establish majority use across all computation. AI compute has become a major workload, but a global majority depends on the population and unit of work. The directional expansion is substantial; the literal aggregate threshold is not established."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Important neural successes by 2019 did not establish majority use across all computation. AI compute has become a major workload, but a global majority depends on the population and unit of work. The directional expansion is substantial; the literal aggregate threshold is not established."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -26568,13 +26637,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. The 2016 human cortical map identified 180 areas per hemisphere, a concrete regional reverse-engineering advance. Whole-animal connectomes and cell atlases add substantial progress. This modest forecast does not require a complete human emulation."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. The 2016 human cortical map identified 180 areas per hemisphere, a concrete regional reverse-engineering advance. Whole-animal connectomes and cell atlases add substantial progress. This modest forecast does not require a complete human emulation."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -26914,13 +26983,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Ordinary smartphone cameras still relied on lenses in 2019; tiny camera sensors did not fulfill the optical substitution. Computational imaging is widespread, but not equivalent to majority replacement of optics with the specified diffraction architecture."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Ordinary smartphone cameras still relied on lenses in 2019; tiny camera sensors did not fulfill the optical substitution. Computational imaging is widespread, but not equivalent to majority replacement of optics with the specified diffraction architecture."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -27264,13 +27333,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Ordinary 2019 video calls did not deliver the asserted 3D physical-presence experience and acuity. Google Beam/HP Dimension demonstrates a serious enterprise 3D telepresence direction, but not routine consumer calls or proven above-human acuity."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Ordinary 2019 video calls did not deliver the asserted 3D physical-presence experience and acuity. Google Beam/HP Dimension demonstrates a serious enterprise 3D telepresence direction, but not routine consumer calls or proven above-human acuity."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -27612,13 +27681,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Large-scale video and collaboration platforms already supported ordinary distributed meetings by 2019. The capability remains established. It would misread this claim to require proof that most meetings actually happened online. The passage concerns whether meetings need proximity. The reference population is an editorial choice. The evidence does not measure the share of all meetings that could move online."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict CORRECT. Large-scale video and collaboration platforms already supported ordinary distributed meetings by 2019. The capability remains established. It would misread this claim to require proof that most meetings actually happened online. The passage concerns whether meetings need proximity. The reference population is an editorial choice. The evidence does not measure the share of all meetings that could move online."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -27996,13 +28065,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. 2019 classroom and distance learning did not predominantly use intelligent simulated teachers. AI tutoring is a growing capability, but teacher-based education and other learning remain central. A video lecture or web page is not automatically an intelligent tutor."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. 2019 classroom and distance learning did not predominantly use intelligent simulated teachers. AI tutoring is a growing capability, but teacher-based education and other learning remain central. A video lecture or web page is not automatically an intelligent tutor."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -28324,13 +28393,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. BLS time-use evidence does not resemble a majority of time devoted to study/retraining. Continuing education remains important, but calling all productive work “learning” would make the forecast untestable. On an ordinary primary-activity reading it remains a miss."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. BLS time-use evidence does not resemble a majority of time devoted to study/retraining. Continuing education remains important, but calling all productive work “learning” would make the forecast untestable. On an ordinary primary-activity reading it remains a miss."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -28638,13 +28707,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. IFR’s 23.2 million consumer/domestic robot sales in 2019 show a large market, not near-universal household presence. Useful cleaning robots are established, but near-ubiquity across households and the broad chores range are not demonstrated."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. IFR’s 23.2 million consumer/domestic robot sales in 2019 show a large market, not near-universal household presence. Useful cleaning robots are established, but near-ubiquity across households and the broad chores range are not demonstrated."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -28933,13 +29002,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Transport injury and death remained a major global burden around the target date. WHO’s 2021 estimate of 1.19 million annual road deaths, only modestly below 2010, contradicts the very-few-accidents scenario. Individual safer systems do not establish the whole-system outcome."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict WRONG. Transport injury and death remained a major global burden around the target date. WHO’s 2021 estimate of 1.19 million annual road deaths, only modestly below 2010, contradicts the very-few-accidents scenario. Individual safer systems do not establish the whole-system outcome."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -29265,13 +29334,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Christie’s sold a portrait made with a human collective and a generative model in 2018. That sale establishes serious attention to one visual work. It cannot establish typical working practices across artists, musicians and writers."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Christie’s sold a portrait made with a human collective and a generative model in 2018. That sale establishes serious attention to one visual work. It cannot establish typical working practices across artists, musicians and writers."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -29672,13 +29741,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. The aging hallmarks framework proposed mechanisms and the Pan-Cancer Atlas mapped tumor biology by 2019. Important interactions were still unresolved. A 2026 study found predictive markers for mortality and cardiovascular outcomes while identifying unresolved mechanisms linking aging and mortality. This supports partial mechanistic understanding."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. The aging hallmarks framework proposed mechanisms and the Pan-Cancer Atlas mapped tumor biology by 2019. Important interactions were still unresolved. A 2026 study found predictive markers for mortality and cardiovascular outcomes while identifying unresolved mechanisms linking aging and mortality. This supports partial mechanistic understanding."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {
@@ -30040,13 +30109,13 @@
         },
         {
           "date": "2026-10-15",
-          "note": "Evidence v0.5: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Ordinary online checkout and payment automation in 2019 were not predominantly simulated-person interactions. Agent payment protocols and commercial conversational-commerce offerings now make the direction concrete. They do not establish the original vast-majority share."
+          "note": "Evidence v0.6: EDITORIAL_ASSESSMENT_COMPLETE; supplied verdict PARTIAL. Ordinary online checkout and payment automation in 2019 were not predominantly simulated-person interactions. Agent payment protocols and commercial conversational-commerce offerings now make the direction concrete. They do not establish the original vast-majority share."
         }
       ]
     },
     "provenance": {
-      "inputFile": "kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json",
-      "inputSha256": "8cafb770d58f1d3d2024ad9528b45569a0441fb26e77ff579df7053682974b99",
+      "inputFile": "kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json",
+      "inputSha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f",
       "row": null,
       "legacyId": null,
       "raw": {

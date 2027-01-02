@@ -54,7 +54,7 @@ rmSync("work/public-build/predictions/__internal", {
   force: true,
 });
 const files = validateBundle("work/public-build", "public", basePath);
-createManifest("work/public-build", basePath, dataConfig.asOf);
+createManifest("work/public-build", basePath, dataConfig);
 console.log(
   `Prepared ${files.length} files in work/public-build for ${deployment.origin}${basePath}/`,
 );

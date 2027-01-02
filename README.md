@@ -6,7 +6,7 @@ Was Ray Kurzweil wrong? This interactive scorecard compares 81 forecast versions
 
 The opening comparison shows how often Kurzweil anticipated what technology could do and how widely people would use it. Open a prediction to read its evidence without leaving the chart, or use the ledger to search, filter and export the records.
 
-![The scorecard comparing capabilities and adoption under three readings](docs/images/scorecard-v05.png)
+![The scorecard comparing capabilities and adoption under three readings](docs/images/scorecard-v06.png)
 
 _The page opens on Balanced and On time. Change the reading or timing in any of the three sections to update all three. On time + late also counts forecasts that came true after their deadlines. Copy the page URL to share those settings._
 
@@ -14,7 +14,9 @@ _The page opens on Balanced and On time. Change the reading or timing in any of 
 
 This collection covers a selection of Kurzweil’s forecasts. It cannot establish his lifetime accuracy. The judgments are AI-assisted editorial assessments, with alternative interpretations where the wording is ambiguous. The [source supplement](public/data/attribution-2026-12-12.json) includes 79 short excerpts, with the wording checked against the cited texts. The 65 records attributed to 1999 use the Penguin text published in 2000. The first Viking printing remains unchecked. K037 and K038 rely on reported remarks.
 
-In **v0.5**, the default Balanced reading scores 64 forecasts whose deadlines had passed by **October 15, 2026**. Of those, **18 were on time, 11 were late, 20 were partial, and 15 were missed**. Fifteen upcoming forecasts and two undated records stay outside that denominator. Partial outcomes receive no fractional credit. All 88 original research leads and earlier assessments remain available as history.
+**v0.6** scores 65 due forecasts under all three readings. Balanced records **18 on time, 11 late, 21 partial and 15 missed**. The rates are 18/65 (27.7%) on time and 29/65 (44.6%) including late. The 14 upcoming forecasts and two undated records stay outside that denominator. Partial outcomes receive no fractional credit. All 88 original research leads and earlier assessments remain available as history.
+
+The last full audit was **October 15, 2026**. The **January 2, 2027** update covers K036 alone. Its mid-2020s window closed on December 31, 2026. The [evidence review](docs/CHANGELOG.md#evidence-v06--2027-01-02) explains why all three readings changed from Pending to Partial.
 
 ### How much depends on the reading?
 
@@ -22,11 +24,11 @@ The capability, adoption and All due columns below use On time + late. The other
 
 | Reading | Technical capability | Adoption | All due | On time across all due |
 | --- | ---: | ---: | ---: | ---: |
-| Literal | 7/22 (32%) | 3/34 (9%) | 13/64 | 7/64 |
-| Balanced | 16/22 (73%) | 9/34 (26%) | 29/64 | 18/64 |
-| Charitable | 19/22 (86%) | 21/34 (62%) | 45/64 | 27/64 |
+| Literal | 7/23 (30%) | 3/34 (9%) | 13/65 | 7/65 |
+| Balanced | 16/23 (70%) | 9/34 (26%) | 29/65 | 18/65 |
+| Charitable | 19/23 (83%) | 21/34 (62%) | 45/65 | 27/65 |
 
-[Review the changes from v0.4](kurzweil_verification_v0_5_package/changes.v0.5.csv) or [inspect the scores and contributing IDs](public/data/metrics.json). The outcome cutoff and the date we checked the source wording are tracked separately.
+[Review the changes from v0.5](kurzweil_verification_v0_6_package/changes.v0.6.csv) or [inspect the scores and contributing IDs](public/data/metrics.json). Each assessment keeps its own review date. Source checks are dated separately.
 
 ### Explore the collection
 

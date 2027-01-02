@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import config from "../data/config.json";
 import researchRaw from "../data/research/citation-supplement-2026-10-18.json";
 import { citationSupplementSchema } from "../src/lib/research-supplement";
@@ -47,9 +48,12 @@ export function loadEvidence() {
   const release = canonicalReleaseSchema.parse(read(canonicalFile));
   if (
     release.schema_version !== version ||
+    release.as_of !== config.asOf ||
+    release.full_audit_as_of !== config.fullAuditAsOf ||
+    !isDeepStrictEqual(release.updated_ids, config.updatedIds) ||
     release.records_count !== release.records.length
   )
-    throw new Error("Release version or record count mismatch");
+    throw new Error("Release version, review scope or record count mismatch");
   const sources = sourceSchema
     .array()
     .parse(read(release.source_registry).sources);
@@ -86,9 +90,14 @@ export function loadEvidence() {
       )
         throw new Error(`${r.id}: reading cites missing outcome evidence`);
     }
-    if (r.assessment.as_of !== release.as_of)
+    const reviewed = config.updatedIds.includes(r.id)
+      ? release.as_of
+      : config.fullAuditAsOf;
+    if (r.assessment.as_of !== reviewed)
       throw new Error(`${r.id}: inconsistent review date`);
   }
+  if (config.updatedIds.some((id) => !ids.has(id)))
+    throw new Error("Unknown record in targeted review");
   for (const m of mappings) {
     if (
       m.canonical_ids.some((id) => !ids.has(id)) ||
@@ -100,13 +109,16 @@ export function loadEvidence() {
       throw new Error(`${m.legacy_id}: invalid reconciliation link`);
     if (
       !m.outcome_disposition_complete ||
-      m.as_of !== release.as_of ||
+      m.as_of !==
+        (m.canonical_ids.some((id) => config.updatedIds.includes(id))
+          ? release.as_of
+          : config.fullAuditAsOf) ||
       m.canonical_version !== version
     )
       throw new Error(`${m.legacy_id}: incomplete outcome disposition`);
   }
   const supplement = citationSupplementSchema.parse(researchRaw);
-  if (supplement.outcome_cutoff !== release.as_of)
+  if (supplement.outcome_cutoff !== release.full_audit_as_of)
     throw new Error("Supplement outcome cutoff mismatch");
   const mergedIds = new Set(sources.map((s) => s.id));
   for (const s of supplement.sources) {

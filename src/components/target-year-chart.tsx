@@ -187,8 +187,7 @@ export function TargetYearChart({ asOfLabel }: { asOfLabel: string }) {
         <p className="time-x-label">Target year · one column per group</p>
       </div>
       <p className="chart-footnote time-footnote">
-        Assessed through {asOfLabel}. Only past-due forecasts are shown; year
-        columns are equally spaced.
+        {asOfLabel}. Equally spaced columns show only past-due forecasts.
       </p>
       <div id={`${prefix}-records`} hidden={!selected} className="time-details">
         {selected && (

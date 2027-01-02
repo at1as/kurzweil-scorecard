@@ -4,9 +4,9 @@ import raw from "../../data/generated/predictions.json";
 import reviewed from "../../data/generated/reviewed.json";
 import spec from "../../data/generated/specification.json";
 import config from "../../data/config.json";
-import sourceData from "../../kurzweil_verification_v0_5_package/sources.v0.5.json";
-import mappingData from "../../kurzweil_verification_v0_5_package/legacy-reconciliation.v0.5.json";
-import coverageData from "../../kurzweil_verification_v0_5_package/source-coverage.v0.5.json";
+import sourceData from "../../kurzweil_verification_v0_6_package/sources.v0.6.json";
+import mappingData from "../../kurzweil_verification_v0_6_package/legacy-reconciliation.v0.6.json";
+import coverageData from "../../kurzweil_verification_v0_6_package/source-coverage.v0.6.json";
 import previousMapping from "../../kurzweil_verification_v0_2/legacy-reconciliation.v0.2.json";
 import type { Prediction } from "./model";
 export const predictions = reviewed as Prediction[];
@@ -25,9 +25,17 @@ export const originalIntake: Prediction[] = (raw as Prediction[]).map((p) => {
           note: `Evidence v0.2: ${previousMapping.mapping.find((m) => m.legacy_id === p.id)?.reason}`,
         },
         {
-          date: mappingData.as_of,
+          date: config.fullAuditAsOf,
           note: `${mapping.action}: ${mapping.reason} Original record retained; no automatic redirect or score inherited.`,
         },
+        ...(mapping.as_of === config.fullAuditAsOf
+          ? []
+          : [
+              {
+                date: mapping.as_of,
+                note: "Updated the linked assessment. The original lead stays unscored.",
+              },
+            ]),
       ],
     },
   };
@@ -55,8 +63,14 @@ export const evidenceCoverage = coverageData.covered_sources.map((s) => ({
 export const categories = spec.categories;
 export const coverage = spec.coverage;
 export const AS_OF = config.asOf;
-export const AS_OF_LABEL = new Date(`${AS_OF}T12:00:00Z`).toLocaleDateString(
-  "en-US",
-  { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" },
-);
+export const dateLabel = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+export const AS_OF_LABEL = dateLabel(AS_OF);
+export const AUDIT_LABEL = dateLabel(config.fullAuditAsOf);
+export const REVIEW_LABEL = `Full audit ${AUDIT_LABEL} · ${config.updatedIds.join(", ")} updated ${AS_OF_LABEL}`;
 export const datasetVersion = config.version;

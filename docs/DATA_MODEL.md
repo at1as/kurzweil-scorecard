@@ -35,7 +35,9 @@
 
 All sources, criteria, and evidence must be populated by actual research. An apparently complete schema does not prove historical truth; validation enforces consistency, while human research establishes correctness.
 
-## Current evidence release v0.5
+## Current evidence release v0.6
+
+`as_of` (2027-01-02) is the release snapshot for deadline eligibility. `full_audit_as_of` (2026-10-15) is the last collection-wide outcome review. Only the records in `updated_ids` (K036) use the later assessment date. The public JSON exposes `asOf`, `fullAuditAsOf` and `updatedIds`. Use `assessment.as_of` or its projection `assessment.lastReviewedAt` for an individual review. The dated citation supplement retains the full audit cutoff. The two linked intake mappings reflect the update without inheriting scoring eligibility.
 
 The dated source lookup joins to the 81 curated IDs. `attribution` includes a source, edition or work, locator, URL and optional verbatim fragment, context and corroborating reference. It appears in the public joined JSON and the drawer summaries. `publishedAt` preserves the catalog’s year, month or day precision. The selected reading supplies its own outcome source IDs. Supplementary evidence and shared context remain visible across readings.
 
@@ -43,7 +45,7 @@ The dated source lookup joins to the 81 curated IDs. `attribution` includes a so
 
 `EDITORIAL_ASSESSMENT_COMPLETE` grants a completed outcome state; attribution confidence is independent. `release.interpretations.reference|strict|broader` supplies mode-specific criteria, deadline year, deadline outcome, review outcome, verdict, conditions and eligibility. `selectReading` creates an explicit projection without mutating the canonical release. `selectedReading` labels it; filters, exported CSV and summary metrics use that same projection. `WRONG` maps to UI key `MISSED` only at display/scoring boundaries.
 
-Common-cohort comparison intersects the eligibility of every reading. Literal, Balanced, and Charitable share the same 64 eligible records in v0.5. K036's deadline is December 31, 2026 across all three readings and falls after the cutoff. Conditional imported wording, legacy aliases, citations, tags and `non_scoring_comparators` are never extra canonical records.
+Common-cohort comparison intersects the eligibility of every reading. Literal, Balanced, and Charitable share the same 65 eligible records in v0.6. K036 is Partial at its December 31, 2026 deadline and at review across all three readings. Conditional imported wording, legacy aliases, citations, tags and `non_scoring_comparators` are never extra canonical records.
 
 Original intake records join their original field map with versioned reconciliation history. Conditional outcomes stay outside the scored collection, and component assessments retain multiple targets. Public evidence links use stable record IDs such as `/predictions/?evidence=K001`. Standalone curated record pages are available in local previews.
 

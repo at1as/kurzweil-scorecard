@@ -1,0 +1,52 @@
+{
+  "release": "0.6",
+  "as_of": "2027-01-02",
+  "canonical_records": 81,
+  "consolidated_from_v03": [
+    "K015",
+    "K025",
+    "K077"
+  ],
+  "legacy_ids_reconciled": 88,
+  "files": [
+    {
+      "name": "changes.v0.6.csv",
+      "bytes": 9260,
+      "sha256": "ccd1fafdcd92c1d157736c59f31b416dc4d356b518b6d5f29c595d53ac45a002"
+    },
+    {
+      "name": "legacy-reconciliation.v0.6.json",
+      "bytes": 180325,
+      "sha256": "9ee2412a6f2580240396877cf279de64db9d1119b8e3bc591a9e41f5cfdb4c13"
+    },
+    {
+      "name": "metrics.v0.6.json",
+      "bytes": 36411,
+      "sha256": "97b984f1b4f4f2602428d6f082bfbfc6153330ecbb9f41744d9e3f602911ff09"
+    },
+    {
+      "name": "predictions.canonical.v0.6.json",
+      "bytes": 1060301,
+      "sha256": "8827e8e5b1529164040e8e01466cfd9032e8c3808e77c4a5b8ac3a1d7aefe94f"
+    },
+    {
+      "name": "source-coverage.v0.6.json",
+      "bytes": 1956,
+      "sha256": "e7e879d10cfad254cc2b2ef66ad089d9068e78745d393a64da7d76d9bd085e7a"
+    },
+    {
+      "name": "sources.v0.6.json",
+      "bytes": 87824,
+      "sha256": "c371bb5bd4d3f22fe7fa9c1c83684bafb08ea3d4a1064a5183dd794a1e04047a"
+    },
+    {
+      "name": "validate_v06.py",
+      "bytes": 5716,
+      "sha256": "fcef1e4c20b50d5883df9825688b733f5941b4eaad969349c2a786953fa6c369"
+    }
+  ],
+  "full_audit_as_of": "2026-10-15",
+  "updated_ids": [
+    "K036"
+  ]
+}

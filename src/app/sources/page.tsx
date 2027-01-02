@@ -11,7 +11,7 @@ import {
   remainingResearch,
   evidenceSources,
   AS_OF,
-  AS_OF_LABEL,
+  REVIEW_LABEL,
   predictions,
   originalIntake,
   release,
@@ -38,13 +38,13 @@ const dataset = {
   version: release.id,
   url: `${site}/sources/#download-the-data`,
   mainEntityOfPage: { "@id": `${site}/sources/#webpage` },
-  description: `A selected collection of ${predictions.length} forecasts by Ray Kurzweil. Three editorial readings distinguish on-time, late, partial and missed outcomes through ${AS_OF_LABEL}.`,
+  description: `A selected collection of ${predictions.length} forecasts by Ray Kurzweil. Three editorial readings distinguish on-time, late, partial and missed outcomes. ${REVIEW_LABEL}.`,
   creator: {
     "@type": "Person",
     name: "Jason Willems",
     url: `${deployment.origin}/`,
   },
-  dateModified: attributionInfo.checkedAt,
+  dateModified: AS_OF,
   isAccessibleForFree: true,
   distribution: {
     "@type": "DataDownload",
@@ -98,7 +98,7 @@ export default function Sources() {
         path="/sources/"
         name="Sources"
         description="Sources, versioned data releases, coverage notes, and downloadable files behind the Kurzweil Scorecard."
-        dateModified={attributionInfo.checkedAt}
+        dateModified={AS_OF}
       />
       <script
         type="application/ld+json"
@@ -115,8 +115,7 @@ export default function Sources() {
         </p>
       </div>
       <Notice>
-        <strong>Dataset {current}.</strong> Outcomes are assessed through{" "}
-        <time dateTime={AS_OF}>{AS_OF_LABEL}</time>. The{" "}
+        <strong>Dataset {current}.</strong> {REVIEW_LABEL}. The{" "}
         <a href={sitePath(editions)} download>
           forecast excerpts and locators
         </a>{" "}
@@ -193,15 +192,15 @@ export default function Sources() {
                 The Kurzweil Scorecard, dataset {current}
               </a>
             </cite>
-            . Outcomes reviewed through{" "}
-            <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
+            . {REVIEW_LABEL}.
           </p>
         </div>
         <div className="reference-note">
           <span className="micro-label">VERSIONED RESEARCH DOWNLOADS</span>
-          <ReleaseFiles version={current} previous="v0.4" />
+          <ReleaseFiles version={current} previous="v0.5" />
           <details className="editorial-disclosure">
-            <summary>Earlier releases · v0.1–v0.4</summary>
+            <summary>Earlier releases · v0.1–v0.5</summary>
+            <ReleaseFiles version="v0.5" previous="v0.4" />
             <ReleaseFiles version="v0.4" previous="v0.3" />
             <ul className="download-list">
               {[

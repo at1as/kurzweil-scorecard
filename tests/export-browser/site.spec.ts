@@ -10,6 +10,11 @@ test("every exported file is served intact under the configured subpath", async 
   const manifest = JSON.parse(
     await fs.readFile("work/public-build/export-manifest.json", "utf8"),
   );
+  expect(manifest).toMatchObject({
+    researchSnapshot: "2027-01-02",
+    fullAuditAsOf: "2026-10-15",
+    updatedIds: ["K036"],
+  });
   for (const [file, hash] of Object.entries(manifest.files)) {
     const response = await request.get(`${base}/${file}`);
     expect(response.status(), file).toBe(200);
@@ -43,7 +48,7 @@ test("the complete sourced index and default story can be read without JavaScrip
     await expect(page.locator(".story-deck")).toContainText("Balanced");
     await expect(
       page.locator(".comparison-table tr.is-current .comparison-rate span"),
-    ).toHaveText(["11/22", "4/34"]);
+    ).toHaveText(["11/23", "4/34"]);
     for (const id of ["#capability-vs-adoption", "#state", "#by-field"]) {
       await expect(
         page.locator(id).getByRole("button", { name: "On time", exact: true }),
@@ -129,14 +134,14 @@ test("timing links preserve the public path, reading and field anchor", async ({
   const rates = page.locator(
     ".comparison-table tr.is-current .comparison-rate strong",
   );
-  await expect(rates).toHaveText(["32%", "9%"]);
+  await expect(rates).toHaveText(["30%", "9%"]);
   await expect(
     fields.getByRole("button", { name: "On time + late", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await fields.getByRole("button", { name: "On time", exact: true }).click();
   await expect(page).toHaveURL(`${base}/?reading=strict#by-field`);
   await page.reload();
-  await expect(rates).toHaveText(["14%", "9%"]);
+  await expect(rates).toHaveText(["13%", "9%"]);
   await expect(
     page
       .locator("#state")
@@ -201,6 +206,7 @@ test("author CTAs, navigation, filters, evidence and downloads work at the produ
     "strict",
   );
   await expect(dialog.locator(".evidence-facts")).toContainText("2026");
+  await expect(dialog.locator(".badge")).toHaveText("Partial");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await page.reload();
@@ -227,11 +233,11 @@ test("author CTAs, navigation, filters, evidence and downloads work at the produ
   const breakdown = page.locator("#more-breakdowns");
   await breakdown.locator("summary").click();
   await expect(breakdown.locator(".analysis-controls")).toContainText(
-    "64 with deadlines passed",
+    "65 with deadlines passed",
   );
   await breakdown.getByLabel("Group by").selectOption("category");
   const due = breakdown.getByRole("link", {
-    name: "Neuroscience & human augmentation: 1 due prediction",
+    name: "Neuroscience & human augmentation: 2 due predictions",
     exact: true,
   });
   await expect(due).toHaveAttribute(
@@ -243,7 +249,7 @@ test("author CTAs, navigation, filters, evidence and downloads work at the produ
     new RegExp(`${base}/predictions/.*reading=strict`),
   );
   await expect(page.locator(".results-toolbar")).toContainText(
-    "1 of 81 records",
+    "2 of 81 records",
   );
   await page.goto(`${base}/predictions/?evidence=K002`);
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -274,8 +280,16 @@ test("export header and footer stay accessible on desktop and mobile", async ({
   await page
     .locator(".site-footer")
     .screenshot({ path: "work/screenshots/export-footer.png" });
+  const repository = page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "GitHub repository" });
+  await expect(repository).toHaveAttribute(
+    "href",
+    "https://github.com/at1as/kurzweil-scorecard",
+  );
   for (const width of [1440, 780, 390]) {
     await page.setViewportSize({ width, height: 1000 });
+    await expect(repository).toBeVisible();
     await expect(
       page.getByRole("link", { name: "More from Jason", exact: true }),
     ).toBeVisible();
@@ -309,7 +323,7 @@ test("social cards are in crawler HTML and the exported PNG is 1200 by 630", asy
     if (path === "/sources/") {
       expect(html).toContain('"@type":"Dataset"');
       expect(html).toContain(
-        "/data/releases/v0.5/predictions.canonical.v0.5.json",
+        "/data/releases/v0.6/predictions.canonical.v0.6.json",
       );
     }
     if (path !== "/") {

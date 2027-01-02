@@ -33,18 +33,20 @@ import {
   serializeFilters,
 } from "../src/lib/filters";
 import { validateDataset } from "../src/lib/validation";
-import raw from "../kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json";
-import previous from "../kurzweil_verification_v0_4_package/predictions.canonical.v0.4.json";
-import registry from "../kurzweil_verification_v0_5_package/sources.v0.5.json";
+import raw from "../kurzweil_verification_v0_6_package/predictions.canonical.v0.6.json";
+import previous from "../kurzweil_verification_v0_5_package/predictions.canonical.v0.5.json";
+import oldRegistry from "../kurzweil_verification_v0_5_package/sources.v0.5.json";
+import registry from "../kurzweil_verification_v0_6_package/sources.v0.6.json";
 import prior from "../kurzweil_verification_v0_2/predictions.canonical.v0.2.json";
-import metrics from "../kurzweil_verification_v0_5_package/metrics.v0.5.json";
+import metrics from "../kurzweil_verification_v0_6_package/metrics.v0.6.json";
 import manifestV03 from "../kurzweil_verification_v0_3_package/MANIFEST.json";
 import manifestV04 from "../kurzweil_verification_v0_4_package/MANIFEST.json";
 import manifestV05 from "../kurzweil_verification_v0_5_package/MANIFEST.json";
+import manifestV06 from "../kurzweil_verification_v0_6_package/MANIFEST.json";
 import attribution from "../public/data/attribution-2026-12-12.json";
 const sorted = (a: string[]) => [...a].sort();
 const record = (id: string) => predictions.find((p) => p.id === id)!;
-describe("v0.5 release integration", () => {
+describe("v0.6 release integration", () => {
   it("imports exactly 81 lossless canonical objects after consolidating 3 duplicates", () => {
     expect(release.id).toBe(raw.schema_version);
     expect(raw.supersedes).toBe(previous.schema_version);
@@ -104,9 +106,15 @@ describe("v0.5 release integration", () => {
       expect(p.research.history.map((h) => h.date)).toEqual([
         "2026-10-14",
         "2026-10-15",
+        ...(["EXE-019", "EXE-026"].includes(p.id) ? [AS_OF] : []),
       ]);
     }
-    for (const manifest of [manifestV03, manifestV04, manifestV05]) {
+    for (const manifest of [
+      manifestV03,
+      manifestV04,
+      manifestV05,
+      manifestV06,
+    ]) {
       const folder = `kurzweil_verification_v${manifest.release.replace(".", "_")}_package`;
       const destination = `public/data/releases/v${manifest.release}`;
       expect(
@@ -123,9 +131,33 @@ describe("v0.5 release integration", () => {
       }
     }
   });
+  it("carries forward all but K036 unchanged and preserves the full audit date", () => {
+    expect(raw.full_audit_as_of).toBe("2026-10-15");
+    expect(raw.as_of).toBe("2027-01-02");
+    expect(raw.updated_ids).toEqual(["K036"]);
+    const rest = (r: { id: string }) => r.id !== "K036";
+    expect(raw.records.filter(rest)).toEqual(previous.records.filter(rest));
+    expect(registry.sources.slice(0, -2)).toEqual(oldRegistry.sources);
+    const current = record("K036");
+    const old = previous.records.find((r) => r.id === current.id)!;
+    expect(current.assessment.lastReviewedAt).toBe(AS_OF);
+    expect(current.release?.assessment.verdict_qualifier).toBeNull();
+    expect(current.release?.revision_history?.slice(0, -1)).toEqual(
+      old.revision_history,
+    );
+    expect(current.release?.evidence.slice(0, -2)).toEqual(old.evidence);
+    for (const mode of READINGS) {
+      expect(current.release?.interpretations?.[mode].criterion).toBe(
+        old.interpretations[mode].criterion,
+      );
+      expect(metrics.views[mode].eligible_ids).toEqual(
+        metrics.views.reference.eligible_ids,
+      );
+    }
+  });
   it("retains the earlier judgment and explains each changed reading", () => {
     const rows = parse(
-      fs.readFileSync("kurzweil_verification_v0_5_package/changes.v0.5.csv"),
+      fs.readFileSync("kurzweil_verification_v0_6_package/changes.v0.6.csv"),
       { columns: true, bom: true },
     ) as Record<string, string>[];
     for (const old of previous.records) {
@@ -136,12 +168,12 @@ describe("v0.5 release integration", () => {
         const after = current.interpretations![view].verdict;
         if (before === after) continue;
         const row = rows.find((c) => c.record_id === old.id);
-        expect(row?.[`v04_${view}`]).toBe(before);
-        expect(row?.[`v05_${view}`]).toBe(after);
+        expect(row?.[`v05_${view}`]).toBe(before);
+        expect(row?.[`v06_${view}`]).toBe(after);
         expect(row?.reason).toBeTruthy();
         expect(current.revision_history).toContainEqual(
           expect.objectContaining({
-            from_version: "0.4",
+            from_version: "0.5",
             previous_assessment: old.assessment,
           }),
         );
@@ -214,8 +246,8 @@ describe("v0.5 release integration", () => {
     for (const mode of READINGS) {
       const k036 = selectReading(record("K036"), mode);
       expect(k036.deadline.year).toBe(2026);
-      expect(verdict(k036, AS_OF)).toBe("PENDING");
-      expect(eligibleRecords([k036], AS_OF)).toEqual([]);
+      expect(verdict(k036, AS_OF)).toBe("PARTIAL");
+      expect(eligibleRecords([k036], AS_OF)).toEqual([k036]);
     }
     const early = predictions
       .map((p) => selectReading(p, "broader"))
@@ -228,7 +260,7 @@ describe("v0.5 release integration", () => {
       predictions.filter(
         (p) => p.release?.assessment.at_deadline === "NOT_DUE",
       ),
-    ).toHaveLength(15);
+    ).toHaveLength(14);
     expect(
       filterRecords(
         allRecords,
@@ -270,7 +302,7 @@ describe("v0.5 release integration", () => {
       ),
     ).toHaveLength(46);
     expect(eligibleRecords(originalIntake, AS_OF)).toEqual([]);
-    expect(summarize(allRecords, AS_OF).eligible).toBe(64);
+    expect(summarize(allRecords, AS_OF).eligible).toBe(65);
     for (const id of ["K041", "K048", "K064", "K083"]) {
       const p = record(id);
       expect(p.release?.non_scoring_comparators?.length).toBeGreaterThan(0);
@@ -287,13 +319,15 @@ describe("v0.5 release integration", () => {
       string
     >[];
     expect(csv[0].Reading).toBe("strict");
-    expect(csv[0]["At deadline"]).toBe("NOT_DUE");
+    expect(csv[0]["At deadline"]).toBe("PARTLY_FULFILLED");
     expect(csv[0]["Confirmed deadline"]).toBe("2026");
-    expect(csv[0]["Deadline metrics eligible"]).toBe("false");
+    expect(csv[0]["Deadline metrics eligible"]).toBe("true");
+    expect(csv[0]["Review date"]).toBe(AS_OF);
+    expect(csv[0]["Reading evidence source IDs"]).toContain("E27; E28");
     expect(reviewOutcome(record("K033"))).toBe("FULFILLED");
   });
   it("rejects promotion of future eligibility or rewritten reference history fields", () => {
-    const p = structuredClone(record("K036"));
+    const p = structuredClone(record("K021"));
     p.release!.interpretations!.strict.eligible_for_deadline_metrics = true;
     expect(() =>
       validateDataset(

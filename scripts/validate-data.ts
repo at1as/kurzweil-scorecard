@@ -27,6 +27,8 @@ const download = JSON.parse(
 if (
   download.release !== release.schema_version ||
   download.asOf !== release.as_of ||
+  download.fullAuditAsOf !== release.full_audit_as_of ||
+  !isDeepStrictEqual(download.updatedIds, release.updated_ids) ||
   !isDeepStrictEqual(download.forecastAttribution, attributionInfo) ||
   !isDeepStrictEqual(download.predictions, expected.map(publicPrediction))
 )

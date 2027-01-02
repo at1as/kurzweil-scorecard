@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import {
   AS_OF,
   AS_OF_LABEL,
+  AUDIT_LABEL,
+  REVIEW_LABEL,
   categories,
   evidenceSources,
   predictions,
@@ -116,6 +118,7 @@ export default function Overview() {
     }))
     .sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));
 
+  const upcomingRange = `${upcomingBets[0].year}–${upcomingBets.at(-1)!.year}`;
   const undated = predictions.filter(
     (p) => p.release?.assessment.at_deadline === "UNDATED",
   ).length;
@@ -157,11 +160,12 @@ export default function Overview() {
           splits={capabilitySplits}
           summaries={summaries}
           collected={stats.collected}
-          asOfLabel={AS_OF_LABEL}
+          asOfLabel={REVIEW_LABEL}
         />
         <StorySnapshot
           summaries={summaries}
           upcomingCount={upcomingBets.length}
+          upcomingRange={upcomingRange}
           undatedCount={undated}
         />
         <section id="by-field" className="story-section">
@@ -187,7 +191,7 @@ export default function Overview() {
             </div>
           </details>
         </section>
-        <TargetYearChart asOfLabel={AS_OF_LABEL} />
+        <TargetYearChart asOfLabel={REVIEW_LABEL} />
         <details
           id="more-breakdowns"
           className="editorial-disclosure story-breakdowns"
@@ -196,7 +200,7 @@ export default function Overview() {
           <GroupAnalysis views={breakdownViews(predictions, AS_OF, names)} />
         </details>
       </StoryComparisonProvider>
-      <WhatsAhead bets={upcomingBets} />
+      <WhatsAhead bets={upcomingBets} upcomingRange={upcomingRange} />
       <div className="explanation-area" id="about-the-judgments">
         <div className="explanation-divider">
           <span>Judgments & sources</span>
@@ -216,14 +220,13 @@ export default function Overview() {
               <EvidenceLink predictionId="K023">
                 2029 Turing-test wager
               </EvidenceLink>{" "}
-              was pending as of <time dateTime={AS_OF}>{AS_OF_LABEL}</time>. The
-              scorecard applies the wager’s rules for a text-only test with
-              human judges.{" "}
+              was pending at the {AUDIT_LABEL} audit. The scorecard applies the
+              wager’s rules for a text-only test with human judges.{" "}
               <a href="https://longbets.org/1/">Read the agreement</a>.
             </p>
             <p>
-              The examples below use the Balanced reading as of{" "}
-              <time dateTime={AS_OF}>{AS_OF_LABEL}</time>.
+              The examples below use the Balanced reading from the {AUDIT_LABEL}{" "}
+              audit.
             </p>
           </div>
           <div className="editorial-examples">
@@ -279,10 +282,11 @@ export default function Overview() {
             <p>
               These {stats.collected} records span {stats.eligible} past-due
               forecasts, {upcomingBets.length} upcoming bets, and {undated}{" "}
-              undated claims, reviewed through {AS_OF_LABEL}. Duplicate
-              restatements count once. Decade-by-decade progressions stay
-              separate. The collection covers only a selection of Kurzweil’s
-              forecasts.
+              undated claims. After the {AUDIT_LABEL} audit, we revisited only{" "}
+              <EvidenceLink predictionId="K036">K036</EvidenceLink> on{" "}
+              {AS_OF_LABEL}. Duplicate restatements count once. Decade-by-decade
+              progressions stay separate. The collection covers only a selection
+              of Kurzweil’s forecasts.
             </p>
             <p>
               Read the full scoring rules and caveats in{" "}
